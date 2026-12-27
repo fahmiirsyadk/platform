@@ -9,6 +9,7 @@ import {
   type WifiPlan,
   discountOf,
   isIsoDate,
+  maxPeople,
   priceOf,
   rentalDays,
 } from "@rent/domain"
@@ -149,7 +150,7 @@ export function readTrip(params: SearchParams): Trip {
     destination: one("tujuan") ?? null,
     start: date("mulai"),
     end: date("selesai"),
-    people: Number.isInteger(people) && people >= 1 && people <= 16 ? people : emptyTrip.people,
+    people: Number.isInteger(people) && people >= 1 && people <= maxPeople ? people : emptyTrip.people,
     planId: one("paket") ?? null,
     coupons: vouchersFor(codes, product).map((voucher) => voucher.code),
   }

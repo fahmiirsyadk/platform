@@ -54,10 +54,12 @@ export const Customer = Schema.Struct({
 })
 export type Customer = typeof Customer.Type
 
+export const maxPeople = 16
+
 export const Selection = Schema.Struct({
   destination: Schema.String,
   planId: Schema.String,
-  quantity: Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: 1, maximum: 5 }))),
+  quantity: Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: 1, maximum: maxPeople }))),
   start: Schema.optional(IsoDate),
   end: Schema.optional(IsoDate),
   vouchers: Schema.optional(Schema.Array(Schema.String)),

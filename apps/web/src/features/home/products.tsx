@@ -1,7 +1,7 @@
 "use client"
 
 import { bestFor, findDestination, isBookable, productCards, tripCosts } from "@rent/catalog"
-import type { ProductKind } from "@rent/domain"
+import { type ProductKind, maxPeople } from "@rent/domain"
 import { Chips, Digits, Inked, Mascot, PeoplePicker, cn, keyClass } from "@rent/ui"
 import { ArrowRightIcon } from "lucide-react"
 import Image from "next/image"
@@ -62,7 +62,7 @@ export function Products() {
             <div className="quiz-asks">
               <div className="quiz-ask">
                 <p className="font-semibold">{t("who")}</p>
-                <PeoplePicker label={t("peopleLabel")} value={trip.people} max={16} onValueChange={(people) => setTrip({ ...trip, people })} />
+                <PeoplePicker label={t("peopleLabel")} value={trip.people} max={maxPeople} onValueChange={(people) => setTrip({ ...trip, people })} />
               </div>
               <div className="quiz-ask">
                 <p className="font-semibold">{t("howLong")}</p>

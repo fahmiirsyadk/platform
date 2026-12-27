@@ -1,6 +1,7 @@
 "use client"
 
 import { plansFor } from "@rent/catalog"
+import { maxPeople } from "@rent/domain"
 import { Crew, Stepper, cn } from "@rent/ui"
 import { ChevronDownIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -61,7 +62,7 @@ export function TripFields({ open, onOpenChange }: TripFieldsProps) {
           ) : null}
           <div className="trip-who">
             <Crew value={people} mini={dated} />
-            <Stepper label={t("who")} unit={t("unit", { count: people })} value={people} max={16} onValueChange={(next) => setTrip({ ...trip, people: next })} />
+            <Stepper label={t("who")} unit={t("unit", { count: people })} value={people} max={maxPeople} onValueChange={(next) => setTrip({ ...trip, people: next })} />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { assert, layer } from "@effect/vitest"
 import type { CreateOrder } from "@rent/api-contract"
 import { seed } from "@rent/catalog/seed"
-import { type DataPlan, type Offering, type Plan, type ProductKind, addDays, happyPath, rentalDays } from "@rent/domain"
+import { type DataPlan, type Offering, type Plan, type ProductKind, addDays, happyPath, maxPeople, rentalDays } from "@rent/domain"
 import { Effect } from "effect"
 import { TestClock } from "effect/testing"
 import { Pricing } from "../src/modules/pricing/index.ts"
@@ -47,8 +47,10 @@ const cases: ReadonlyArray<{ readonly name: string; readonly offering: Offering;
   { name: "eSIM ULTRA operator lokal", offering: find("esim", data((p) => p.tier === "ultra" && p.operator !== undefined)) },
   { name: "eSIM satu kuota", offering: find("esim", data((p) => p.data === "fixed")) },
   { name: "eSIM tanpa batas", offering: find("esim", data((p) => p.data === "unlimited")) },
+  { name: "eSIM untuk rombongan terbesar", offering: find("esim", data((p) => p.tier === "ultra" && p.data === "unlimited")), quantity: maxPeople },
   { name: "eSIM multinegara", offering: find("esim", data((p) => p.area !== undefined)) },
   { name: "SIM Card, tiga kartu", offering: find("sim", (_, at) => at === "japan"), quantity: 3 },
+  { name: "SIM Card untuk rombongan terbesar", offering: find("sim", (_, at) => at === "japan"), quantity: maxPeople },
   { name: "SIM Card multinegara", offering: find("sim", data((p) => p.area !== undefined)) },
 ]
 

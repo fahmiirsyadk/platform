@@ -1,5 +1,6 @@
 "use client"
 
+import { maxPeople } from "@rent/domain"
 import { PeoplePicker } from "@rent/ui"
 import { useTranslations } from "next-intl"
 import { useAtom } from "@/lib/atoms"
@@ -20,7 +21,7 @@ export function WhoPanel() {
       : t("eachUnit", { units: countUnits(product, people) })
   return (
     <div className="grid gap-4">
-      <PeoplePicker label={t("label")} value={people} max={16} share={product === "wifi" ? { size: 5, name: t("modem") } : undefined} onValueChange={(next) => setTrip({ ...trip, people: next })} />
+      <PeoplePicker label={t("label")} value={people} max={maxPeople} share={product === "wifi" ? { size: 5, name: t("modem") } : undefined} onValueChange={(next) => setTrip({ ...trip, people: next })} />
       <p className="text-ink-soft" aria-live="polite">
         {note}
       </p>
