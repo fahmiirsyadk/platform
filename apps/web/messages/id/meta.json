@@ -1,0 +1,18 @@
+{
+  "title": "Sewa Pocket WiFi, eSIM dan SIM Card luar negeri | Reroute",
+  "description": "Sewa Pocket WiFi, beli eSIM atau SIM Card untuk {count} destinasi. Lihat total dan deposit di depan, bayar di web, ambil di bandara atau terima di rumah.",
+  "place": {
+    "title": "Pocket WiFi, eSIM dan SIM Card {place}",
+    "description": "Internet di {place}{from, select, none {} other {, sewa Pocket WiFi dari {from} per hari}}. Lihat paket, total dan deposit sebelum bayar."
+  },
+  "places": {
+    "title": "Semua destinasi",
+    "description": "Cari paket Pocket WiFi, eSIM, dan SIM Card untuk {count} destinasi di seluruh dunia."
+  },
+  "signIn": "Masuk atau daftar",
+  "checkout": "Pesan",
+  "track": "Lacak pesanan",
+  "order": "Pesananmu",
+  "invoice": "Invoice",
+  "missing": "Halaman tidak ditemukan"
+}

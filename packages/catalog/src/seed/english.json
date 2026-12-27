@@ -1,0 +1,609 @@
+{
+ "region": {
+  "afrika": {
+   "name": "Africa"
+  },
+  "amerika": {
+   "name": "Americas"
+  },
+  "asia-selatan": {
+   "name": "South and Central Asia"
+  },
+  "asia-tenggara": {
+   "name": "Southeast Asia"
+  },
+  "asia-timur": {
+   "name": "East Asia"
+  },
+  "eropa": {
+   "name": "Europe"
+  },
+  "oseania": {
+   "name": "Oceania"
+  },
+  "timur-tengah": {
+   "name": "Middle East"
+  }
+ },
+ "destination": {
+  "Balearic Islands": {
+   "name": "Balearic Islands"
+  },
+  "Canary islands": {
+   "name": "Canary Islands"
+  },
+  "Chatham Islands": {
+   "name": "Chatham Islands"
+  },
+  "Corfu": {
+   "name": "Corfu, Greece"
+  },
+  "Crete": {
+   "name": "Crete, Greece"
+  },
+  "French Guiana": {
+   "name": "French Guiana"
+  },
+  "Northern Cyprus": {
+   "name": "Northern Cyprus"
+  },
+  "Rhodes": {
+   "name": "Rhodes, Greece"
+  },
+  "Sardinia": {
+   "name": "Sardinia, Italy"
+  },
+  "Sicily": {
+   "name": "Sicily, Italy"
+  },
+  "The Cyclades": {
+   "name": "Cyclades"
+  },
+  "afghanistan": {
+   "name": "Afghanistan"
+  },
+  "aland-islands": {
+   "name": "Åland Islands"
+  },
+  "algeria": {
+   "name": "Algeria"
+  },
+  "antigua-and-barbuda": {
+   "name": "Antigua and Barbuda"
+  },
+  "belgium": {
+   "name": "Belgium"
+  },
+  "bosnia-and-herzegovina": {
+   "name": "Bosnia and Herzegovina"
+  },
+  "brazil": {
+   "name": "Brazil"
+  },
+  "cambodia": {
+   "name": "Cambodia"
+  },
+  "cameroon": {
+   "name": "Cameroon"
+  },
+  "canada": {
+   "name": "Canada"
+  },
+  "cayman-islands": {
+   "name": "Cayman Islands"
+  },
+  "central-african-republic": {
+   "name": "Central African Republic"
+  },
+  "chile": {
+   "name": "Chile"
+  },
+  "colombia": {
+   "name": "Colombia"
+  },
+  "costa-rica": {
+   "name": "Costa Rica"
+  },
+  "croatia": {
+   "name": "Croatia"
+  },
+  "cyprus": {
+   "name": "Cyprus"
+  },
+  "czech-republic": {
+   "name": "Czech Republic"
+  },
+  "dominica": {
+   "name": "Dominica"
+  },
+  "dominican-republic": {
+   "name": "Dominican Republic"
+  },
+  "dr-congo": {
+   "name": "DR Congo"
+  },
+  "ecuador": {
+   "name": "Ecuador"
+  },
+  "egypt": {
+   "name": "Egypt"
+  },
+  "eswatini": {
+   "name": "Eswatini"
+  },
+  "europe": {
+   "name": "Europe"
+  },
+  "faroe-islands": {
+   "name": "Faroe Islands"
+  },
+  "finland": {
+   "name": "Finland"
+  },
+  "france": {
+   "name": "France"
+  },
+  "french-polynesia": {
+   "name": "French Polynesia"
+  },
+  "germany": {
+   "name": "Germany"
+  },
+  "greece": {
+   "name": "Greece"
+  },
+  "hawaii": {
+   "name": "Hawaii, US"
+  },
+  "hungary": {
+   "name": "Hungary"
+  },
+  "iceland": {
+   "name": "Iceland"
+  },
+  "iraq": {
+   "name": "Iraq"
+  },
+  "ireland": {
+   "name": "Ireland"
+  },
+  "isle-of-man": {
+   "name": "Isle of Man"
+  },
+  "italy": {
+   "name": "Italy"
+  },
+  "ivory-coast": {
+   "name": "Ivory Coast"
+  },
+  "jamaica": {
+   "name": "Jamaica"
+  },
+  "japan": {
+   "name": "Japan"
+  },
+  "jordan": {
+   "name": "Jordan"
+  },
+  "kyrgyzstan": {
+   "name": "Kyrgyzstan"
+  },
+  "lithuania": {
+   "name": "Lithuania"
+  },
+  "luxembourg": {
+   "name": "Luxembourg"
+  },
+  "macao": {
+   "name": "Macao"
+  },
+  "madagascar": {
+   "name": "Madagascar"
+  },
+  "maldives": {
+   "name": "Maldives"
+  },
+  "martinique-islands": {
+   "name": "Martinique"
+  },
+  "mexico": {
+   "name": "Mexico"
+  },
+  "monaco": {
+   "name": "Monaco"
+  },
+  "morocco": {
+   "name": "Morocco"
+  },
+  "mozambique": {
+   "name": "Mozambique"
+  },
+  "netherlands": {
+   "name": "Netherlands"
+  },
+  "new-zealand": {
+   "name": "New Zealand"
+  },
+  "nicaragua": {
+   "name": "Nicaragua"
+  },
+  "north-macedonia": {
+   "name": "North Macedonia"
+  },
+  "norway": {
+   "name": "Norway"
+  },
+  "palestine": {
+   "name": "Palestine"
+  },
+  "papua-new-guinea": {
+   "name": "Papua New Guinea"
+  },
+  "philippines": {
+   "name": "Philippines"
+  },
+  "poland": {
+   "name": "Poland"
+  },
+  "puerto-rico": {
+   "name": "Puerto Rico"
+  },
+  "romania": {
+   "name": "Romania"
+  },
+  "russia": {
+   "name": "Russia"
+  },
+  "saint-kitts-and-nevis": {
+   "name": "Saint Kitts and Nevis"
+  },
+  "saint-pierre-and-miquelon": {
+   "name": "Saint Pierre and Miquelon"
+  },
+  "saint-vincent-and-the-grenadines": {
+   "name": "Saint Vincent and Grenadines"
+  },
+  "saudi-arabia": {
+   "name": "Saudi Arabia"
+  },
+  "singapore": {
+   "name": "Singapore"
+  },
+  "south-africa": {
+   "name": "South Africa"
+  },
+  "south-korea": {
+   "name": "South Korea"
+  },
+  "spain": {
+   "name": "Spain"
+  },
+  "sweden": {
+   "name": "Sweden"
+  },
+  "switzerland": {
+   "name": "Switzerland"
+  },
+  "trinidad-and-tobago": {
+   "name": "Trinidad and Tobago"
+  },
+  "turkey": {
+   "name": "Turkey"
+  },
+  "turks-and-caicos": {
+   "name": "Turks and Caicos Islands"
+  },
+  "ukraine": {
+   "name": "Ukraine"
+  },
+  "united-arab-emirates": {
+   "name": "United Arab Emirates"
+  },
+  "united-kingdom": {
+   "name": "United Kingdom"
+  },
+  "united-states": {
+   "name": "United States"
+  },
+  "vatican-city": {
+   "name": "Vatican City"
+  },
+  "virgin-island": {
+   "name": "US Virgin Islands"
+  },
+  "yemen": {
+   "name": "Yemen"
+  }
+ },
+ "area": {
+  "wifi-japan-korea": {
+   "name": "Japan and South Korea"
+  },
+  "wifi-asia": {
+   "name": "16 Asian countries"
+  },
+  "wifi-worldwide": {
+   "name": "119 countries"
+  },
+  "esim-china-hong-kong-macao": {
+   "name": "China, Hong Kong, Macao"
+  },
+  "esim-singapore-malaysia-thailand": {
+   "name": "Singapore, Malaysia, Thailand"
+  },
+  "esim-southeast-asia-5-countries": {
+   "name": "5 Southeast Asian countries"
+  },
+  "esim-asia-11-countries": {
+   "name": "11 Asian countries"
+  },
+  "esim-saudi-turkey-plus": {
+   "name": "Saudi Arabia, Turkey and transit"
+  },
+  "esim-saudi-plus": {
+   "name": "Saudi Arabia and transit"
+  },
+  "esim-asia-17-countries": {
+   "name": "17 Asian countries"
+  },
+  "esim-asia-30-countries": {
+   "name": "31 Asian countries"
+  },
+  "esim-middle-east": {
+   "name": "Middle East"
+  },
+  "esim-middle-east-north-africa": {
+   "name": "Middle East and North Africa"
+  },
+  "esim-local-global-orange": {
+   "name": "138 countries"
+  },
+  "esim-global-108-countries": {
+   "name": "110 countries"
+  },
+  "esim-global": {
+   "name": "130 countries"
+  },
+  "esim-global-365": {
+   "name": "72 countries, valid for a year"
+  },
+  "esim-local-united-kingdom-europe": {
+   "name": "United Kingdom and Europe"
+  },
+  "esim-europe": {
+   "name": "Europe"
+  },
+  "esim-europe-balkan": {
+   "name": "Europe and the Balkans"
+  },
+  "esim-europe-and-united-states": {
+   "name": "Europe and the United States"
+  },
+  "esim-united-states-canada-mexico": {
+   "name": "United States, Canada, Mexico"
+  },
+  "sim-asia-australia-11-countries": {
+   "name": "10 countries in Asia and Australia"
+  },
+  "sim-singapore-malaysia-thailand": {
+   "name": "Singapore, Malaysia, Thailand"
+  },
+  "sim-middle-east-8-countries": {
+   "name": "8 Middle Eastern countries"
+  },
+  "sim-saudi-turkey-plus": {
+   "name": "Saudi Arabia, Turkey and transit"
+  },
+  "sim-saudi-arabia-transit-countries": {
+   "name": "Saudi Arabia and transit countries"
+  },
+  "sim-southeast-asia": {
+   "name": "Southeast Asia"
+  },
+  "sim-china-hong-kong-macao": {
+   "name": "China, Hong Kong, Macao"
+  },
+  "sim-hong-kong-macao": {
+   "name": "Hong Kong and Macao"
+  },
+  "sim-greater-china": {
+   "name": "Greater China"
+  },
+  "sim-asia-13-countries": {
+   "name": "13 Asian countries"
+  },
+  "sim-asia-australia-27-countries": {
+   "name": "23 countries in Asia and Australia"
+  },
+  "sim-europe": {
+   "name": "Europe"
+  },
+  "sim-europe-balkans": {
+   "name": "Europe and the Balkans"
+  },
+  "sim-united-states-canada": {
+   "name": "United States and Canada"
+  },
+  "sim-oceania": {
+   "name": "Australia and New Zealand"
+  }
+ },
+ "banner": {
+  "wifi": {
+   "name": "Pocket WiFi",
+   "title": "One modem,",
+   "script": "everyone online",
+   "text": "Split it five ways and share the internet in {destinasi} destinations. No SIM swapping.",
+   "action": "Rent a modem"
+  },
+  "esim": {
+   "name": "eSIM",
+   "title": "Land,",
+   "script": "and you're online",
+   "text": "Install your eSIM at home with one scan. Your WhatsApp number stays the same.",
+   "action": "Buy an eSIM"
+  },
+  "sim": {
+   "name": "SIM card",
+   "title": "Pop the card in,",
+   "script": "and go",
+   "text": "Already active when it reaches your door. For phones that don't support eSIM.",
+   "action": "Buy a SIM card"
+  },
+  "umrah": {
+   "name": "Umrah and Hajj",
+   "title": "Call home",
+   "script": "from the Holy Land",
+   "text": "Clear video calls from Makkah, Madinah and Jeddah, without relying on hotel WiFi.",
+   "action": "See Umrah plans"
+  }
+ },
+ "product": {
+  "wifi": {
+   "pitch": "One modem, shared by five"
+  },
+  "esim": {
+   "pitch": "Scan the QR, online right away"
+  },
+  "sim": {
+   "pitch": "A physical card, delivered free"
+  }
+ },
+ "campaign": {
+  "natal-2026": {
+   "name": "Christmas Promo",
+   "text": "Save more on Christmas and New Year trips, to every destination."
+  }
+ },
+ "booth": {
+  "cgk-t3": {
+   "name": "Soekarno-Hatta Terminal 3",
+   "place": "Reroute booth, after check-in",
+   "hours": "Open 24 hours"
+  },
+  "cgk-t2f": {
+   "name": "Soekarno-Hatta Terminal 2F",
+   "place": "Reroute booth",
+   "hours": "Open 24 hours"
+  },
+  "sub": {
+   "name": "Juanda Airport, Surabaya",
+   "place": "Reroute booth",
+   "hours": "Open 24 hours"
+  }
+ },
+ "office": {
+  "name": "Reroute Building, 2nd floor",
+  "hours": "Monday to Friday, 09:00 to 17:00"
+ },
+ "question": {
+  "umum-1": {
+   "question": "Pocket WiFi, eSIM, or SIM card?",
+   "answer": "Traveling with family or friends: Pocket WiFi, since one modem is shared. Traveling alone and your phone supports eSIM: eSIM is the most convenient. Phone doesn't support eSIM yet: SIM card."
+  },
+  "umum-2": {
+   "question": "How is this different from a carrier roaming plan?",
+   "answer": "You pay for one plan up front, at a clear price. The modem connects to a local carrier in your destination country and can be used by several devices at once."
+  },
+  "umum-3": {
+   "question": "Are there any hidden fees?",
+   "answer": "No. The rental, delivery, discounts and deposit are shown separately before you pay. Cancellation is free as long as the device hasn't been shipped or picked up."
+  },
+  "umum-4": {
+   "question": "How long does delivery take?",
+   "answer": "Regular delivery is free and takes 3 to 4 working days. If there isn't enough time, we only show the option to pick up at the airport or office."
+  },
+  "wifi-1": {
+   "question": "How many devices can connect?",
+   "answer": "The 4G modem supports up to 5 devices, Ultra 5G up to 16 devices. Phones, laptops and tablets use the same WiFi."
+  },
+  "wifi-2": {
+   "question": "What's the difference between Savvy and Plus?",
+   "answer": "Both are unlimited. Savvy gives 1 GB of full-speed data a day (600 MB on the 16-country Asia plan and the 119-country plan), then 512 Kbps until midnight. Plus has no daily limit, so it suits streaming and video calls."
+  },
+  "wifi-7": {
+   "question": "When does the modem arrive, and when should I order?",
+   "answer": "Regular delivery is free and takes 3 to 4 working days, so order no later than 3 days before you leave. If there isn't enough time, just pick it up at the airport booth after check-in."
+  },
+  "wifi-8": {
+   "question": "Can I pick up the modem at the airport?",
+   "answer": "Yes. Our booths at Soekarno-Hatta Terminal 3, Terminal 2F, and Juanda are open 24 hours, right after check-in. Or pick it up yourself at our office on working days."
+  },
+  "wifi-3": {
+   "question": "How long does the battery last?",
+   "answer": "About 15 to 20 hours for the 4G modem. Ultra 5G lasts about 11 hours on 5G and 15 hours on 4G. A charger and universal adapter are included."
+  },
+  "wifi-9": {
+   "question": "How do I return the modem?",
+   "answer": "No later than 2 days after your last rental day, with everything from the box. Drop it off at any Indomaret through Indopaket, call an RPX courier, or hand it in at our booth or office. Upload its receipt number on the Track order page."
+  },
+  "wifi-5": {
+   "question": "What if I return the modem late?",
+   "answer": "The limit is 2 days after your last rental day. After that the late fee is Rp50,000 a day, and it stops counting as soon as you upload the receipt number."
+  },
+  "wifi-4": {
+   "question": "Is there a deposit, and when is it refunded?",
+   "answer": "Yes, one deposit for each modem. We transfer it back within 3 working days after we receive the modem in good condition."
+  },
+  "wifi-10": {
+   "question": "What if it won't connect?",
+   "answer": "Scan the help QR code on the back of the modem, or chat with a consultant on WhatsApp, 24 hours a day. If it still won't connect, we replace the unit or refund your money in full."
+  },
+  "wifi-6": {
+   "question": "What if the modem is lost or damaged?",
+   "answer": "Contact a consultant right away so we can block the modem's access. The replacement cost depends on the device type and the rental terms."
+  },
+  "esim-1": {
+   "question": "Does my phone support eSIM?",
+   "answer": "Open the phone app and dial *#06#. If an EID number appears, your phone supports eSIM."
+  },
+  "esim-2": {
+   "question": "When should I install the eSIM?",
+   "answer": "Install it before you fly, while you still have WiFi. The validity period starts counting only when the eSIM first connects in the destination country."
+  },
+  "esim-5": {
+   "question": "When is the QR code sent?",
+   "answer": "Within 1 minute of payment, to the email on the order, with install guides for iPhone and Android."
+  },
+  "esim-3": {
+   "question": "What's the difference between GO, MAX and ULTRA?",
+   "answer": "GO and MAX both work with all apps and hotspot. The difference: GO uses the standard network, and TikTok only works on iPhones running iOS 17 or later. MAX is faster, and TikTok works on both iPhone and Android. ULTRA uses the local carrier network in the destination country."
+  },
+  "esim-4": {
+   "question": "Does my Indonesian number stay active?",
+   "answer": "Yes. Your main SIM still receives calls, SMS and OTPs, while the eSIM is used for data."
+  },
+  "esim-6": {
+   "question": "Can I share it through a hotspot?",
+   "answer": "Yes, on the GO and MAX plans. The data is used up together by all connected devices."
+  },
+  "esim-7": {
+   "question": "What if the eSIM won't connect?",
+   "answer": "Make sure the eSIM is selected as your mobile data line and data roaming is on. If it still won't connect, chat with a consultant on WhatsApp, 24 hours a day. If the problem is on our side, you get a full refund."
+  },
+  "sim-1": {
+   "question": "What does my phone need?",
+   "answer": "A phone with a physical SIM slot that isn't locked to a carrier. The card is 3-in-1, so it fits Mini, Micro or Nano slots. No eSIM support needed."
+  },
+  "sim-2": {
+   "question": "Do I need to register my identity?",
+   "answer": "No. The card is already active: put it in just before you land, then turn on data roaming."
+  },
+  "sim-3": {
+   "question": "When does the card arrive?",
+   "answer": "Free delivery within 3 to 4 working days, so order no later than 3 days before you leave. If time is tight, pick it up at the airport booth after check-in."
+  },
+  "sim-4": {
+   "question": "Can I make calls and send SMS?",
+   "answer": "The plans on this page are for data only. WhatsApp, including its calls, still works over data, with your usual Indonesian number."
+  },
+  "sim-5": {
+   "question": "Do I need to return it?",
+   "answer": "No. The card is yours. Just remove it when you get home and put your Indonesian card back in."
+  },
+  "sim-6": {
+   "question": "What if it won't connect?",
+   "answer": "Make sure data roaming is on. If it still won't connect, chat with a consultant on WhatsApp, 24 hours a day. If the problem is on our side, you get a full refund."
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+  "frame": {
+    "skip": "Skip to content"
+  },
+  "logo": {
+    "home": "Reroute, go to the home page"
+  },
+  "header": {
+    "search": "Search destinations"
+  },
+  "menuButton": {
+    "open": "Open menu"
+  },
+  "topBar": {
+    "ask": "Not sure which one? Ask a consultant, 24 hours",
+    "chat": "Chat 24/7",
+    "codeHint": "Save with a code",
+    "copyCode": "Copy voucher code {code}, {percent}% off",
+    "copied": "Code {code} copied",
+    "announcement": "Promo announcement",
+    "promo": "Promo",
+    "wifi": "<hide>WiFi</hide> save up to <money>{amount}</money>",
+    "esim": "eSIM & SIM save up to <money>{amount}</money>",
+    "campaignSave": "save <num>{percent}%</num>",
+    "seeVouchers": "See vouchers",
+    "vouchers": "Vouchers",
+    "close": "Close announcement"
+  },
+  "voucher": {
+    "title": "Promos and vouchers",
+    "intro": "Copy the code, then paste it into your order summary before you pay. Up to {count, plural, one {# voucher} other {# vouchers}} can be used together.",
+    "list": "Voucher codes",
+    "pickFirst": "Choose a destination first",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyCode": "Copy code {code}",
+    "copiedCode": "Code {code} copied",
+    "cap": "{product} up to {amount}"
+  },
+  "summary": {
+    "total": "Total to pay"
+  },
+  "devices": {
+    "kindPhone": "Phone",
+    "kindTablet": "Tablet",
+    "kindWatch": "Watch",
+    "search": "Brand or model",
+    "example": "iPhone 15",
+    "kind": "Device type",
+    "title": "Phones that support eSIM",
+    "description": "The phone also has to be unlocked from its carrier, and some versions sold abroad don't have eSIM.",
+    "searchHint": "Search the list by brand or model",
+    "open": "{label}, list of phones that support eSIM",
+    "notFound": "Not on the list, but that doesn't mean it can't work. Dial *#06# in the phone app. If an EID number shows up, eSIM can be used.",
+    "unsure": "Still not sure?",
+    "askWhatsapp": "Ask on WhatsApp",
+    "ask": "Hi, does my phone support eSIM?",
+    "askDevice": "Hi, does my phone ({device}) support eSIM?"
+  },
+  "mega": {
+    "products": "Products",
+    "destinations": "Destinations",
+    "umrah": "Umrah and Hajj",
+    "main": "Main menu",
+    "from": "From {price}",
+    "helpChoose": "Help me choose",
+    "perPerson": "Compare per person",
+    "stay": "How renting and returning works",
+    "ultraModem": "Ultra 5G modem",
+    "faq": "Questions and answers",
+    "help": "Help",
+    "wifi": "WiFi",
+    "track": "Track order",
+    "tripsIn": "Destinations in this promo",
+    "until": "Until {date}",
+    "allDestinations": "All {count, plural, one {# destination} other {# destinations}}",
+    "searchPlaces": "Search countries, cities, or regions",
+    "popular": "Most visited",
+    "byRegion": "By region",
+    "pilgrimTitle": "Options for pilgrims",
+    "saudi": "Signal in Makkah, Madinah, and Jeddah",
+    "travelGroups": "Travel groups",
+    "askGroup": "Ask for a group price",
+    "askGroupMessage": "Hi, I'd like to ask about group prices for Umrah or Hajj.",
+    "fiveG": "5G",
+    "onePhone": "Going with one phone",
+    "familyGroup": "Family or group",
+    "noEsim": "A phone that can't use eSIM yet"
+  },
+  "menu": {
+    "back": "Back to menu",
+    "close": "Close menu",
+    "menu": "Menu",
+    "products": "Products",
+    "destinations": "Destinations",
+    "umrah": "Umrah and Hajj",
+    "destinationLabel": "Destination",
+    "where": "Where to?",
+    "perDay": "a day",
+    "perPlan": "per plan",
+    "voucherTitle": "Promos and vouchers",
+    "codes": "codes",
+    "voucherLine": "<bold>{code}</bold>, {percent}% off",
+    "allDestinations": "All {count, plural, one {# destination} other {# destinations}}",
+    "accountLabel": "Account: {label}",
+    "signIn": "Sign in or register",
+    "track": "Track order",
+    "stay": "How renting and returning works",
+    "faq": "Questions and answers",
+    "popular": "Most visited",
+    "byRegion": "By region",
+    "campaignLine": "{text} Until {date}.",
+    "tripsIn": "Destinations in this promo",
+    "saudi": "Saudi Arabia",
+    "makkahMadinah": "Makkah and Madinah",
+    "ultraSeats": "Up to 16 devices",
+    "from": "From {price}",
+    "askGroup": "Ask for a group price",
+    "consultant": "Ask a consultant, 24 hours",
+    "more": "More",
+    "ultra": "Ultra 5G"
+  },
+  "footer": {
+    "order": "Order",
+    "popular": "Popular destinations",
+    "help": "Help",
+    "stay": "How renting and returning works",
+    "split": "Split the cost",
+    "faq": "Questions and answers",
+    "consultant": "Ask a consultant",
+    "track": "Track order",
+    "disclaimer": "Reroute is a brand concept for a technical test. It is not a real service, and payments here are only simulated."
+  },
+  "notFound": {
+    "title": "This page",
+    "script": "isn't here",
+    "body": "The address may have a typo, or the page may have moved. Which country are you heading to?",
+    "home": "Go to the home page"
+  },
+  "error": {
+    "title": "We couldn't open this page",
+    "body": "Something went wrong on our side. Orders you've already placed are safe.",
+    "retry": "Try again",
+    "track": "Track order"
+  },
+  "track": {
+    "lead": "Where is",
+    "script": "your order?"
+  },
+  "language": {
+    "long": "Bahasa Indonesia",
+    "short": "ID"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "card": {
+    "section": "Book internet for your trip",
+    "mascot": "Change the Reroute mascot's expression",
+    "label": {
+      "where": "Destination",
+      "when": "Departure",
+      "who": "People",
+      "plan": "Plan"
+    },
+    "question": {
+      "where": "Where to?",
+      "when": "Pick dates",
+      "who": "How many people?",
+      "plan": "Pick a plan"
+    },
+    "close": "Close",
+    "next": "Next",
+    "order": "Order {amount}",
+    "orderNow": "Order now",
+    "check": "Check prices",
+    "range": "{start} – {end}, {days, plural, one {# day} other {# days}}",
+    "people": "{count, plural, one {# person} other {# people}}",
+    "esimAsk": "Can my phone use eSIM?",
+    "esimTitle": "Check in five seconds",
+    "esimDesc": "Open the phone app and dial this code as if you were calling.",
+    "esimBody": "If an EID number shows up, your phone supports eSIM. If not, a SIM card gives you the same internet on a regular card.",
+    "esimSim": "Use a SIM card instead",
+    "perPerson": "{amount} per person",
+    "perPersonDeposit": "{amount} per person, plus <hint>a {deposit} deposit</hint>",
+    "depositNote": "Back to your bank account within 3 working days after we receive the modem in good condition."
+  },
+  "areaPicker": {
+    "search": "Search countries",
+    "placeholder": "Korea, Bangkok, Paris",
+    "chosenList": "Chosen countries",
+    "remove": "Remove {name}",
+    "countries": "Countries",
+    "noCover": "No combined plan covers that country yet.",
+    "allChosen": "You've already picked every country in this plan.",
+    "covers": "Covers all of them",
+    "line": "{quota}, {price} {per}",
+    "finderTitle": "{name}, and where else?",
+    "addCountry": "Add country",
+    "validIn": "Valid in {name}",
+    "seeCountries": "See the countries",
+    "homeOnly": "{home} only",
+    "change": "Change",
+    "sheetDesc": "One and the same plan connects in all of these countries.",
+    "close": "Close",
+    "from": "From {home},",
+    "script": "where else next?",
+    "findByCountry": "Search by country",
+    "findHint": "Name the country and we'll find the cheapest plan for it."
+  },
+  "areaOption": {
+    "unlimited": "Unlimited",
+    "daily": "{size} a day",
+    "total": "{size} total",
+    "tier": "{tier} plan",
+    "perDay": "a day",
+    "forDays": "for {days, plural, one {# day} other {# days}}",
+    "sameAs": "The price is the same as {name} alone."
+  },
+  "noPlan": {
+    "ask": "Hi, I'd like to ask about {product} for {place}.",
+    "askConsultant": "Ask a consultant",
+    "viaTitle": "Use the {name} plan, {place} is already included",
+    "viaText": "One {product} for {count, plural, one {# country} other {# countries}}, from {price}. Move on to neighbouring countries without buying again.",
+    "viaPick": "Choose the {name} plan",
+    "unavailable": "{product} isn't available for {place} yet",
+    "unavailableText": "Here's what you can use there.",
+    "see": "See {product}",
+    "viaConsultant": "Book {product} for {place} through a consultant",
+    "consultantText": "The price isn't on the website yet. Tell a consultant your dates and how many people are going, and they'll work out the plan. They answer 24 hours a day."
+  },
+  "when": {
+    "clear": "Clear",
+    "done": "Done",
+    "simDeparts": "You leave on {date}.",
+    "simLead": "The card is shipped first, so order at least {days, plural, one {# day} other {# days}} before you leave.",
+    "hint": "Pick a departure date. The earliest is {lead, plural, one {# day} other {# days}} from today, and a rental is at least {min, plural, one {# day} other {# days}}.",
+    "pickReturn": "pick your return date",
+    "returnBy": "Return the modem by {date}",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "quick": "Quick pick",
+    "length": "Trip length",
+    "to": "to"
+  },
+  "whenField": {
+    "depart": "Departure",
+    "pickDate": "Pick a date",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "return": "Return"
+  },
+  "who": {
+    "label": "Number of people",
+    "modem": "Modem",
+    "modems": "{count} 4G modems, or one Ultra 5G for everyone.",
+    "oneModem": "One modem is enough. Every phone and laptop connects to it.",
+    "eachUnit": "{units}, one for each person."
+  },
+  "trip": {
+    "moreModems": "You need {count} 4G modems.",
+    "moreUltra": "You need {count} 4G modems, or just one Ultra 5G modem.",
+    "depart": "Departure",
+    "pickDate": "Pick a date",
+    "who": "Who's going",
+    "unit": "{count, plural, one {person} other {people}}"
+  },
+  "price": {
+    "ask": "Ask for a price",
+    "from": "From {price}",
+    "start": "from",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "daysNote": "The price for your {count}-day trip.",
+    "perDay": "/day"
+  },
+  "coupon": {
+    "unknown": "This code isn't recognised. Check the letters again.",
+    "product": "This coupon doesn't apply to {product}.",
+    "used": "This coupon is already applied.",
+    "limit": "Up to {count, plural, one {# coupon} other {# coupons}} per order."
+  },
+  "products": {
+    "label": "Product type"
+  }
+}

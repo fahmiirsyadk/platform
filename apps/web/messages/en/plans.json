@@ -1,0 +1,138 @@
+{
+  "perDay": "a day",
+  "days": "{count, plural, one {# day} other {# days}}",
+  "forDays": "for {count, plural, one {# day} other {# days}}",
+  "perUnitDays": "per {unit}, {count, plural, one {# day} other {# days}}",
+  "perUnit": "per {unit}",
+  "forUnits": "{amount} for {units}",
+  "unlimited": "Unlimited",
+  "fixed": "Fixed data",
+  "fullSpeed": "Full speed",
+  "allDay": "all day long",
+  "fullSpeedDay": "full-speed data a day",
+  "recommended": "Recommended",
+  "cheapest": "Cheapest",
+  "chosen": "Selected",
+  "choose": "Choose",
+  "back": "Back to GO and MAX",
+  "checkPhone": "Check your phone",
+  "pickData": "Choose data",
+  "dataType": "Data type",
+  "dataLength": "Data and plan length",
+  "networksFor": "Networks for {count, plural, one {# day} other {# days}}",
+  "esimTypes": "eSIM types",
+  "simPlans": "SIM card plans",
+  "anyApp": "All other apps, including hotspot",
+  "dayOption": "{count, plural, one {# day} other {# days}}, {amount}",
+  "wifi": {
+    "label": "Pocket WiFi plans",
+    "needs": "Needs {units}",
+    "total": "{amount} for {count, plural, one {# day} other {# days}}",
+    "use": {
+      "savvy": {
+        "label": "Lightest",
+        "quota": "1 GB",
+        "unit": "full-speed data a day",
+        "promise": "After that it keeps working, at 512 Kbps",
+        "title": "For maps, chat and social media"
+      },
+      "plus": {
+        "label": "Unlimited",
+        "quota": "Full speed",
+        "unit": "all day long",
+        "promise": "Your data won't run out halfway through the day",
+        "title": "For streaming and video calls"
+      },
+      "ultra": {
+        "label": "Fastest",
+        "quota": "20 GB",
+        "unit": "5G full-speed data a day",
+        "promise": "After that it keeps working, at 5 Mbps",
+        "title": "For up to 16 devices"
+      }
+    }
+  },
+  "esim": {
+    "go": {
+      "label": "Standard network",
+      "size": "Standard",
+      "unit": "enough for daily use",
+      "title": "All other apps and hotspot work"
+    },
+    "max": {
+      "label": "Recommended",
+      "size": "Fast",
+      "unit": "priority network",
+      "title": "For video calls and work"
+    }
+  },
+  "tiktok": {
+    "none": "TikTok doesn't work",
+    "ios": "TikTok on iPhone only",
+    "ios17": "TikTok on iPhone, iOS 17 or later",
+    "all": "TikTok on iPhone and Android"
+  },
+  "tiktokShort": {
+    "none": "Doesn't work",
+    "ios": "iPhone only",
+    "ios17": "iPhone, iOS 17 or later",
+    "all": "iPhone and Android"
+  },
+  "quota": {
+    "total": "total",
+    "then": "then {speed}",
+    "nonstop": "full speed nonstop",
+    "length": "Plan length for {name} {note}"
+  },
+  "promise": {
+    "fixed": "One data allowance for the whole trip",
+    "fup": "After fair use, {speed}",
+    "none": "No daily quota"
+  },
+  "ultra": {
+    "door": "Local operator networks",
+    "doorSub": "The same networks locals use",
+    "from": "from <big>{amount}</big>",
+    "open": "See local plans",
+    "local": "Local operator",
+    "choose": "Choose a network",
+    "networks": "Network operators",
+    "summary": "{count, plural, one {# plan} other {# plans}}, from <price>{amount}</price>",
+    "howLong": "How long?",
+    "length": "Plan length",
+    "plansAt": "Plans on {operator}",
+    "plansOf": "{operator} plans",
+    "unlimitedSpeed": "Unlimited {speed}",
+    "trueUnlimited": "True Unlimited"
+  },
+  "compare": {
+    "button": "Compare",
+    "buttonAria": "Compare {names}",
+    "title": "{names}, what's the difference?",
+    "about": "All plans connect right away. The difference is speed and network.",
+    "picked": "{tier} selected",
+    "pick": "Choose {tier}",
+    "price": "{amount} for {count, plural, one {# day} other {# days}}",
+    "rows": {
+      "speed": "Speed",
+      "network": "Network",
+      "tiktok": "TikTok",
+      "fit": "Good for"
+    },
+    "speed": {
+      "go": "Standard and steady",
+      "max": "Fast, priority network",
+      "ultra": "The same as locals use"
+    },
+    "network": {
+      "go": "Standard partner",
+      "max": "Priority partner"
+    },
+    "fit": {
+      "go": "Maps, chat, short trips",
+      "max": "Streaming, video calls, work",
+      "ultra": "Anyone who wants a local network"
+    },
+    "both": "GO and MAX both work with all other apps and hotspot."
+  }
+}

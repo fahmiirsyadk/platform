@@ -1,0 +1,9 @@
+{
+  "name": "@rent/api-contract",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@rent/domain": "*", "effect": "4.2.2" }
+}

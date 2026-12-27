@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rerouteSmtp00001",
+    "name": "SMTP Reroute",
+    "type": "smtp",
+    "data": {
+      "user": "={{ $env.REROUTE_SMTP_USER }}",
+      "password": "={{ $env.REROUTE_SMTP_PASSWORD }}",
+      "host": "={{ $env.REROUTE_SMTP_HOST }}",
+      "port": "={{ Number($env.REROUTE_SMTP_PORT) }}",
+      "secure": "={{ $env.REROUTE_SMTP_SECURE === 'true' }}",
+      "disableStartTls": true,
+      "hostName": ""
+    }
+  },
+  {
+    "id": "rerouteMailpit01",
+    "name": "Mailpit",
+    "type": "smtp",
+    "data": {
+      "user": "",
+      "password": "",
+      "host": "={{ $env.REROUTE_MAILPIT_HOST }}",
+      "port": 1025,
+      "secure": false,
+      "disableStartTls": true,
+      "hostName": ""
+    }
+  }
+]

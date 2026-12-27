@@ -1,0 +1,21 @@
+{
+  "title": "Cart",
+  "name": "{product} for {place}",
+  "people": "{count, plural, one {# person} other {# people}}",
+  "past": "These dates have passed. Pick new ones first.",
+  "remove": "Remove {name}",
+  "deposit": "Includes a {amount} deposit",
+  "change": "Change",
+  "pay": "Pay",
+  "oneByOne": "Paid one at a time",
+  "all": "Total <big>{amount}</big>",
+  "empty": "Your cart is empty",
+  "find": "Find a destination",
+  "content": "Cart items",
+  "titleCount": "Cart, {count, plural, one {# order} other {# orders}}",
+  "updated": "Cart updated",
+  "added": "Added to cart",
+  "open": "View cart",
+  "update": "Update cart",
+  "add": "Add to cart"
+}

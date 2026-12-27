@@ -1,0 +1,21 @@
+{
+  "title": "Keranjang",
+  "name": "{product} {place}",
+  "people": "{count} orang",
+  "past": "Tanggalnya sudah lewat. Ganti dulu tanggalnya.",
+  "remove": "Hapus {name}",
+  "deposit": "Termasuk deposit {amount}",
+  "change": "Ubah",
+  "pay": "Bayar",
+  "oneByOne": "Dibayar satu per satu",
+  "all": "Semuanya <big>{amount}</big>",
+  "empty": "Belum ada isinya",
+  "find": "Cari tujuan",
+  "content": "Isi keranjang",
+  "titleCount": "Keranjang, {count} pesanan",
+  "updated": "Keranjang diperbarui",
+  "added": "Masuk keranjang",
+  "open": "Lihat keranjang",
+  "update": "Perbarui keranjang",
+  "add": "Masukkan keranjang"
+}

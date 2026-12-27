@@ -1,0 +1,154 @@
+{
+  "frame": {
+    "skip": "Langsung ke isi"
+  },
+  "logo": {
+    "home": "Reroute, ke beranda"
+  },
+  "header": {
+    "search": "Cari tujuan"
+  },
+  "menuButton": {
+    "open": "Buka menu"
+  },
+  "topBar": {
+    "ask": "Bingung pilih? Tanya konsultan 24 jam",
+    "chat": "Chat 24 jam",
+    "codeHint": "Hemat pakai kode",
+    "copyCode": "Salin kode voucher {code}, diskon {percent}%",
+    "copied": "Kode {code} disalin",
+    "announcement": "Pengumuman promo",
+    "promo": "Promo",
+    "wifi": "<hide>WiFi</hide> hemat s.d. <money>{amount}</money>",
+    "esim": "eSIM & SIM hemat s.d. <money>{amount}</money>",
+    "campaignSave": "hemat <num>{percent}%</num>",
+    "seeVouchers": "Lihat voucher",
+    "vouchers": "Voucher",
+    "close": "Tutup pengumuman"
+  },
+  "voucher": {
+    "title": "Promo dan voucher",
+    "intro": "Salin kodenya, lalu tempel di ringkasan pesanan sebelum bayar. Sampai {count} voucher bisa dipakai bersamaan.",
+    "list": "Daftar kode voucher",
+    "pickFirst": "Pilih tujuan dulu",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "copyCode": "Salin kode {code}",
+    "copiedCode": "Kode {code} disalin",
+    "cap": "{product} s.d. {amount}"
+  },
+  "summary": {
+    "total": "Total bayar"
+  },
+  "devices": {
+    "kindPhone": "HP",
+    "kindTablet": "Tablet",
+    "kindWatch": "Jam tangan",
+    "search": "Merek atau model",
+    "example": "iPhone 15",
+    "kind": "Jenis perangkat",
+    "title": "HP yang mendukung eSIM",
+    "description": "HP-nya juga harus tidak terkunci operator, dan beberapa versi dari luar negeri tidak punya eSIM.",
+    "searchHint": "Cari merek atau modelnya di daftar",
+    "open": "{label}, daftar HP yang mendukung eSIM",
+    "notFound": "Tidak ada di daftar, tetapi belum tentu tidak bisa. Tekan *#06# di aplikasi telepon: kalau muncul nomor EID, eSIM bisa dipakai.",
+    "unsure": "Masih ragu?",
+    "askWhatsapp": "Tanya lewat WhatsApp",
+    "ask": "Halo, apakah HP saya mendukung eSIM?",
+    "askDevice": "Halo, apakah HP saya ({device}) mendukung eSIM?"
+  },
+  "mega": {
+    "products": "Produk",
+    "destinations": "Destinasi",
+    "umrah": "Umrah dan haji",
+    "main": "Menu utama",
+    "from": "Mulai {price}",
+    "helpChoose": "Bantu pilih",
+    "perPerson": "Bandingkan per orang",
+    "stay": "Cara sewa dan kembali",
+    "ultraModem": "Modem Ultra 5G",
+    "faq": "Tanya jawab",
+    "help": "Bantuan",
+    "wifi": "WiFi",
+    "track": "Lacak pesanan",
+    "tripsIn": "Tujuan yang ikut",
+    "until": "Sampai {date}",
+    "allDestinations": "Semua {count} destinasi",
+    "searchPlaces": "Cari negara, kota, atau kawasan",
+    "popular": "Paling sering dituju",
+    "byRegion": "Menurut kawasan",
+    "pilgrimTitle": "Pilihan untuk jamaah",
+    "saudi": "Sinyal di Makkah, Madinah, dan Jeddah",
+    "travelGroups": "Rombongan travel",
+    "askGroup": "Minta harga rombongan",
+    "askGroupMessage": "Halo, saya mau tanya harga rombongan umrah atau haji.",
+    "fiveG": "5G",
+    "onePhone": "Pergi dengan satu ponsel",
+    "familyGroup": "Keluarga atau rombongan",
+    "noEsim": "Ponsel yang belum bisa eSIM"
+  },
+  "menu": {
+    "back": "Kembali ke menu",
+    "close": "Tutup menu",
+    "menu": "Menu",
+    "products": "Produk",
+    "destinations": "Destinasi",
+    "umrah": "Umrah dan haji",
+    "destinationLabel": "Tujuan",
+    "where": "Mau ke mana?",
+    "perDay": "per hari",
+    "perPlan": "per paket",
+    "voucherTitle": "Promo dan voucher",
+    "codes": "kode",
+    "voucherLine": "<bold>{code}</bold>, potongan {percent}%",
+    "allDestinations": "Semua {count} destinasi",
+    "accountLabel": "Akun {label}",
+    "signIn": "Masuk atau daftar",
+    "track": "Lacak pesanan",
+    "stay": "Cara sewa dan kembali",
+    "faq": "Tanya jawab",
+    "popular": "Paling sering dituju",
+    "byRegion": "Menurut kawasan",
+    "campaignLine": "{text} Sampai {date}.",
+    "tripsIn": "Tujuan yang ikut",
+    "saudi": "Arab Saudi",
+    "makkahMadinah": "Makkah dan Madinah",
+    "ultraSeats": "Sampai 16 perangkat",
+    "from": "Mulai {price}",
+    "askGroup": "Minta harga rombongan",
+    "consultant": "Tanya konsultan 24 jam",
+    "more": "Lainnya",
+    "ultra": "Ultra 5G"
+  },
+  "footer": {
+    "order": "Pesan",
+    "popular": "Tujuan populer",
+    "help": "Bantuan",
+    "stay": "Cara sewa dan kembali",
+    "split": "Hitung patungan",
+    "faq": "Tanya jawab",
+    "consultant": "Tanya konsultan",
+    "track": "Lacak pesanan",
+    "disclaimer": "Reroute adalah konsep merek untuk tes teknis. Bukan layanan sungguhan, dan pembayaran di sini hanya simulasi."
+  },
+  "notFound": {
+    "title": "Halaman ini",
+    "script": "tidak ada",
+    "body": "Alamatnya mungkin salah ketik atau sudah pindah. Mau ke negara mana?",
+    "home": "Ke beranda"
+  },
+  "error": {
+    "title": "Halaman ini belum bisa dibuka",
+    "body": "Ada yang gagal di sisi kami. Pesanan yang sudah dibuat tetap tersimpan.",
+    "retry": "Coba lagi",
+    "track": "Lacak pesanan"
+  },
+  "track": {
+    "lead": "Pesananmu",
+    "script": "sampai mana?"
+  },
+  "language": {
+    "long": "English",
+    "short": "EN"
+  }
+}

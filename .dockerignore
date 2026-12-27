@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/next-env.d.ts
+**/test
+.git
+.env
+.env.*
+tools
+apps/web/foto-mentah

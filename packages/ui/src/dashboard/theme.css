@@ -1,0 +1,100 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
+@theme {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: var(--color-on-brand);
+  --color-secondary: var(--color-fog);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-fog);
+  --color-muted-foreground: var(--color-ink-soft);
+  --color-accent: var(--color-brand-tint);
+  --color-accent-foreground: var(--color-ink);
+  --color-border: var(--color-line);
+  --color-input: var(--color-field);
+  --color-ring: var(--color-brand-deep);
+
+  --color-info: var(--color-brand);
+  --color-info-foreground: var(--color-ink);
+  --color-warning: var(--color-sun);
+  --color-warning-foreground: var(--color-ink);
+  --color-success: var(--color-brand-deep);
+  --color-success-foreground: var(--color-ink);
+  --color-destructive: var(--color-red-text);
+  --color-destructive-foreground: var(--color-red-text);
+  --color-invert: var(--color-ink);
+  --color-invert-foreground: var(--color-white);
+  --color-focus: var(--color-brand);
+  --color-focus-foreground: var(--color-ink);
+
+  --color-sidebar: var(--color-white);
+  --color-sidebar-foreground: var(--color-ink);
+  --color-sidebar-primary: var(--color-brand);
+  --color-sidebar-primary-foreground: var(--color-on-brand);
+  --color-sidebar-accent: var(--color-fog);
+  --color-sidebar-accent-foreground: var(--color-brand-ink);
+  --color-sidebar-border: var(--color-line);
+  --color-sidebar-ring: var(--color-brand-deep);
+
+  --color-chart-1: var(--color-brand-ink);
+  --color-chart-first: var(--color-brand-deep);
+  --color-chart-second: var(--color-brand);
+
+  --text-xs: var(--text-caption);
+  --text-xs--line-height: 1.4;
+  --text-sm: var(--text-caption);
+  --text-sm--line-height: 1.4;
+  --text-base: var(--text-body);
+  --text-base--line-height: 1.4;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: none;
+  --shadow-sm: var(--shadow-soft);
+  --shadow-md: var(--shadow-board);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+}
+
+:root {
+  --radius: var(--radius-lg);
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+  --card: var(--color-card);
+  --border: var(--color-border);
+  --primary: var(--color-primary);
+  --secondary: var(--color-secondary);
+  --muted: var(--color-muted);
+  --destructive: var(--color-destructive);
+  --sidebar-border: var(--color-line);
+  --sidebar-accent: var(--color-fog);
+}
+
+.panel-title {
+  font-size: var(--text-body);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.segment[data-pressed],
+.segment[data-pressed]:hover {
+  background: var(--color-ink);
+  color: var(--color-white);
+}

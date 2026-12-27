@@ -1,0 +1,63 @@
+{
+  "browser": {
+    "typeHint": "Ketik negara atau kota",
+    "searchLabel": "Cari negara atau kota",
+    "guess": "Mungkin maksudmu",
+    "found": "{count} hasil",
+    "foundMany": "40+ hasil",
+    "destinations": "{count} destinasi",
+    "lastSeen": "Terakhir kamu lihat",
+    "popular": "Lagi ramai",
+    "all": "Semua {count} destinasi",
+    "noResult": "“{query}” belum ketemu. Coba nama negaranya, atau pilih kawasan di atas.",
+    "askConsultant": "Tanya konsultan",
+    "region": "Kawasan",
+    "allRegions": "Semua",
+    "list": "Destinasi",
+    "maxCount": "Paling banyak {count} negara",
+    "priceFrom": "Harga mulai {product}",
+    "askPrice": "Tanya harga",
+    "picked": "terpilih"
+  },
+  "finder": {
+    "whereTo": "Mau ke mana?",
+    "addAnother": "Tambah negara lain",
+    "addOne": "Tambah satu lagi",
+    "close": "Tutup",
+    "remove": "Hapus {name}"
+  },
+  "places": {
+    "local": "{city} pukul {time}, {note}",
+    "aside": "Cara online di {names}",
+    "from": "Mulai",
+    "askConsultant": "Tanya konsultan",
+    "askPrice": "Tanya harga",
+    "askAll": "Halo, saya mau ke {places}. Ada {product} yang mencakup semuanya?"
+  },
+  "choice": {
+    "fromDay": "Mulai <strong>{price}</strong> per hari",
+    "from": "Mulai <strong>{price}</strong>",
+    "plan": ", paket {name}",
+    "noOne": "Belum ada satu paket yang mencakup semuanya.",
+    "viaConsultant": "Harganya lewat konsultan.",
+    "askConsultant": "Tanya konsultan",
+    "askAll": "Halo, saya mau ke {places}. Ada {product} yang mencakup semuanya?"
+  },
+  "tripSearch": {
+    "where": "Tujuan",
+    "typeHint": "Ketik negara atau kota",
+    "addAnother": "Tambah negara lain",
+    "search": "Cari",
+    "noMatch": "Belum ada yang cocok. Coba nama negara atau kotanya.",
+    "results": "Hasil pencarian",
+    "popular": "Paling sering dituju",
+    "guess": "Maksudnya ini?",
+    "remove": "Hapus {name}",
+    "none": "Tidak ketemu",
+    "count": "{count} tujuan",
+    "removed": "{label} dihapus"
+  },
+  "tripFinder": {
+    "howOnline": "Mau online pakai apa?"
+  }
+}

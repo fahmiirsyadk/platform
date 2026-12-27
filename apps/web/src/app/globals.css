@@ -1,0 +1,9 @@
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+@import "@rent/ui/styles.css";
+@import "../styles/motion.css";
+
+@source "../**/*.{ts,tsx}";
+@source "../../../../packages/ui/src";
+@source not "../../../../packages/ui/src/dashboard";
+@source "../../../../packages/art/src";

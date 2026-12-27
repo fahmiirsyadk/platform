@@ -1,0 +1,184 @@
+{
+  "id": "rerouteRekap0001",
+  "name": "Rekap keuangan Reroute",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d1000000-0000-4000-8000-000000000001",
+      "name": "Jalankan sekarang",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 480]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "30 0 * * *" }
+          ]
+        }
+      },
+      "id": "d1000000-0000-4000-8000-000000000002",
+      "name": "Jadwal 00.30 WIB",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const akhir = $('Jadwal 00.30 WIB').isExecuted ? $now.minus({ days: 1 }) : $now\nconst bulan = akhir.setLocale('id')\nreturn [{ json: { dari: akhir.startOf('month').toFormat('yyyy-MM-dd'), sampai: akhir.toFormat('yyyy-MM-dd'), bulan: akhir.toFormat('yyyy-MM'), judul: bulan.toFormat('LLLL yyyy'), tanggal: bulan.toFormat('d LLLL yyyy') } }]"
+      },
+      "id": "d1000000-0000-4000-8000-000000000003",
+      "name": "Tentukan periode",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 390]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.REROUTE_API_URL }}/api/internal/finance-entries",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "from", "value": "={{ $json.dari }}" },
+            { "name": "to", "value": "={{ $json.sampai }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-reroute-key", "value": "={{ $env.REROUTE_N8N_KEY }}" }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "text", "outputPropertyName": "isi" } } }
+      },
+      "id": "d1000000-0000-4000-8000-000000000004",
+      "name": "Ambil transaksi",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 390],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const jenis = { payment: 'Pembayaran', extra_payment: 'Pembayaran berlebih', credit_note: 'Nota kredit', deposit_kept: 'Potongan deposit', refund: 'Pengembalian uang' }\nconst produk = { wifi: 'Pocket WiFi', esim: 'eSIM', sim: 'SIM Card' }\nconst semua = JSON.parse($input.first().json.isi)\nif (semua.length === 0) return [{ json: { Tanggal: '', Jam: '', Jenis: 'Belum ada transaksi' } }]\nreturn semua.map((t) => ({ json: { Tanggal: t.date, Jam: t.time, Jenis: jenis[t.kind], Nomor: t.number ?? '', Pesanan: t.orderCode, Produk: produk[t.product], Penjualan: t.sales, 'Deposit diterima': t.deposit, 'Potongan deposit': t.kept, 'Uang masuk': t.received, 'Uang keluar': t.sent } }))"
+      },
+      "id": "d1000000-0000-4000-8000-000000000005",
+      "name": "Susun transaksi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 290]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { dari, sampai } = $('Tentukan periode').first().json\nconst semua = JSON.parse($input.first().json.isi)\nconst jumlah = (nama, isi) => {\n  const total = (kunci) => isi.reduce((n, t) => n + t[kunci], 0)\n  return { Tanggal: nama, 'Pesanan lunas': isi.filter((t) => t.kind === 'payment').length, 'Penjualan bersih': total('sales'), 'Deposit diterima': total('deposit'), 'Potongan deposit': total('kept'), 'Uang masuk': total('received'), 'Uang keluar': total('sent') }\n}\nconst hari = []\nfor (let h = DateTime.fromISO(dari); h <= DateTime.fromISO(sampai); h = h.plus({ days: 1 })) hari.push(h.toFormat('yyyy-MM-dd'))\nreturn [...hari.map((h) => jumlah(h, semua.filter((t) => t.date === h))), jumlah('Jumlah', semua)].map((json) => ({ json }))"
+      },
+      "id": "d1000000-0000-4000-8000-000000000006",
+      "name": "Jumlahkan per hari",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 490]
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "transaksi",
+        "options": {
+          "fileName": "=transaksi-{{ $('Tentukan periode').first().json.bulan }}.xlsx",
+          "sheetName": "Transaksi"
+        }
+      },
+      "id": "d1000000-0000-4000-8000-000000000007",
+      "name": "Berkas transaksi",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [880, 290]
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "harian",
+        "options": {
+          "fileName": "=per-hari-{{ $('Tentukan periode').first().json.bulan }}.xlsx",
+          "sheetName": "Per hari"
+        }
+      },
+      "id": "d1000000-0000-4000-8000-000000000008",
+      "name": "Berkas per hari",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [880, 490]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "d1000000-0000-4000-8000-000000000009",
+      "name": "Satukan",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [1100, 390]
+    },
+    {
+      "parameters": {
+        "fromEmail": "=Reroute <{{ $env.REROUTE_MAIL_FROM }}>",
+        "toEmail": "={{ $env.REROUTE_STAFF_EMAIL }}",
+        "subject": "=Rekap keuangan {{ $('Tentukan periode').first().json.judul }}, sampai {{ $('Tentukan periode').first().json.tanggal }}",
+        "emailFormat": "text",
+        "text": "={{ (() => { const j = $('Jumlahkan per hari').last().json; const rp = (n) => (n < 0 ? '-' : '') + 'Rp' + String(Math.abs(n)).replace(/\\B(?=(\\d{3})+$)/g, '.'); const p = $('Tentukan periode').first().json; return ['Rekap keuangan Reroute, ' + p.judul + ' sampai ' + p.tanggal, '', 'Pesanan lunas: ' + j['Pesanan lunas'], 'Penjualan bersih: ' + rp(j['Penjualan bersih']), 'Deposit diterima: ' + rp(j['Deposit diterima']), 'Potongan deposit: ' + rp(j['Potongan deposit']), 'Uang masuk: ' + rp(j['Uang masuk']), 'Uang keluar: ' + rp(j['Uang keluar']), '', 'Lampirannya dua: jumlah per hari, dan setiap transaksinya. Keduanya memuat seluruh bulan ini, jadi cukup simpan yang terbaru.'].join('\\n') })() }}",
+        "options": {
+          "appendAttribution": false,
+          "fileAttachments": "harian,transaksi"
+        }
+      },
+      "id": "d1000000-0000-4000-8000-000000000010",
+      "name": "Kirim ke staf",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1320, 390],
+      "credentials": {
+        "smtp": { "id": "rerouteSmtp00001", "name": "SMTP Reroute" }
+      }
+    }
+  ],
+  "connections": {
+    "Jalankan sekarang": {
+      "main": [[{ "node": "Tentukan periode", "type": "main", "index": 0 }]]
+    },
+    "Jadwal 00.30 WIB": {
+      "main": [[{ "node": "Tentukan periode", "type": "main", "index": 0 }]]
+    },
+    "Tentukan periode": {
+      "main": [[{ "node": "Ambil transaksi", "type": "main", "index": 0 }]]
+    },
+    "Ambil transaksi": {
+      "main": [[{ "node": "Susun transaksi", "type": "main", "index": 0 }, { "node": "Jumlahkan per hari", "type": "main", "index": 0 }]]
+    },
+    "Susun transaksi": {
+      "main": [[{ "node": "Berkas transaksi", "type": "main", "index": 0 }]]
+    },
+    "Jumlahkan per hari": {
+      "main": [[{ "node": "Berkas per hari", "type": "main", "index": 0 }]]
+    },
+    "Berkas transaksi": {
+      "main": [[{ "node": "Satukan", "type": "main", "index": 0 }]]
+    },
+    "Berkas per hari": {
+      "main": [[{ "node": "Satukan", "type": "main", "index": 1 }]]
+    },
+    "Satukan": {
+      "main": [[{ "node": "Kirim ke staf", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "active": false,
+  "tags": []
+}

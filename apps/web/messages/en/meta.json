@@ -1,0 +1,18 @@
+{
+  "title": "Pocket WiFi rental, eSIM and SIM cards for travel | Reroute",
+  "description": "Rent a Pocket WiFi or buy an eSIM or SIM card for {count} destinations. See the total and the deposit up front, pay online, then pick up at the airport or get it delivered.",
+  "place": {
+    "title": "Pocket WiFi, eSIM and SIM card for {place}",
+    "description": "Internet in {place}{from, select, none {} other {, with Pocket WiFi from {from} a day}}. See plans, totals and deposits before you pay."
+  },
+  "places": {
+    "title": "All destinations",
+    "description": "Find Pocket WiFi, eSIM and SIM card plans for {count} destinations around the world."
+  },
+  "signIn": "Sign in or register",
+  "checkout": "Checkout",
+  "track": "Track an order",
+  "order": "Your order",
+  "invoice": "Invoice",
+  "missing": "Page not found"
+}

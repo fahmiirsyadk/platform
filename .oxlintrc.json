@@ -1,0 +1,46 @@
+{
+  "ignorePatterns": ["**/.next/**", "packages/ui/src/dashboard/vendor/**", ".claude/**", "tools/oxlint/anti-slop/**"],
+  "jsPlugins": [
+    { "name": "anti-slop", "specifier": "./tools/oxlint/anti-slop/index.ts" },
+    { "name": "anti-slop-effect", "specifier": "./tools/oxlint/anti-slop/effect/index.ts" },
+    { "name": "bahasa", "specifier": "./tools/oxlint/bahasa.ts" }
+  ],
+  "rules": {
+    "oxc/no-accumulating-spread": "error",
+    "anti-slop/no-reduce-accumulator-copy": "error",
+    "anti-slop/no-module-mocking": "error",
+    "anti-slop/no-reflect-apply": "error",
+    "anti-slop/no-unknown-type-aliases": "error",
+    "anti-slop/no-widen-then-assert": "error",
+    "anti-slop-effect/no-manual-effect-error-tag": "error",
+    "anti-slop-effect/no-service-constructor-imports": "error"
+  },
+  "overrides": [
+    {
+      "files": ["apps/web/src/**", "packages/ui/src/*.tsx"],
+      "excludeFiles": ["packages/ui/src/language.tsx", "apps/web/src/**/(alat)/**", "apps/web/src/**/sistem/**", "apps/web/src/i18n/problems.ts", "apps/web/src/content/provinces.ts", "apps/web/src/lib/{api,catalog,use-regions}.ts"],
+      "rules": { "bahasa/no-raw-text": "error" }
+    },
+    {
+      "files": ["apps/cms/**"],
+      "plugins": ["react", "typescript", "unicorn", "oxc"],
+      "rules": {
+        "no-restricted-imports": ["error", { "paths": [{ "name": "@rent/ui", "allowImportNames": ["formatDate", "rupiah", "toast", "Toaster"], "message": "Isian, tombol, dan dialog CMS dari @rent/ui/dashboard" }] }],
+        "react/forbid-elements": [
+          "error",
+          {
+            "forbid": [
+              { "element": "button", "message": "Pakai Button dari @rent/ui/dashboard" },
+              { "element": "input", "message": "Pakai isian dari @rent/ui/dashboard" },
+              { "element": "select", "message": "Pakai SelectField dari @rent/ui/dashboard" },
+              { "element": "textarea", "message": "Pakai LongField dari @rent/ui/dashboard" },
+              { "element": "label", "message": "Label sudah ada di setiap isian @rent/ui/dashboard" },
+              { "element": "table", "message": "Pakai DataTable dari @rent/ui/dashboard" },
+              { "element": "dialog", "message": "Pakai FormDialog dari @rent/ui/dashboard" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

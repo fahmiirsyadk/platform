@@ -1,0 +1,228 @@
+{
+  "product": {
+    "name": {
+      "wifi": "Pocket WiFi",
+      "esim": "eSIM",
+      "sim": "SIM Card"
+    },
+    "action": {
+      "wifi": "Sewa modem",
+      "esim": "Beli eSIM",
+      "sim": "Beli SIM Card"
+    },
+    "unit": {
+      "wifi": "modem",
+      "esim": "eSIM",
+      "sim": "kartu"
+    },
+    "units": {
+      "wifi": "{count} modem",
+      "esim": "{count} eSIM",
+      "sim": "{count} kartu"
+    },
+    "perDay": "{price} per hari",
+    "reason": {
+      "wifi": {
+        "who": "Untuk rombongan dan keluarga",
+        "first": "Satu modem untuk sampai 5 perangkat",
+        "second": "Diantar gratis atau ambil di bandara"
+      },
+      "esim": {
+        "who": "Untuk HP yang mendukung eSIM",
+        "first": "Kode QR tiba di email dalam 1 menit",
+        "second": "Tanpa kartu, nomor WhatsApp tetap"
+      },
+      "sim": {
+        "who": "Untuk semua HP yang tidak dikunci",
+        "first": "Kartu 3-in-1 yang sudah aktif",
+        "second": "Diantar sebelum kamu berangkat"
+      }
+    },
+    "plan": {
+      "fup": "{days} hari, FUP {speed}",
+      "unlimited": "tanpa batas, {days} hari",
+      "daily": "{size} per hari, {days} hari",
+      "total": "{size}, {days} hari"
+    },
+    "savingUpTo": "sampai {amount}",
+    "titled": "{product} {place}"
+  },
+  "order": {
+    "payment": {
+      "qris": "QRIS",
+      "card": "Kartu kredit",
+      "debit": "Kartu debit",
+      "va": "Virtual account {bank}"
+    },
+    "delivery": {
+      "booth": "Booth bandara",
+      "courier": "Dikirim ke {district}, {city}",
+      "email": "QR lewat email"
+    },
+    "status": {
+      "awaiting_payment": "Menunggu pembayaran",
+      "paid": "Lunas",
+      "expired": "Waktu bayar habis",
+      "cancelled": "Dibatalkan",
+      "preparing": "Disiapkan",
+      "shipped": "Dikirim",
+      "ready_for_pickup": "Siap diambil",
+      "with_customer": "Di tanganmu",
+      "active": "Perjalanan berlangsung",
+      "return_due": "Waktunya dikembalikan",
+      "overdue": "Lewat batas kembali",
+      "return_in_transit": "Dalam perjalanan balik",
+      "received": "Kami terima",
+      "damaged_or_lost": "Perlu dicek",
+      "issue_failed": "QR eSIM sedang diurus",
+      "issued": "eSIM siap dipasang",
+      "closed": "Selesai"
+    },
+    "refund": {
+      "sent": "{total} sudah kami transfer ke rekeningmu.",
+      "account": "{total} siap kami kembalikan. Isi rekeningmu dulu di bawah ini.",
+      "sending": "{total} sedang kami transfer ke {bank} ••{last}, paling lama {days} hari kerja."
+    },
+    "text": {
+      "awaiting_payment": "Unitmu ditahan sampai waktu bayar habis.",
+      "paid": {
+        "wifi": "Modemmu segera kami siapkan.",
+        "esim": "QR eSIM-mu sedang dibuat. Tunggu sebentar di halaman ini.",
+        "sim": "SIM Card-mu segera kami siapkan."
+      },
+      "preparing": {
+        "sim": "Kartunya dicek dulu sebelum keluar gudang.",
+        "wifi": "Baterai diisi penuh dan modem dicek sebelum keluar gudang."
+      },
+      "pickup": "Tunjukkan kode pesanan ini waktu mengambil.",
+      "pickupFrom": "Mulai {date}. Tunjukkan kode pesanan ini waktu mengambil.",
+      "pickupAt": "Mulai {date}, sekitar pukul {time}. Tunjukkan kode pesanan ini waktu mengambil.",
+      "shippedTo": "Paketnya sedang menuju {district}, {city}.",
+      "shipped": "Paketnya sedang diantar.",
+      "with_customer": "Nyalakan modem begitu mendarat, lalu pindai QR di belakangnya.",
+      "active": "Konsultan kami online 24 jam kalau ada kendala.",
+      "return_due": "Titip di Indomaret atau minta jemput RPX, lalu masukkan nomor resinya di sini supaya denda tidak berjalan. Bisa juga diserahkan langsung di booth atau kantor.",
+      "overdue": "Dendanya sudah {fee} dan bertambah {daily} per hari sampai nomor resi dimasukkan. Bisa juga diserahkan langsung di booth atau kantor.",
+      "issue_failed": "QR-nya belum terbit, dan kami sedang mengurusnya. Kalau tetap tidak bisa, uangmu kembali penuh.",
+      "return_in_transit": "Resi tercatat, denda berhenti.",
+      "return_in_transit_deposit": "Resi tercatat, denda berhenti. Deposit kembali setelah modem kami cek.",
+      "received": "Modem sudah di gudang dan sedang dicek kelengkapannya.",
+      "issued": "Pasang selagi masih ada WiFi. Masa aktif baru jalan saat tersambung di tujuan.",
+      "forfeited": "Depositnya habis untuk denda atau ganti rugi. Rinciannya di bawah.",
+      "closed": "Terima kasih sudah jalan bareng kami.",
+      "expired": "Tidak ada uang yang ditagih. Kamu bisa pesan lagi dengan pilihan yang sama.",
+      "cancelled": "Pesanan ini dibatalkan.",
+      "damaged_or_lost": "Konsultan akan menghubungimu soal kondisinya."
+    },
+    "deposit": {
+      "held": "Ditahan",
+      "refunding": "Sedang dikembalikan",
+      "refunded": "Sudah dikembalikan",
+      "forfeited": "Tidak kembali"
+    },
+    "cause": {
+      "cancelled": "Pesanan dibatalkan",
+      "late_payment": "Pembayaran terlambat",
+      "double_payment": "Pembayaran ganda",
+      "deposit": "Deposit",
+      "guarantee": "Jaminan",
+      "esim_failed": "QR eSIM gagal terbit"
+    },
+    "refundState": {
+      "needs_account": "Menunggu rekeningmu",
+      "ready": "Sedang diproses",
+      "sent": "Sudah ditransfer"
+    },
+    "topic": {
+      "connection": "Internet tidak jalan",
+      "delivery": "Pengiriman atau pengambilan",
+      "return": "Pengembalian modem",
+      "money": "Pembayaran dan uang",
+      "other": "Lainnya"
+    }
+  },
+  "journey": {
+    "home": {
+      "rumah": "Rumahmu",
+      "kantor": "Kantormu",
+      "lainnya": "Alamatmu"
+    },
+    "mine": {
+      "wifi": "Modemmu",
+      "sim": "SIM Card-mu",
+      "esim": "eSIM-mu"
+    },
+    "place": "Tujuanmu",
+    "when": {
+      "today": "hari ini",
+      "tomorrow": "besok",
+      "later": "{days} hari lagi"
+    },
+    "leaving": "berangkat {when}",
+    "returning": "pulang {when}",
+    "mailbox": "Emailmu",
+    "sent": "Terkirim {day}",
+    "working": "Sedang diurus",
+    "soon": "Dalam 1 menit",
+    "got": "Diterima {day}",
+    "before": "Sebelum {day}",
+    "office": "Kantor Reroute",
+    "booth": "Booth bandara",
+    "pickup": "Ambil {day}",
+    "back": "Kembali",
+    "arrived": "Tiba {day}",
+    "late": "Telat {days} hari",
+    "deadline": "Paling lambat {day}",
+    "prepared": "Disiapkan {day}",
+    "paidOn": "Dibayar {day}",
+    "warehouse": "Gudang kami",
+    "departs": "Berangkat {day}",
+    "onLanding": "Nyala saat mendarat",
+    "title": {
+      "paid": "Pembayaran diterima",
+      "preparing": "{mine} sedang disiapkan",
+      "shipped": "{mine} di jalan",
+      "ready_for_pickup": "{mine} siap diambil",
+      "with_customer": "{mine} sudah di kamu",
+      "active": "Selamat jalan di {place}",
+      "return_due": "Waktunya kembalikan modem",
+      "overdue": "Modemnya belum kembali",
+      "return_in_transit": "{mine} menuju gudang",
+      "received": "Modemnya sudah kami terima",
+      "damaged_or_lost": "Modemnya perlu dicek",
+      "issued": "{mine} siap dipasang",
+      "issue_failed": "QR eSIM-mu sedang diurus",
+      "closed": "Pesanan selesai"
+    },
+    "script": {
+      "paid": "QR-nya sebentar lagi",
+      "lastDay": "hari ini terakhir",
+      "left": "sisa {days} hari",
+      "late": "telat {days} hari",
+      "return_in_transit": "terima kasih",
+      "received": "tinggal dicek",
+      "issued": "tinggal pindai",
+      "closed": "sampai jalan lagi"
+    }
+  },
+  "esim": {
+    "iphone": {
+      "title": "Pindai di Pengaturan",
+      "scan": "Buka Pengaturan, Seluler, Tambah eSIM, lalu pindai kodenya selagi masih ada WiFi.",
+      "line": "Pilih eSIM ini untuk Data Seluler, lalu nyalakan Roaming Data."
+    },
+    "android": {
+      "title": "Pindai di Setelan",
+      "scan": "Buka Setelan, Jaringan & internet (di Samsung: Koneksi), SIM, Tambah eSIM, lalu pindai kodenya.",
+      "line": "Pilih eSIM ini untuk data seluler, lalu nyalakan roaming."
+    },
+    "line": "Jadikan jalur data",
+    "landing": "Nyalakan saat mendarat",
+    "landingText": "Aktifkan jalurnya begitu tiba di {place}. Masa aktif baru berjalan sejak itu."
+  },
+  "clock": {
+    "same": "sama dengan Jakarta",
+    "ahead": "{hours} jam lebih cepat dari Jakarta",
+    "behind": "{hours} jam lebih lambat dari Jakarta"
+  }
+}

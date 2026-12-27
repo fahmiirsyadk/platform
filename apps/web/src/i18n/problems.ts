@@ -1,0 +1,17 @@
+export const problemInEnglish: Readonly<Record<string, string>> = {
+  "Pakai nomor Indonesia, contoh 812 3456 7890": "Use an Indonesian number, for example 812 3456 7890",
+  "Isi nama penerima": "Enter the recipient's name",
+  "Pilih provinsinya": "Choose the province",
+  "Pilih kota atau kabupaten": "Choose the city or regency",
+  "Pilih kecamatannya": "Choose the district",
+  "Pilih kelurahannya": "Choose the subdistrict",
+  "Kode pos terdiri dari 5 angka": "A postal code has 5 digits",
+  "Tulis jalan dan nomornya": "Enter the street and number",
+  "Pilih banknya": "Choose the bank",
+  "Isi nomor rekening, minimal 6 angka": "Enter the account number, at least 6 digits",
+  "Isi nama pemilik rekening": "Enter the account holder's name",
+  "Isi nama lengkapnya": "Enter your full name",
+  "Periksa lagi alamat emailnya": "Check the email address",
+  "Ceritakan kendalanya, paling sedikit 10 huruf": "Tell us what's wrong, in at least 10 characters",
+  "Paling banyak 1000 huruf": "At most 1000 characters",
+}

@@ -1,0 +1,49 @@
+{
+  "name": "rent",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web,cms -c yellow,cyan,magenta \"npm run dev -w @rent/api\" \"npm run dev -w @rent/web\" \"npm run dev -w @rent/cms\"",
+    "build": "npm run build -w @rent/web && npm run build -w @rent/cms",
+    "start": "concurrently -k -n api,web,cms -c yellow,cyan,magenta \"npm run start -w @rent/api\" \"npm run start -w @rent/web\" \"npm run start -w @rent/cms\"",
+    "typecheck": "concurrently -g -n core,web,cms \"tsc -p tsconfig.json\" \"tsc -p apps/web/tsconfig.json\" \"tsc -p apps/cms/tsconfig.json\"",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "boundaries": "concurrently -g -n shop,cms \"depcruise --config .dependency-cruiser.cjs apps/api apps/web packages\" \"depcruise --config .dependency-cruiser.cjs --ts-config apps/cms/tsconfig.json apps/cms packages\"",
+    "test": "vitest run",
+    "test:changed": "vitest run --changed",
+    "check": "concurrently -g -n lint,types,bounds,test \"npm run lint\" \"npm run typecheck\" \"npm run boundaries\" \"npm run test\"",
+    "demo": "node tools/demo.mjs",
+    "art": "node tools/render-art.mjs",
+    "reui": "node tools/reui.mjs",
+    "product-sprites": "node tools/product-sprites.mjs",
+    "lettering": "node tools/lettering.mjs",
+    "people": "node tools/people.mjs",
+    "regions": "node tools/regions.mjs",
+    "ribbon": "node tools/ribbon.mjs",
+    "place-icons": "tools/place-icons/render.sh"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.2",
+    "@oxlint/plugins": "1.99.0",
+    "@types/node": "24.19.5",
+    "concurrently": "10.1.0",
+    "dependency-cruiser": "18.9.1",
+    "fast-check": "5.0.1",
+    "fontkit": "^3.1.1",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
+    "puppeteer-core": "26.3.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

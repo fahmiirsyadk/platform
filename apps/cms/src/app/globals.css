@@ -1,0 +1,7 @@
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+@import "@rent/ui/styles.css";
+@import "@rent/ui/dashboard.css";
+
+@source "../**/*.{ts,tsx}";
+@source "../../../../packages/ui/src";

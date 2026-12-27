@@ -1,0 +1,284 @@
+{
+  "id": "reroutePesan0001",
+  "name": "Kirim pesan Reroute",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reroute",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "d1000000-0000-4000-8000-000000000001",
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "const crypto = require('crypto');\nconst body = $json.body;\nconst expected = crypto.createHmac('sha256', $env.REROUTE_N8N_KEY).update(JSON.stringify(body)).digest('hex');\nconst given = String($json.headers['x-reroute-signature'] || '');\nconst ok = given.length === expected.length && crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected));\nif (!ok) throw new Error('Tanda tangan tidak cocok');\nreturn [{ json: { id: body.id, template: body.template, channel: body.channel } }];"
+      },
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Cek tanda tangan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.REROUTE_API_URL }}/api/internal/messages/{{ $json.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-reroute-key", "value": "={{ $env.REROUTE_N8N_KEY }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Ambil isi",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            {
+              "id": "b1000000-0000-4000-8000-000000000001",
+              "leftValue": "={{ $json.to }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Ada isinya?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "b1000000-0000-4000-8000-000000000002",
+              "leftValue": "={{ $json.channel }}",
+              "rightValue": "email",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "Lewat email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [880, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "=Reroute <{{ $env.REROUTE_MAIL_FROM }}>",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.text }}",
+        "html": "={{ $json.html }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "Kirim email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1100, 200],
+      "credentials": {
+        "smtp": { "id": "rerouteSmtp00001", "name": "SMTP Reroute" }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.REROUTE_WHATSAPP_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.REROUTE_WHATSAPP_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $json.to, text: $json.text }) }}",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "Kirim WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, 360],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "loose" },
+          "conditions": [
+            {
+              "id": "b1000000-0000-4000-8000-000000000003",
+              "leftValue": "={{ $env.REROUTE_WHATSAPP_URL }}",
+              "rightValue": "",
+              "operator": { "type": "string", "operation": "notEmpty", "singleValue": true }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000011",
+      "name": "Ada penyedia WhatsApp?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1100, 420]
+    },
+    {
+      "parameters": {
+        "fromEmail": "=Reroute <{{ $env.REROUTE_MAIL_FROM }}>",
+        "toEmail": "={{ $json.to }}@whatsapp.local",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "a1000000-0000-4000-8000-000000000012",
+      "name": "WhatsApp simulasi",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1320, 520],
+      "credentials": {
+        "smtp": { "id": "rerouteMailpit01", "name": "Mailpit" }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.REROUTE_API_URL }}/api/internal/messages/{{ $('Cek tanda tangan').item.json.id }}/sent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-reroute-key", "value": "={{ $env.REROUTE_N8N_KEY }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "Tandai terkirim (email)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.REROUTE_API_URL }}/api/internal/messages/{{ $('Cek tanda tangan').item.json.id }}/sent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-reroute-key", "value": "={{ $env.REROUTE_N8N_KEY }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000009",
+      "name": "Tandai terkirim (WhatsApp)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 420]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.REROUTE_API_URL }}/api/internal/messages/{{ $('Cek tanda tangan').item.json.id }}/failed",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-reroute-key", "value": "={{ $env.REROUTE_N8N_KEY }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000010",
+      "name": "Tandai gagal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 680]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{ "node": "Cek tanda tangan", "type": "main", "index": 0 }]]
+    },
+    "Cek tanda tangan": {
+      "main": [[{ "node": "Ambil isi", "type": "main", "index": 0 }]]
+    },
+    "Ambil isi": {
+      "main": [
+        [{ "node": "Ada isinya?", "type": "main", "index": 0 }],
+        [{ "node": "Tandai gagal", "type": "main", "index": 0 }]
+      ]
+    },
+    "Ada isinya?": {
+      "main": [[{ "node": "Lewat email?", "type": "main", "index": 0 }], []]
+    },
+    "Lewat email?": {
+      "main": [
+        [{ "node": "Kirim email", "type": "main", "index": 0 }],
+        [{ "node": "Ada penyedia WhatsApp?", "type": "main", "index": 0 }]
+      ]
+    },
+    "Ada penyedia WhatsApp?": {
+      "main": [
+        [{ "node": "Kirim WhatsApp", "type": "main", "index": 0 }],
+        [{ "node": "WhatsApp simulasi", "type": "main", "index": 0 }]
+      ]
+    },
+    "WhatsApp simulasi": {
+      "main": [
+        [{ "node": "Tandai terkirim (WhatsApp)", "type": "main", "index": 0 }],
+        [{ "node": "Tandai gagal", "type": "main", "index": 0 }]
+      ]
+    },
+    "Kirim email": {
+      "main": [
+        [{ "node": "Tandai terkirim (email)", "type": "main", "index": 0 }],
+        [{ "node": "Tandai gagal", "type": "main", "index": 0 }]
+      ]
+    },
+    "Kirim WhatsApp": {
+      "main": [
+        [{ "node": "Tandai terkirim (WhatsApp)", "type": "main", "index": 0 }],
+        [{ "node": "Tandai gagal", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "active": false,
+  "tags": []
+}

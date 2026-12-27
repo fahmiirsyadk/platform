@@ -1,0 +1,97 @@
+{
+  "button": {
+    "signIn": "Sign in",
+    "signInAria": "Sign in or register",
+    "accountAria": "Account {name}"
+  },
+  "invite": {
+    "signedIn": "See all my orders",
+    "signedOut": "Sign in to see all orders"
+  },
+  "sheet": {
+    "account": "Account",
+    "register": "Register",
+    "signIn": "Sign in or register"
+  },
+  "orders": {
+    "loading": "Loading orders",
+    "empty": "No orders yet",
+    "emptyText": "Orders you place with this address will show up here.",
+    "find": "Find a destination",
+    "list": "Order list"
+  },
+  "profile": {
+    "change": "Change",
+    "changeAria": "Change account details",
+    "orders": "Your orders",
+    "track": "Track with a code"
+  },
+  "signOut": {
+    "label": "Sign out",
+    "done": "You've signed out"
+  },
+  "register": {
+    "with": "Signed in with <strong>{contact}</strong>",
+    "change": "Change",
+    "name": "Name as on passport",
+    "namePlaceholder": "Rina Wijaya",
+    "whatsapp": "WhatsApp number",
+    "whatsappPlaceholder": "812 3456 7890",
+    "whatsappHint": "For delivery updates and return reminders.",
+    "email": "Email",
+    "emailPlaceholder": "name@email.com",
+    "emailHint": "For invoices and your eSIM QR code.",
+    "sessionEnded": "Your session has ended. Reload this page, then sign in again.",
+    "saveFailed": "Your details aren't saved yet. Try again in a moment.",
+    "created": "Your account is ready",
+    "saved": "Your details are saved",
+    "saving": "Saving",
+    "submit": "Register",
+    "save": "Save",
+    "later": "Maybe later",
+    "cancel": "Cancel"
+  },
+  "side": {
+    "register": "Register",
+    "registerScript": "one step to go",
+    "hello": "Hi, {name}",
+    "helloScript": "where to next?",
+    "title": "Sign in or register",
+    "titleScript": "no password",
+    "loading": "Loading account"
+  },
+  "signIn": {
+    "contactExample": "Type an email address or an Indonesian WhatsApp number, for example 0812 3456 7890",
+    "codeNotSent": "The code can't be sent right now. Try again in a moment.",
+    "codeNotSentWhatsapp": "The code can't be sent over WhatsApp yet. Use an email address instead.",
+    "contact": "Email or WhatsApp number",
+    "contactHint": "We'll send a {count}-digit code here.",
+    "contactPlaceholder": "name@email.com",
+    "sending": "Sending code",
+    "send": "Send code",
+    "codeDigits": "The code has {count} digits",
+    "sentWhatsapp": "Code sent via WhatsApp to <strong>{contact}</strong>",
+    "sentEmail": "Code sent via email to <strong>{contact}</strong>",
+    "change": "Change",
+    "codeLabel": "{count}-digit code",
+    "codePlaceholder": "123 456",
+    "fillTest": "Fill in test code",
+    "checking": "Checking",
+    "signIn": "Sign in",
+    "notArrived": "Didn't get the code?",
+    "resendIn": "{wait, plural, one {Resend in # second} other {Resend in # seconds}}",
+    "resend": "Resend",
+    "signedIn": "Signed in",
+    "signInFailed": "Can't sign in right now. Try again in a moment.",
+    "wrongCode": "The code is wrong. {left, plural, one {# try} other {# tries}} left.",
+    "expired": "This code has expired. Ask for a new one.",
+    "first": {
+      "ask": "No account yet?",
+      "answer": "We make one for you as you sign in."
+    },
+    "ordered": {
+      "ask": "Ordered without an account?",
+      "answer": "Use the same email and all your orders show up."
+    }
+  }
+}

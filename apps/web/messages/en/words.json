@@ -1,0 +1,228 @@
+{
+  "product": {
+    "name": {
+      "wifi": "Pocket WiFi",
+      "esim": "eSIM",
+      "sim": "SIM card"
+    },
+    "action": {
+      "wifi": "Rent a modem",
+      "esim": "Buy an eSIM",
+      "sim": "Buy a SIM card"
+    },
+    "unit": {
+      "wifi": "modem",
+      "esim": "eSIM",
+      "sim": "card"
+    },
+    "units": {
+      "wifi": "{count, plural, one {# modem} other {# modems}}",
+      "esim": "{count, plural, one {# eSIM} other {# eSIMs}}",
+      "sim": "{count, plural, one {# card} other {# cards}}"
+    },
+    "perDay": "{price} a day",
+    "reason": {
+      "wifi": {
+        "who": "For groups and families",
+        "first": "One modem for up to 5 devices",
+        "second": "Free delivery or airport pickup"
+      },
+      "esim": {
+        "who": "For phones that support eSIM",
+        "first": "QR code in your inbox within 1 minute",
+        "second": "No card, and your WhatsApp number stays"
+      },
+      "sim": {
+        "who": "For any unlocked phone",
+        "first": "A 3-in-1 card, already active",
+        "second": "Delivered before you leave"
+      }
+    },
+    "plan": {
+      "fup": "{days, plural, one {# day} other {# days}}, then {speed}",
+      "unlimited": "unlimited, {days, plural, one {# day} other {# days}}",
+      "daily": "{size} a day, {days, plural, one {# day} other {# days}}",
+      "total": "{size}, {days, plural, one {# day} other {# days}}"
+    },
+    "savingUpTo": "up to {amount}",
+    "titled": "{product} for {place}"
+  },
+  "order": {
+    "payment": {
+      "qris": "QRIS",
+      "card": "Credit card",
+      "debit": "Debit card",
+      "va": "{bank} virtual account"
+    },
+    "delivery": {
+      "booth": "Airport booth",
+      "courier": "Delivered to {district}, {city}",
+      "email": "QR code by email"
+    },
+    "status": {
+      "awaiting_payment": "Waiting for payment",
+      "paid": "Paid",
+      "expired": "Payment time ran out",
+      "cancelled": "Cancelled",
+      "preparing": "Being prepared",
+      "shipped": "Shipped",
+      "ready_for_pickup": "Ready for pickup",
+      "with_customer": "In your hands",
+      "active": "Trip in progress",
+      "return_due": "Time to return it",
+      "overdue": "Past the return date",
+      "return_in_transit": "On its way back",
+      "received": "We have it",
+      "damaged_or_lost": "Needs a check",
+      "issue_failed": "We're sorting out your eSIM QR",
+      "issued": "eSIM ready to install",
+      "closed": "Completed"
+    },
+    "refund": {
+      "sent": "We've transferred {total} to your account.",
+      "account": "{total} is ready to go back to you. Add your bank account below first.",
+      "sending": "We're transferring {total} to {bank} ••{last}, within {days} working days."
+    },
+    "text": {
+      "awaiting_payment": "Your unit is on hold until the payment time runs out.",
+      "paid": {
+        "wifi": "We'll get your modem ready soon.",
+        "esim": "Your eSIM QR is being made. Stay on this page for a moment.",
+        "sim": "We'll get your SIM card ready soon."
+      },
+      "preparing": {
+        "sim": "We check the card before it leaves the warehouse.",
+        "wifi": "We charge the battery and check the modem before it leaves the warehouse."
+      },
+      "pickup": "Show this order code when you pick it up.",
+      "pickupFrom": "From {date}. Show this order code when you pick it up.",
+      "pickupAt": "From {date}, around {time}. Show this order code when you pick it up.",
+      "shippedTo": "Your parcel is on its way to {district}, {city}.",
+      "shipped": "Your parcel is on its way.",
+      "with_customer": "Turn the modem on when you land, then scan the QR code on the back.",
+      "active": "Our consultants are online 24 hours if anything goes wrong.",
+      "return_due": "Drop it off at any Indomaret or have RPX collect it, then enter the receipt number here so no late fee builds up. You can also hand it in at a booth or our office.",
+      "overdue": "The late fee is now {fee} and grows by {daily} a day until you enter a receipt number. You can also hand it in at a booth or our office.",
+      "issue_failed": "The QR code hasn't been issued yet, and we're working on it. If it still can't be done, you get all your money back.",
+      "return_in_transit": "Receipt saved, the late fee has stopped.",
+      "return_in_transit_deposit": "Receipt saved, the late fee has stopped. Your deposit comes back once we've checked the modem.",
+      "received": "The modem is at our warehouse and we're checking that everything is there.",
+      "issued": "Install it while you still have WiFi. The plan only starts when you connect at your destination.",
+      "forfeited": "The deposit was used up by late fees or damage costs. Details are below.",
+      "closed": "Thanks for travelling with us.",
+      "expired": "You weren't charged. You can order again with the same choices.",
+      "cancelled": "This order was cancelled.",
+      "damaged_or_lost": "A consultant will contact you about its condition."
+    },
+    "deposit": {
+      "held": "On hold",
+      "refunding": "Being returned",
+      "refunded": "Returned",
+      "forfeited": "Not returned"
+    },
+    "cause": {
+      "cancelled": "Order cancelled",
+      "late_payment": "Late payment",
+      "double_payment": "Double payment",
+      "deposit": "Deposit",
+      "guarantee": "Guarantee",
+      "esim_failed": "eSIM QR couldn't be issued"
+    },
+    "refundState": {
+      "needs_account": "Waiting for your bank account",
+      "ready": "In progress",
+      "sent": "Transferred"
+    },
+    "topic": {
+      "connection": "Internet isn't working",
+      "delivery": "Delivery or pickup",
+      "return": "Returning the modem",
+      "money": "Payment and money",
+      "other": "Something else"
+    }
+  },
+  "journey": {
+    "home": {
+      "rumah": "Your home",
+      "kantor": "Your office",
+      "lainnya": "Your address"
+    },
+    "mine": {
+      "wifi": "Your modem",
+      "sim": "Your SIM card",
+      "esim": "Your eSIM"
+    },
+    "place": "Your destination",
+    "when": {
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "later": "in {days} days"
+    },
+    "leaving": "leaving {when}",
+    "returning": "home {when}",
+    "mailbox": "Your inbox",
+    "sent": "Sent {day}",
+    "working": "Being sorted out",
+    "soon": "Within 1 minute",
+    "got": "Received {day}",
+    "before": "Before {day}",
+    "office": "Reroute office",
+    "booth": "Airport booth",
+    "pickup": "Pick up {day}",
+    "back": "Return",
+    "arrived": "Arrived {day}",
+    "late": "{days, plural, one {# day} other {# days}} late",
+    "deadline": "By {day}",
+    "prepared": "Prepared {day}",
+    "paidOn": "Paid {day}",
+    "warehouse": "Our warehouse",
+    "departs": "Leaving {day}",
+    "onLanding": "Starts when you land",
+    "title": {
+      "paid": "Payment received",
+      "preparing": "{mine} is being prepared",
+      "shipped": "{mine} is on its way",
+      "ready_for_pickup": "{mine} is ready for pickup",
+      "with_customer": "{mine} is with you",
+      "active": "Enjoy {place}",
+      "return_due": "Time to return the modem",
+      "overdue": "The modem isn't back yet",
+      "return_in_transit": "{mine} is heading back",
+      "received": "We have the modem",
+      "damaged_or_lost": "The modem needs a check",
+      "issued": "{mine} is ready to install",
+      "issue_failed": "We're sorting out your eSIM QR",
+      "closed": "Order completed"
+    },
+    "script": {
+      "paid": "QR code coming up",
+      "lastDay": "today is the last day",
+      "left": "{days, plural, one {# day} other {# days}} left",
+      "late": "{days, plural, one {# day} other {# days}} late",
+      "return_in_transit": "thank you",
+      "received": "just a quick check",
+      "issued": "just scan it",
+      "closed": "see you next trip"
+    }
+  },
+  "esim": {
+    "iphone": {
+      "title": "Scan it in Settings",
+      "scan": "Open Settings, Cellular, Add eSIM, then scan the code while you still have WiFi.",
+      "line": "Choose this eSIM for Cellular Data, then turn on Data Roaming."
+    },
+    "android": {
+      "title": "Scan it in Settings",
+      "scan": "Open Settings, Network & internet (on Samsung: Connections), SIMs, Add eSIM, then scan the code.",
+      "line": "Choose this eSIM for mobile data, then turn on roaming."
+    },
+    "line": "Make it your data line",
+    "landing": "Turn it on when you land",
+    "landingText": "Switch the line on when you arrive in {place}. The plan only starts from then."
+  },
+  "clock": {
+    "same": "same as Jakarta",
+    "ahead": "{hours, plural, one {# hour} other {# hours}} ahead of Jakarta",
+    "behind": "{hours, plural, one {# hour} other {# hours}} behind Jakarta"
+  }
+}

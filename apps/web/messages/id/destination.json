@@ -1,0 +1,176 @@
+{
+  "openEmail": {
+    "title": "Buka email dari kami",
+    "text": "Kode QR dan panduan pasang tiba dalam 1 menit setelah bayar."
+  },
+  "howTo": {
+    "wifi": {
+      "pick": {
+        "title": "Pilih paket & tanggal",
+        "text": "Sesuaikan dengan lama perjalanan dan jumlah perangkat rombongan."
+      },
+      "receive": {
+        "title": "Ambil atau terima di rumah",
+        "text": "Ambil di booth bandara 24 jam atau terima gratis lewat kurir."
+      },
+      "turnOn": {
+        "title": "Nyalakan saat mendarat",
+        "text": "Pindai QR di belakang modem, sampai 5 perangkat langsung tersambung, atau 16 di Ultra 5G."
+      },
+      "return": {
+        "title": "Titip di Indomaret",
+        "text": "Kembalikan gratis sepulangnya; deposit kembali dalam 3 hari kerja."
+      }
+    },
+    "esim": {
+      "pick": {
+        "title": "Pilih kuota & masa aktif",
+        "text": "Tentukan kuota harian atau tetap sesuai rencana perjalananmu."
+      },
+      "receive": {
+        "title": "Terima QR dalam 1 menit",
+        "text": "Kode QR dan panduan pasang langsung dikirim ke email setelah bayar."
+      },
+      "install": {
+        "title": "Pindai sebelum terbang",
+        "text": "Pasang di pengaturan seluler iPhone atau Android selagi masih ada WiFi."
+      },
+      "online": {
+        "title": "Langsung online saat mendarat",
+        "text": "Masa aktif baru berjalan saat tersambung ke operator lokal di tujuan."
+      }
+    },
+    "sim": {
+      "pick": {
+        "title": "Pilih kuota & tanggal terbang",
+        "text": "Pesan paling lambat {days} hari sebelum berangkat supaya kartunya sempat sampai."
+      },
+      "delivered": {
+        "title": "Kartu dikirim gratis",
+        "text": "Ukuran 3-in-1 (Mini, Micro, Nano) cocok untuk semua slot ponsel."
+      },
+      "fly": {
+        "title": "Pasang di pesawat",
+        "text": "Masukkan kartu saat pesawat hampir mendarat. Tidak perlu registrasi."
+      },
+      "keep": {
+        "title": "Pakai sampai pulang",
+        "text": "Setelah perjalanan selesai, kartu bisa langsung dilepas tanpa perlu dikembalikan."
+      }
+    }
+  },
+  "facts": {
+    "simReady": "Sudah aktif, tinggal dipasang",
+    "sim3in1": "Ukuran 3-in-1, cocok untuk semua slot",
+    "noId": "Tanpa daftar identitas",
+    "hotspot": "Bisa dibagi lewat hotspot",
+    "hotspotUpTo": "Hotspot sampai {gb} GB",
+    "dailySlower": "Kuota harian habis tetap jalan, lebih pelan sampai besok",
+    "noPhoneSms": "Tidak ada nomor telepon dan SMS",
+    "oneQr": "Satu kode QR untuk satu HP",
+    "topUp": "Bisa isi ulang kuota",
+    "noTopUp": "Tidak bisa isi ulang, beli eSIM baru",
+    "noLiveQuota": "Sisa kuota tidak tampil langsung, cek di pengaturan HP",
+    "install": {
+      "china": "Pasang eSIM sebelum tiba di China supaya TikTok bisa dibuka",
+      "turkey": "Pasang eSIM sebelum tiba di Turki, di sana sering gagal"
+    }
+  },
+  "view": {
+    "orderLabel": "Atur pesanan",
+    "people": "Berapa orang?",
+    "whenPeople": "Kapan dan berapa orang?",
+    "plan": "Pilih paketnya",
+    "beforeBuy": "Sebelum beli",
+    "summaryLabel": "Ringkasan pesanan",
+    "pickPlanFirst": "Pilih paketnya dulu",
+    "rent": "Masa sewa",
+    "quantity": "Jumlah",
+    "departure": "Tanggal berangkat",
+    "range": "{from} – {to} ({days} hari)",
+    "notChosen": "Belum dipilih",
+    "amount": "{units} ({people} orang)",
+    "subtotal": "Subtotal paket",
+    "depositHint": "Kembali ke rekeningmu dalam 3 hari kerja setelah modem diterima dengan baik.",
+    "deposit": "Deposit jaminan",
+    "waitWhen": "Pilih tanggal dulu",
+    "waitPlan": "Pilih paket dulu",
+    "perPerson": "{amount} per orang",
+    "assureOnline": "Langsung online saat mendarat, atau uang kembali.",
+    "assureQr": "Kode QR tiba di email dalam 1 menit setelah bayar.",
+    "assureCancel": "Batal gratis selama {unit} belum dikirim atau diambil.",
+    "depositIncluded": "Termasuk deposit",
+    "perDay": "per hari",
+    "perDayUnits": "per hari, {units}",
+    "systemLabel": "Sistem ponselmu",
+    "fourSteps": "Empat langkah,",
+    "thenGo": "lalu berangkat",
+    "questions": "Yang sering ditanyakan",
+    "message": "Halo, saya mau ke {place}, {people} orang. {product} mana yang cocok?",
+    "messageOnDate": "Halo, saya mau ke {place} tanggal {date}, {people} orang. {product} mana yang cocok?"
+  },
+  "action": {
+    "pay": "Lanjut bayar",
+    "when": "Pilih tanggal",
+    "plan": "Pilih paket",
+    "where": "Pilih tujuan",
+    "who": "Pilih jumlah orang"
+  },
+  "head": {
+    "back": "Semua destinasi",
+    "title": "Langsung online",
+    "script": "di {name}",
+    "local": "{city} pukul <now></now>. {km, number} km dari Jakarta.",
+    "kinds": "{list} yang aktif begitu kamu tiba di {name}.",
+    "time": "{clock}, {note}",
+    "from": "{product} mulai {price}."
+  },
+  "ask": {
+    "title": "Masih ragu?",
+    "text": "Konsultan kami menjawab 24 jam, juga saat kamu sudah di {place}.",
+    "send": "Kirim lewat WhatsApp",
+    "photoAlt": "Konsultan perjalanan Reroute"
+  },
+  "catalog": {
+    "popular": "Paling sering dituju",
+    "from": "Mulai {price}",
+    "askPrice": "Tanya harga",
+    "perDay": "per hari",
+    "all": "Semua destinasi",
+    "count": "{count} destinasi",
+    "filterRegion": "Saring menurut kawasan",
+    "allRegions": "Semua kawasan",
+    "noneTitle": "Belum ada destinasi yang cocok",
+    "noneText": "Coba nama negaranya, kawasan lain, atau ganti jenis produknya.",
+    "showAll": "Tampilkan semua destinasi",
+    "more": "Tampilkan {count} destinasi lagi",
+    "via": "Lewat paket {name}"
+  },
+  "hero": {
+    "title": "Mau jalan",
+    "script": "ke mana?",
+    "summary": "{total} destinasi, {orderable} di antaranya bisa langsung dipesan di sini."
+  },
+  "other": {
+    "title": "Sekalian mampir"
+  },
+  "ways": {
+    "title": "Cara lain online di {name}",
+    "from": "Mulai <strong>{amount}</strong>",
+    "fromDay": "Mulai <strong>{amount}</strong> per hari",
+    "askPrice": "Tanya harga",
+    "viewing": "Sedang kamu lihat",
+    "see": "Lihat {product}"
+  },
+  "pickup": {
+    "title": "Ambil di bandara, atau diantar ke rumah",
+    "booth": "Booth bandara, buka 24 jam",
+    "boothHint": "Ambil {unit}nya tepat setelah check-in.",
+    "delivery": "Diantar gratis",
+    "courier": "Ke rumah atau kantor di seluruh Indonesia, 3 sampai 4 hari kerja.",
+    "noCourier": "Tidak sempat sampai untuk tanggal berangkatmu. Ambil di booth atau kantor.",
+    "office": "Kantor kami",
+    "officeLine": "{name}, {address}. {hours}.",
+    "maps": "Buka di Google Maps"
+  }
+}

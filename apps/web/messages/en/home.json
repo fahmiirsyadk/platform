@@ -1,0 +1,136 @@
+{
+  "assurances": {
+    "title": "Online, or your money back",
+    "lead": "Not connected? We swap the unit, or give your money back.",
+    "chatTitle": "Answered by people, 24 hours",
+    "chatText": "Chat any time, even when you're already overseas.",
+    "esimTitle": "eSIM in 1 minute",
+    "esimText": "Pay, scan the QR code from your email, done.",
+    "modemTitle": "Free modem delivery",
+    "modemText": "Arrives in 3 to 4 working days. Cutting it close? Pick it up at the airport, open 24 hours."
+  },
+  "help": {
+    "title": "Not connected?",
+    "script": "get your money back",
+    "lead": "We replace the unit or refund your money in full. Our consultants answer 24 hours a day, even when you're already overseas.",
+    "ask": "Ask a consultant",
+    "photo": "Reroute travel consultant"
+  },
+  "hero": {
+    "title": "Pocket WiFi rental, eSIMs and SIM cards for trips abroad",
+    "carousel": "Reroute products",
+    "from": "From {price}",
+    "fromDay": "From {price} a day",
+    "showSlide": "Show {name}",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow"
+  },
+  "products": {
+    "title": "Which one",
+    "script": "fits you?",
+    "who": "How many people are going?",
+    "peopleLabel": "Number of people going",
+    "howLong": "How many days?",
+    "lengthLabel": "Trip length",
+    "phoneEsim": "Does your phone support eSIM?",
+    "esimLabel": "eSIM support on your phone",
+    "can": "Yes",
+    "cannot": "Not yet",
+    "crowd": {
+      "solo": "Solo",
+      "pair": "Two of you",
+      "trio": "Three of you",
+      "four": "Four of you",
+      "five": "Five of you"
+    },
+    "people": "{count, plural, one {# person} other {# people}}",
+    "best": "{crowd}, {days, plural, one {# day} other {# days}} in {place}: {product} is the cheapest.",
+    "stamp": "Cheapest",
+    "blocked": "Needs a phone that supports eSIM",
+    "askPrice": "Price through a consultant",
+    "perPerson": "per person",
+    "total": "Total {total} for {units}",
+    "facts": {
+      "wifiShared": "The data is shared",
+      "wifiDrop": "Drop it off at Indomaret when you're back",
+      "esimData": "1 GB a day for each person",
+      "esimNothing": "Nothing to send back",
+      "simData": "1 GB a day for each person",
+      "simDelivered": "The card is delivered to your home"
+    }
+  },
+  "directory": {
+    "title": "Check the prices",
+    "script": "before you leave",
+    "seeAll": "See all {count} destinations",
+    "filter": "Filter destinations by region",
+    "popular": "Popular now",
+    "others": "Other destinations",
+    "caption": "Starting prices by product",
+    "destination": "Destination",
+    "fromDay": "from, a day",
+    "fromPlan": "from, per plan",
+    "ask": "Ask",
+    "perDay": "a day",
+    "perPlan": "per plan",
+    "ariaFrom": "{product} {name}, from {price}",
+    "ariaFromDay": "{product} {name}, from {price} a day",
+    "ariaAsk": "{product} {name}, ask for the price",
+    "seePlans": "See the plans"
+  },
+  "fulfillment": {
+    "title": "Pick up at the airport,",
+    "script": "open 24 hours",
+    "home": "Free delivery to your door",
+    "homeText": "Ships the day you order, and arrives 3 to 4 working days later.",
+    "office": "Or come to our office",
+    "maps": "Open in Google Maps"
+  },
+  "journey": {
+    "title": "From the airport",
+    "script": "until you're home",
+    "known": "Your modem schedule, based on the dates you picked.",
+    "sample": "A sample schedule for a seven-day trip.",
+    "pickupName": "Pick up",
+    "pickupTitle": "The modem is in your hands",
+    "pickupText": "Pick it up at the airport booth, open 24 hours, or wait for delivery to your home. Both are free, and you can cancel until we send the modem.",
+    "onName": "Switch on",
+    "onTitle": "Online before your bags come out",
+    "onText": "Press the button, then scan the QR code on the back of the modem. All your phones connect without typing a password.",
+    "tripName": "Sightseeing",
+    "tripTitle": "Five of you, one modem",
+    "tripText": "Maps, stories, and video calls run at once. The battery lasts all day, and our consultants still answer if anything comes up.",
+    "backName": "Return",
+    "backTitle": "Just drop it off at Indomaret",
+    "backText": "Or have RPX pick it up. Both are free. Your deposit comes back around {date}."
+  },
+  "modem": {
+    "compare": "Compare modems",
+    "network": "Network",
+    "network4g": "Stable 4G LTE",
+    "network5g": "5G, up to 1000 Mbps on supported networks",
+    "speed": "Full-speed data",
+    "speed4g": "1 GB a day, or non-stop on Plus",
+    "speed5g": "20 GB a day, then 5 Mbps",
+    "fit": "Good for",
+    "fit4g": "Family and friends",
+    "fit5g": "Big groups and working on the road",
+    "upTo": "Up to",
+    "online": "devices online at once",
+    "example": "For example",
+    "phone": "{count, plural, one {# phone} other {# phones}}",
+    "laptop": "{count, plural, one {# laptop} other {# laptops}}",
+    "tablet": "{count, plural, one {# tablet} other {# tablets}}"
+  },
+  "ultra5g": {
+    "title": "Ultra 5G,",
+    "script": "for the whole group",
+    "lead": "Sixteen devices, one 5G modem. Made for big groups, creators, and anyone who still has to work.",
+    "rent": "Rent Ultra 5G"
+  },
+  "popular": {
+    "rail": "Popular destinations",
+    "title": "Where are you",
+    "script": "going this year?"
+  }
+}

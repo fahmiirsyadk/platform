@@ -1,0 +1,176 @@
+{
+  "openEmail": {
+    "title": "Open the email from us",
+    "text": "The QR code and setup guide arrive within 1 minute of paying."
+  },
+  "howTo": {
+    "wifi": {
+      "pick": {
+        "title": "Choose a plan and dates",
+        "text": "Match it to how long you're travelling and how many devices your group has."
+      },
+      "receive": {
+        "title": "Pick it up or have it delivered",
+        "text": "Collect it at the 24-hour airport booth, or have it delivered free by courier."
+      },
+      "turnOn": {
+        "title": "Turn it on when you land",
+        "text": "Scan the QR code on the back of the modem. Up to 5 devices connect straight away, or 16 on Ultra 5G."
+      },
+      "return": {
+        "title": "Drop it off at Indomaret",
+        "text": "Return it free when you're back. Your deposit comes back within 3 working days."
+      }
+    },
+    "esim": {
+      "pick": {
+        "title": "Choose data and validity",
+        "text": "Pick daily or fixed data to suit your trip."
+      },
+      "receive": {
+        "title": "Get the QR code within 1 minute",
+        "text": "The QR code and setup guide are emailed to you as soon as you pay."
+      },
+      "install": {
+        "title": "Scan before you fly",
+        "text": "Install it in the mobile settings on your iPhone or Android while you still have WiFi."
+      },
+      "online": {
+        "title": "Go online as soon as you land",
+        "text": "Validity only starts once you connect to a local network at your destination."
+      }
+    },
+    "sim": {
+      "pick": {
+        "title": "Choose data and flight date",
+        "text": "Order at least {days, plural, one {# day} other {# days}} before you leave so the card has time to arrive."
+      },
+      "delivered": {
+        "title": "The card is sent free",
+        "text": "The 3-in-1 size (Mini, Micro, Nano) fits every phone slot."
+      },
+      "fly": {
+        "title": "Insert it on the plane",
+        "text": "Put the card in just before you land. No registration needed."
+      },
+      "keep": {
+        "title": "Use it until you're home",
+        "text": "Once your trip is over, you can take the card out straight away. No need to return it."
+      }
+    }
+  },
+  "facts": {
+    "simReady": "Already activated, just insert it",
+    "sim3in1": "3-in-1 size, fits every slot",
+    "noId": "No ID registration",
+    "hotspot": "Can share through a hotspot",
+    "hotspotUpTo": "Hotspot up to {gb} GB",
+    "dailySlower": "When the daily data runs out, it keeps going but slower until tomorrow",
+    "noPhoneSms": "No phone number or SMS included",
+    "oneQr": "One QR code for one phone",
+    "topUp": "You can top up data",
+    "noTopUp": "No top-ups, buy a new eSIM instead",
+    "noLiveQuota": "We can't show your remaining data. Check it in your phone's settings.",
+    "install": {
+      "china": "Install the eSIM before you arrive in China so TikTok can open",
+      "turkey": "Install the eSIM before you arrive in Turkey. It often fails there."
+    }
+  },
+  "view": {
+    "orderLabel": "Set up your order",
+    "people": "How many people?",
+    "whenPeople": "When, and how many people?",
+    "plan": "Choose your plan",
+    "beforeBuy": "Before you buy",
+    "summaryLabel": "Order summary",
+    "pickPlanFirst": "Choose a plan first",
+    "rent": "Rental period",
+    "quantity": "Quantity",
+    "departure": "Departure date",
+    "range": "{from} – {to} ({days, plural, one {# day} other {# days}})",
+    "notChosen": "Not chosen yet",
+    "amount": "{units} ({people, plural, one {# person} other {# people}})",
+    "subtotal": "Plan subtotal",
+    "depositHint": "Returned to your bank account within 3 working days after the modem is received in good condition.",
+    "deposit": "Security deposit",
+    "waitWhen": "Choose your dates first",
+    "waitPlan": "Choose a plan first",
+    "perPerson": "{amount} per person",
+    "assureOnline": "Online as soon as you land, or your money back.",
+    "assureQr": "The QR code arrives in your email within 1 minute of paying.",
+    "assureCancel": "Cancel for free until the {unit} is sent or picked up.",
+    "depositIncluded": "Includes deposit",
+    "perDay": "a day",
+    "perDayUnits": "a day, {units}",
+    "systemLabel": "Your phone's system",
+    "fourSteps": "Four steps,",
+    "thenGo": "then off you go",
+    "questions": "Questions people often ask",
+    "message": "Hi, I'm planning a trip to {place} for {people, plural, one {# person} other {# people}}. Which {product} would you suggest?",
+    "messageOnDate": "Hi, I'm planning a trip to {place} on {date} for {people, plural, one {# person} other {# people}}. Which {product} would you suggest?"
+  },
+  "action": {
+    "pay": "Continue to payment",
+    "when": "Choose a date",
+    "plan": "Choose a plan",
+    "where": "Choose a destination",
+    "who": "Choose number of people"
+  },
+  "head": {
+    "back": "All destinations",
+    "title": "Online right away",
+    "script": "in {name}",
+    "local": "{city}: <now></now>. {km, number} km from Jakarta.",
+    "kinds": "{list} active as soon as you arrive in {name}.",
+    "time": "{clock}, {note}",
+    "from": "{product} from {price}."
+  },
+  "ask": {
+    "title": "Still not sure?",
+    "text": "Our consultants answer 24 hours a day, also once you're in {place}.",
+    "send": "Send on WhatsApp",
+    "photoAlt": "Reroute travel consultant"
+  },
+  "catalog": {
+    "popular": "Most visited",
+    "from": "From {price}",
+    "askPrice": "Ask for a price",
+    "perDay": "a day",
+    "all": "All destinations",
+    "count": "{count, plural, one {# destination} other {# destinations}}",
+    "filterRegion": "Filter by region",
+    "allRegions": "All regions",
+    "noneTitle": "No matching destinations yet",
+    "noneText": "Try the country name, another region, or switch the product type.",
+    "showAll": "Show all destinations",
+    "more": "Show {count, plural, one {# more destination} other {# more destinations}}",
+    "via": "Via the {name} plan"
+  },
+  "hero": {
+    "title": "Ready to go",
+    "script": "where to?",
+    "summary": "{total, plural, one {# destination} other {# destinations}}, {orderable} of them can be ordered right here."
+  },
+  "other": {
+    "title": "Also stop by"
+  },
+  "ways": {
+    "title": "Other ways to get online in {name}",
+    "from": "From <strong>{amount}</strong>",
+    "fromDay": "From <strong>{amount}</strong> a day",
+    "askPrice": "Ask for a price",
+    "viewing": "You're viewing this",
+    "see": "See {product}"
+  },
+  "pickup": {
+    "title": "Pick up at the airport, or get it delivered",
+    "booth": "Airport booth, open 24 hours",
+    "boothHint": "Pick up your {unit} right after check-in.",
+    "delivery": "Free delivery",
+    "courier": "To your home or office anywhere in Indonesia, in 3 to 4 working days.",
+    "noCourier": "It won't arrive in time for your departure date. Pick it up at a booth or our office.",
+    "office": "Our office",
+    "officeLine": "{name}, {address}. {hours}.",
+    "maps": "Open in Google Maps"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    { "name": "Platform", "url": "http://web:3000/", "every_seconds": 15, "timeout_ms": 10000, "fail_after": 2 },
+    { "name": "CMS", "url": "http://cms:3100/masuk", "every_seconds": 15, "timeout_ms": 10000, "fail_after": 2 },
+    { "name": "API", "url": "http://api:4000/api/health", "every_seconds": 10, "timeout_ms": 5000, "fail_after": 2 },
+    { "name": "Database", "tcp": "postgres:5432", "every_seconds": 10, "timeout_ms": 5000, "fail_after": 2 }
+  ],
+  "alerts": [
+    { "name": "Permintaan gagal", "service": "reroute-api", "requests": "failed_percent", "above": 5 }
+  ],
+  "notify": [
+    { "type": "email", "server": "mailpit:1025", "tls": "off", "from": "pemantau@reroute.test", "to": ["STAFF_EMAIL"] }
+  ],
+  "allow_private_addresses": true
+}

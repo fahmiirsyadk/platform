@@ -1,0 +1,97 @@
+{
+  "button": {
+    "signIn": "Masuk",
+    "signInAria": "Masuk atau daftar",
+    "accountAria": "Akun {name}"
+  },
+  "invite": {
+    "signedIn": "Lihat semua pesananku",
+    "signedOut": "Masuk, lihat semua pesanan"
+  },
+  "sheet": {
+    "account": "Akun",
+    "register": "Daftar",
+    "signIn": "Masuk atau daftar"
+  },
+  "orders": {
+    "loading": "Memuat pesanan",
+    "empty": "Belum ada pesanan",
+    "emptyText": "Pesanan yang kamu buat dengan alamat ini akan muncul di sini.",
+    "find": "Cari tujuan",
+    "list": "Daftar pesanan"
+  },
+  "profile": {
+    "change": "Ubah",
+    "changeAria": "Ubah data akun",
+    "orders": "Pesananmu",
+    "track": "Lacak pakai kode"
+  },
+  "signOut": {
+    "label": "Keluar",
+    "done": "Kamu sudah keluar"
+  },
+  "register": {
+    "with": "Masuk dengan <strong>{contact}</strong>",
+    "change": "Ganti",
+    "name": "Nama sesuai paspor",
+    "namePlaceholder": "Rina Wijaya",
+    "whatsapp": "Nomor WhatsApp",
+    "whatsappPlaceholder": "812 3456 7890",
+    "whatsappHint": "Untuk kabar pengiriman dan pengingat pengembalian.",
+    "email": "Email",
+    "emailPlaceholder": "nama@email.com",
+    "emailHint": "Untuk invoice dan QR eSIM.",
+    "sessionEnded": "Sesimu sudah habis. Muat ulang halaman ini, lalu masuk lagi.",
+    "saveFailed": "Datamu belum tersimpan. Coba lagi sebentar.",
+    "created": "Akunmu sudah jadi",
+    "saved": "Datamu tersimpan",
+    "saving": "Menyimpan",
+    "submit": "Daftar",
+    "save": "Simpan",
+    "later": "Nanti saja",
+    "cancel": "Batal"
+  },
+  "side": {
+    "register": "Daftar",
+    "registerScript": "tinggal satu langkah",
+    "hello": "Halo, {name}",
+    "helloScript": "mau ke mana lagi?",
+    "title": "Masuk atau daftar",
+    "titleScript": "tanpa kata sandi",
+    "loading": "Memuat akun"
+  },
+  "signIn": {
+    "contactExample": "Tulis alamat email atau nomor WhatsApp Indonesia, contoh 0812 3456 7890",
+    "codeNotSent": "Kode belum bisa dikirim sekarang. Coba lagi sebentar.",
+    "codeNotSentWhatsapp": "Kode belum bisa dikirim lewat WhatsApp. Pakai alamat email saja.",
+    "contact": "Email atau nomor WhatsApp",
+    "contactHint": "Kami kirim kode {count} angka ke sini.",
+    "contactPlaceholder": "nama@email.com",
+    "sending": "Mengirim kode",
+    "send": "Kirim kode",
+    "codeDigits": "Kodenya {count} angka",
+    "sentWhatsapp": "Kode dikirim lewat WhatsApp ke <strong>{contact}</strong>",
+    "sentEmail": "Kode dikirim lewat email ke <strong>{contact}</strong>",
+    "change": "Ganti",
+    "codeLabel": "Kode {count} angka",
+    "codePlaceholder": "123 456",
+    "fillTest": "Isi kode uji coba",
+    "checking": "Memeriksa",
+    "signIn": "Masuk",
+    "notArrived": "Kodenya belum sampai?",
+    "resendIn": "Kirim ulang dalam {wait} detik",
+    "resend": "Kirim ulang",
+    "signedIn": "Berhasil masuk",
+    "signInFailed": "Belum bisa masuk sekarang. Coba lagi sebentar.",
+    "wrongCode": "Kodenya salah. Sisa {left} kali coba.",
+    "expired": "Kodenya sudah tidak berlaku. Minta kode baru.",
+    "first": {
+      "ask": "Belum punya akun?",
+      "answer": "Langsung dibuatkan saat kamu masuk."
+    },
+    "ordered": {
+      "ask": "Pernah pesan tanpa akun?",
+      "answer": "Pakai email yang sama, semua pesananmu langsung muncul."
+    }
+  }
+}

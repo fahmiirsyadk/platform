@@ -1,0 +1,63 @@
+{
+  "browser": {
+    "typeHint": "Type a country or city",
+    "searchLabel": "Search for a country or city",
+    "guess": "Maybe you meant",
+    "found": "{count, plural, one {# result} other {# results}}",
+    "foundMany": "40+ results",
+    "destinations": "{count, plural, one {# destination} other {# destinations}}",
+    "lastSeen": "Recently viewed",
+    "popular": "Popular right now",
+    "all": "All {count, plural, one {# destination} other {# destinations}}",
+    "noResult": "“{query}” isn't here yet. Try a country name, or pick a region above.",
+    "askConsultant": "Ask a consultant",
+    "region": "Region",
+    "allRegions": "All",
+    "list": "Destinations",
+    "maxCount": "Up to {count, plural, one {# country} other {# countries}}",
+    "priceFrom": "Prices from {product}",
+    "askPrice": "Ask for a price",
+    "picked": "selected"
+  },
+  "finder": {
+    "whereTo": "Where to?",
+    "addAnother": "Add another country",
+    "addOne": "Add one more",
+    "close": "Close",
+    "remove": "Remove {name}"
+  },
+  "places": {
+    "local": "{city}, {time} local time, {note}",
+    "aside": "Ways to get online in {names}",
+    "from": "From",
+    "askConsultant": "Ask a consultant",
+    "askPrice": "Ask for a price",
+    "askAll": "Hi, I'd like to go to {places}. Is there a {product} that covers all of them?"
+  },
+  "choice": {
+    "fromDay": "From <strong>{price}</strong> a day",
+    "from": "From <strong>{price}</strong>",
+    "plan": ", {name} plan",
+    "noOne": "No single plan covers all of them yet.",
+    "viaConsultant": "Ask a consultant for the price.",
+    "askConsultant": "Ask a consultant",
+    "askAll": "Hi, I'd like to go to {places}. Is there a {product} that covers all of them?"
+  },
+  "tripSearch": {
+    "where": "Destination",
+    "typeHint": "Type a country or city",
+    "addAnother": "Add another country",
+    "search": "Search",
+    "noMatch": "No match yet. Try a country or city name.",
+    "results": "Search results",
+    "popular": "Most visited",
+    "guess": "Did you mean this one?",
+    "remove": "Remove {name}",
+    "none": "Nothing found",
+    "count": "{count, plural, one {# destination} other {# destinations}}",
+    "removed": "{label} removed"
+  },
+  "tripFinder": {
+    "howOnline": "How do you want to get online?"
+  }
+}

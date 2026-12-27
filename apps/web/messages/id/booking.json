@@ -1,0 +1,128 @@
+{
+  "card": {
+    "section": "Pesan internet perjalanan",
+    "mascot": "Ubah ekspresi maskot Reroute",
+    "label": {
+      "where": "Tujuan",
+      "when": "Berangkat",
+      "who": "Orang",
+      "plan": "Paket"
+    },
+    "question": {
+      "where": "Mau ke mana?",
+      "when": "Pilih tanggal",
+      "who": "Berapa orang?",
+      "plan": "Pilih paket"
+    },
+    "close": "Tutup",
+    "next": "Lanjut",
+    "order": "Pesan {amount}",
+    "orderNow": "Pesan sekarang",
+    "check": "Cek harga",
+    "range": "{start} – {end}, {days} hari",
+    "people": "{count} orang",
+    "esimAsk": "Ponselku bisa eSIM?",
+    "esimTitle": "Cek dalam lima detik",
+    "esimDesc": "Buka aplikasi telepon, lalu tekan kode ini seperti menelepon.",
+    "esimBody": "Kalau muncul nomor EID, ponselmu mendukung eSIM. Kalau tidak, SIM Card memberi internet yang sama lewat kartu biasa.",
+    "esimSim": "Pakai SIM Card saja",
+    "perPerson": "{amount} per orang",
+    "perPersonDeposit": "{amount} per orang, ditambah <hint>deposit {deposit}</hint>",
+    "depositNote": "Kembali ke rekeningmu dalam 3 hari kerja setelah modem kami terima dengan baik."
+  },
+  "areaPicker": {
+    "search": "Cari negara",
+    "placeholder": "Korea, Bangkok, Paris",
+    "chosenList": "Negara yang dipilih",
+    "remove": "Hapus {name}",
+    "countries": "Negara",
+    "noCover": "Belum ada paket gabungan yang mencakup negara itu.",
+    "allChosen": "Semua negara di paket ini sudah kamu pilih.",
+    "covers": "Mencakup semuanya",
+    "line": "{quota}, {price} {per}",
+    "finderTitle": "{name} dan ke mana lagi?",
+    "addCountry": "Tambah negara",
+    "validIn": "Berlaku di {name}",
+    "seeCountries": "Lihat negaranya",
+    "homeOnly": "{home} saja",
+    "change": "Ganti",
+    "sheetDesc": "Satu paket yang sama langsung tersambung di semua negara ini.",
+    "close": "Tutup",
+    "from": "Dari {home},",
+    "script": "mampir ke mana lagi?",
+    "findByCountry": "Cari menurut negara",
+    "findHint": "Sebut negaranya, kami carikan paket termurahnya."
+  },
+  "areaOption": {
+    "unlimited": "Tanpa batas",
+    "daily": "{size} per hari",
+    "total": "{size} total",
+    "tier": "Paket {tier}",
+    "perDay": "per hari",
+    "forDays": "untuk {days} hari",
+    "sameAs": "Harganya sama dengan {name} saja."
+  },
+  "noPlan": {
+    "ask": "Halo, saya mau tanya {product} untuk {place}.",
+    "askConsultant": "Tanya konsultan",
+    "viaTitle": "Pakai paket {name}, {place} sudah termasuk",
+    "viaText": "Satu {product} untuk {count} negara, mulai {price}. Lanjut ke negara tetangga tanpa beli lagi.",
+    "viaPick": "Pilih paket {name}",
+    "unavailable": "{product} belum tersedia untuk {place}",
+    "unavailableText": "Ini yang bisa kamu pakai di sana.",
+    "see": "Lihat {product}",
+    "viaConsultant": "{product} ke {place} dipesan lewat konsultan",
+    "consultantText": "Harganya belum ada di web. Sebutkan tanggal dan jumlah orang, konsultan menghitungkan paketnya. Dijawab 24 jam."
+  },
+  "when": {
+    "clear": "Hapus",
+    "done": "Selesai",
+    "simDeparts": "Berangkat {date}.",
+    "simLead": "Kartunya dikirim dulu, jadi pesan paling lambat {days} hari sebelum berangkat.",
+    "hint": "Pilih tanggal berangkat. Paling cepat {lead} hari dari sekarang, sewa minimal {min} hari.",
+    "pickReturn": "pilih tanggal pulangnya",
+    "returnBy": "Kembalikan paling lambat {date}",
+    "days": "{count} hari",
+    "quick": "Pilih cepat",
+    "length": "Lama perjalanan",
+    "to": "sampai"
+  },
+  "whenField": {
+    "depart": "Berangkat",
+    "pickDate": "Pilih tanggal",
+    "days": "{count} hari",
+    "return": "Pulang"
+  },
+  "who": {
+    "label": "Jumlah orang",
+    "modem": "Modem",
+    "modems": "{count} modem 4G, atau satu Ultra 5G untuk semuanya.",
+    "oneModem": "Cukup 1 modem. Semua ponsel dan laptop ikut tersambung.",
+    "eachUnit": "{units}, satu untuk setiap orang."
+  },
+  "trip": {
+    "moreModems": "Butuh {count} modem 4G.",
+    "moreUltra": "Butuh {count} modem 4G, atau cukup 1 modem Ultra 5G.",
+    "depart": "Berangkat",
+    "pickDate": "Pilih tanggal",
+    "who": "Yang berangkat",
+    "unit": "{count, plural, other {orang}}"
+  },
+  "price": {
+    "ask": "Tanya harga",
+    "from": "Mulai {price}",
+    "start": "mulai",
+    "days": "{count} hari",
+    "daysNote": "Harga untuk {count} hari perjalananmu.",
+    "perDay": "/hr"
+  },
+  "coupon": {
+    "unknown": "Kode ini tidak dikenal. Cek lagi hurufnya.",
+    "product": "Kupon ini tidak berlaku untuk {product}.",
+    "used": "Kupon ini sudah terpasang.",
+    "limit": "Paling banyak {count} kupon untuk satu pesanan."
+  },
+  "products": {
+    "label": "Jenis produk"
+  }
+}

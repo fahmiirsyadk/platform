@@ -1,0 +1,30 @@
+{
+  "tujuan-japan": {
+    "src": "/people/tujuan-japan.webp",
+    "ratio": 0.751
+  },
+  "tujuan-south-korea": {
+    "src": "/people/tujuan-south-korea.webp",
+    "ratio": 0.751
+  },
+  "tujuan-singapore": {
+    "src": "/people/tujuan-singapore.webp",
+    "ratio": 0.751
+  },
+  "tujuan-saudi-arabia": {
+    "src": "/people/tujuan-saudi-arabia.webp",
+    "ratio": 0.751
+  },
+  "tujuan-malaysia": {
+    "src": "/people/tujuan-malaysia.webp",
+    "ratio": 0.751
+  },
+  "tujuan-europe": {
+    "src": "/people/tujuan-europe.webp",
+    "ratio": 0.751
+  },
+  "4-konsultan": {
+    "src": "/people/4-konsultan.webp",
+    "ratio": 0.751
+  }
+}

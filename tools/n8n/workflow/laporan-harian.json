@@ -1,0 +1,81 @@
+{
+  "id": "rerouteLapor0001",
+  "name": "Laporan harian Reroute",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c1000000-0000-4000-8000-000000000004",
+      "name": "Jalankan sekarang",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 480]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 20 * * *" }
+          ]
+        }
+      },
+      "id": "c1000000-0000-4000-8000-000000000001",
+      "name": "Jadwal 20.00 WIB",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.REROUTE_API_URL }}/api/internal/report",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "x-reroute-key", "value": "={{ $env.REROUTE_N8N_KEY }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1000000-0000-4000-8000-000000000002",
+      "name": "Ambil laporan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "=Reroute <{{ $env.REROUTE_MAIL_FROM }}>",
+        "toEmail": "={{ $env.REROUTE_STAFF_EMAIL }}",
+        "subject": "=Laporan Reroute {{ $json.date }}",
+        "emailFormat": "text",
+        "text": "=Laporan Reroute untuk {{ $json.date }}\n\nPesanan lunas: {{ $json.paidOrders }}\nPenjualan (rupiah): {{ $json.sales }}\nPerlu disiapkan: {{ $json.toPrepare }}\nPerlu diterima kembali: {{ $json.toReceive }}\nPerlu diperiksa: {{ $json.toInspect }}\nLewat batas: {{ $json.overdue }}\nPengembalian siap ditransfer: {{ $json.refundsReady }}\nModem di gudang: {{ $json.unitsHome }} dari {{ $json.unitsTotal }}\nLaporan pelanggan belum dijawab: {{ $json.supportWaiting }}\nPesan gagal terkirim: {{ $json.messagesFailed }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "c1000000-0000-4000-8000-000000000003",
+      "name": "Kirim ke staf",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [440, 300],
+      "credentials": {
+        "smtp": { "id": "rerouteSmtp00001", "name": "SMTP Reroute" }
+      }
+    }
+  ],
+  "connections": {
+    "Jalankan sekarang": {
+      "main": [[{ "node": "Ambil laporan", "type": "main", "index": 0 }]]
+    },
+    "Jadwal 20.00 WIB": {
+      "main": [[{ "node": "Ambil laporan", "type": "main", "index": 0 }]]
+    },
+    "Ambil laporan": {
+      "main": [[{ "node": "Kirim ke staf", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "active": false,
+  "tags": []
+}

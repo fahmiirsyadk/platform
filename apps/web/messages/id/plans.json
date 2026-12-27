@@ -1,0 +1,138 @@
+{
+  "perDay": "per hari",
+  "days": "{count} hari",
+  "forDays": "untuk {count} hari",
+  "perUnitDays": "per {unit}, {count} hari",
+  "perUnit": "per {unit}",
+  "forUnits": "{amount} untuk {units}",
+  "unlimited": "Tanpa batas",
+  "fixed": "Kuota tetap",
+  "fullSpeed": "Ngebut",
+  "allDay": "terus, sepanjang hari",
+  "fullSpeedDay": "ngebut per hari",
+  "recommended": "Rekomendasi",
+  "cheapest": "Paling hemat",
+  "chosen": "Dipilih",
+  "choose": "Pilih",
+  "back": "Kembali ke GO dan MAX",
+  "checkPhone": "Cek HP-mu",
+  "pickData": "Pilih kuota",
+  "dataType": "Jenis kuota",
+  "dataLength": "Kuota dan lama paket",
+  "networksFor": "Jaringan untuk {count} hari",
+  "esimTypes": "Jenis eSIM",
+  "simPlans": "Paket SIM Card",
+  "anyApp": "Semua aplikasi lain, termasuk hotspot",
+  "dayOption": "{count} hari, {amount}",
+  "wifi": {
+    "label": "Paket Pocket WiFi",
+    "needs": "Butuh {units}",
+    "total": "{amount} untuk {count} hari",
+    "use": {
+      "savvy": {
+        "label": "Paling ringan",
+        "quota": "1 GB",
+        "unit": "ngebut per hari",
+        "promise": "Setelah itu tetap jalan, 512\u00a0Kbps",
+        "title": "Untuk peta, chat, medsos"
+      },
+      "plus": {
+        "label": "Tanpa batas",
+        "quota": "Ngebut",
+        "unit": "terus, sepanjang hari",
+        "promise": "Tidak ada kuota yang habis di tengah hari",
+        "title": "Untuk streaming, video call"
+      },
+      "ultra": {
+        "label": "Paling cepat",
+        "quota": "20 GB",
+        "unit": "ngebut 5G per hari",
+        "promise": "Setelah itu tetap jalan, 5\u00a0Mbps",
+        "title": "Untuk sampai 16 perangkat"
+      }
+    }
+  },
+  "esim": {
+    "go": {
+      "label": "Jaringan standar",
+      "size": "Standar",
+      "unit": "cukup untuk harian",
+      "title": "Aplikasi lain dan hotspot bisa semua"
+    },
+    "max": {
+      "label": "Rekomendasi",
+      "size": "Kencang",
+      "unit": "jaringan prioritas",
+      "title": "Untuk video call dan kerja"
+    }
+  },
+  "tiktok": {
+    "none": "TikTok tidak bisa dibuka",
+    "ios": "TikTok hanya di iPhone",
+    "ios17": "TikTok hanya di iPhone, iOS 17 ke atas",
+    "all": "TikTok di iPhone dan Android"
+  },
+  "tiktokShort": {
+    "none": "Tidak bisa",
+    "ios": "Hanya iPhone",
+    "ios17": "iPhone, iOS 17 ke atas",
+    "all": "iPhone dan Android"
+  },
+  "quota": {
+    "total": "total",
+    "then": "lalu {speed}",
+    "nonstop": "ngebut terus",
+    "length": "Lama paket {name} {note}"
+  },
+  "promise": {
+    "fixed": "Satu kuota untuk seluruh perjalanan",
+    "fup": "Lewat pemakaian wajar, {speed}",
+    "none": "Tanpa kuota harian"
+  },
+  "ultra": {
+    "door": "Jaringan operator lokal",
+    "doorSub": "Sama seperti yang dipakai warga setempat",
+    "from": "mulai <big>{amount}</big>",
+    "open": "Lihat paket lokal",
+    "local": "Operator lokal",
+    "choose": "Pilih jaringan",
+    "networks": "Jaringan operator",
+    "summary": "{count} paket, mulai <price>{amount}</price>",
+    "howLong": "Berapa lama?",
+    "length": "Lama paket",
+    "plansAt": "Paket di {operator}",
+    "plansOf": "Paket {operator}",
+    "unlimitedSpeed": "Unlimited {speed}",
+    "trueUnlimited": "True Unlimited"
+  },
+  "compare": {
+    "button": "Bandingkan",
+    "buttonAria": "Bandingkan {names}",
+    "title": "{names}, bedanya apa?",
+    "about": "Semua paket langsung tersambung. Bedanya di kecepatan dan jaringannya.",
+    "picked": "{tier} dipilih",
+    "pick": "Pilih {tier}",
+    "price": "{amount} untuk\u00a0{count}\u00a0hari",
+    "rows": {
+      "speed": "Kecepatan",
+      "network": "Jaringan",
+      "tiktok": "TikTok",
+      "fit": "Cocok untuk"
+    },
+    "speed": {
+      "go": "Standar dan stabil",
+      "max": "Kencang, jaringan prioritas",
+      "ultra": "Sama dengan warga setempat"
+    },
+    "network": {
+      "go": "Mitra standar",
+      "max": "Mitra prioritas"
+    },
+    "fit": {
+      "go": "Peta, chat, jalan-jalan singkat",
+      "max": "Streaming, video call, kerja",
+      "ultra": "Yang ingin jaringan lokal"
+    },
+    "both": "GO dan MAX sama-sama bisa semua aplikasi lain dan hotspot."
+  }
+}

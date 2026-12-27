@@ -1,0 +1,12 @@
+{
+  "id": {
+    "title": "Reroute belum bisa dibuka",
+    "retry": "Coba lagi",
+    "text": "Ada yang gagal di sisi kami. Pesanan yang sudah dibuat tetap tersimpan."
+  },
+  "en": {
+    "title": "We couldn't open Reroute",
+    "retry": "Try again",
+    "text": "Something went wrong on our side. Orders you've already placed are safe."
+  }
+}

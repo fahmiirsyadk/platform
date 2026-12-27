@@ -1,0 +1,172 @@
+# Semuanya sekaligus: `docker compose up`. Alamatnya ada di README.md.
+# Saat mengembangkan cukup `docker compose up -d postgres mailpit`, lalu `npm run dev`.
+# Semua pintu hanya terbuka di komputer ini, karena sandi dan kunci bawaannya tertulis di sini.
+name: reroute
+
+x-app: &app
+  init: true
+  restart: unless-stopped
+
+x-n8n: &n8n
+  image: n8nio/n8n:3.7.6
+  # Memasang workflow-nya sendiri, lalu menyala. Lihat tools/n8n/README.md.
+  entrypoint: ["tini", "--", "sh", "/reroute/mulai.sh"]
+  restart: unless-stopped
+  volumes:
+    - n8n:/home/node/.n8n
+    - ./tools/n8n:/reroute:ro
+  healthcheck:
+    test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:5678/healthz/readiness"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+    start_period: 180s
+
+x-n8n-env: &n8n-env
+  N8N_PORT: 5678
+  GENERIC_TIMEZONE: Asia/Jakarta
+  TZ: Asia/Jakarta
+  # Tidak mengirim data pemakaian ke n8n.
+  N8N_DIAGNOSTICS_ENABLED: "false"
+  N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+  N8N_TEMPLATES_ENABLED: "false"
+  # Workflow membaca kuncinya dari $env, dan node Code memakai modul crypto.
+  N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+  NODE_FUNCTION_ALLOW_BUILTIN: crypto
+  # Riwayat eksekusi memuat isi pesan, jadi disimpan sehari saja.
+  EXECUTIONS_DATA_PRUNE: "true"
+  EXECUTIONS_DATA_MAX_AGE: 24
+  REROUTE_N8N_KEY: ${N8N_KEY:-kunci-demo-di-komputer-ini}
+  REROUTE_MAIL_FROM: ${MAIL_FROM:-pesan@reroute.test}
+  REROUTE_SMTP_PORT: 1025
+  REROUTE_SMTP_SECURE: "false"
+  REROUTE_SMTP_USER: ""
+  REROUTE_SMTP_PASSWORD: ""
+  REROUTE_STAFF_EMAIL: ${STAFF_EMAIL:-staf@reroute.test}
+  REROUTE_WHATSAPP_URL: ${WHATSAPP_URL:-}
+  REROUTE_WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+
+services:
+  web:
+    <<: *app
+    build: { context: ., target: web }
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    depends_on: { api: { condition: service_healthy } }
+
+  cms:
+    <<: *app
+    build: { context: ., target: cms }
+    ports: ["127.0.0.1:${CMS_PORT:-3100}:3100"]
+    depends_on: { api: { condition: service_healthy } }
+
+  api:
+    <<: *app
+    build: { context: ., target: api }
+    ports: ["127.0.0.1:${API_PORT:-4000}:4000"]
+    environment:
+      DATABASE_URL: postgres://reroute:${DB_PASSWORD:-reroute}@postgres:5432/reroute
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:${WEB_PORT:-3000}}
+      CMS_URL: ${CMS_URL:-http://localhost:${CMS_PORT:-3100}}
+      # Tombol demo: simulasikan bayar, majukan status, dan isi kode masuk. Kalau kosong, hanya menyala selama PUBLIC_URL di komputer ini.
+      SANDBOX: ${SANDBOX:-}
+      SUMOPOD_API_KEY: ${SUMOPOD_API_KEY:-}
+      SUMOPOD_API_URL: ${SUMOPOD_API_URL:-https://api-pay-sandbox.sumopod.com}
+      SUMOPOD_WEBHOOK_SECRET: ${SUMOPOD_WEBHOOK_SECRET:-}
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/reroute
+      N8N_KEY: ${N8N_KEY:-kunci-demo-di-komputer-ini}
+      # Kode masuk dikirim langsung, tidak lewat n8n: ke Resend kalau kuncinya terisi, selain itu ke Mailpit.
+      MAILPIT_URL: http://mailpit:8025
+      MAIL_FROM: ${MAIL_FROM:-pesan@reroute.test}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      STAFF_EMAIL: ${STAFF_EMAIL:-staf@reroute.test}
+      # Log, jejak permintaan, dan metrik ke Devour. Nama variabelnya baku OpenTelemetry.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://devour:4318
+      OTEL_EXPORTER_OTLP_HEADERS: authorization=Bearer%20${DEVOUR_KEY:-kunci-demo-di-komputer-ini}
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_SERVICE_NAME: reroute-api
+    depends_on: { postgres: { condition: service_healthy }, mailpit: { condition: service_started } }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:4000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Mengisi pesanan contoh, sekali saja: `docker compose run --rm demo`
+  demo:
+    build: { context: ., target: api }
+    profiles: [demo]
+    command: ["node", "/tools/demo.mjs"]
+    volumes: ["./tools/demo.mjs:/tools/demo.mjs:ro"]
+    environment:
+      WEB_URL: http://api:4000
+      STAFF_EMAIL: ${STAFF_EMAIL:-staf@reroute.test}
+    depends_on: { api: { condition: service_healthy } }
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: reroute
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-reroute}
+      POSTGRES_DB: reroute
+    ports: ["127.0.0.1:${POSTGRES_PORT:-54320}:5432"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reroute"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  # Pemantau: log, jejak permintaan, dan pemeriksa layanan. Melihatnya: `docker compose exec devour devour tui`
+  # Pemeriksaan dan alert-nya di tools/devour/pantau.json.
+  devour:
+    <<: *app
+    build: { context: ., target: devour }
+    volumes: ["devour:/pantau/devour-data", "./tools/devour:/reroute:ro"]
+    environment:
+      DEVOUR_KEY: ${DEVOUR_KEY:-kunci-demo-di-komputer-ini}
+      STAFF_EMAIL: ${STAFF_EMAIL:-staf@reroute.test}
+      MAIL_FROM: ${MAIL_FROM:-pemantau@reroute.test}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      TERM: xterm-256color
+      COLORTERM: truecolor
+    # Menyala terakhir, supaya layanan yang belum siap tidak dikabarkan mati.
+    depends_on: { web: { condition: service_started }, cms: { condition: service_started } }
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 4318"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Kotak surat lokal. Email yang dikirim terbaca di http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.21
+    ports: ["127.0.0.1:${SMTP_PORT:-1025}:1025", "127.0.0.1:${MAIL_PORT:-8025}:8025"]
+
+  n8n:
+    <<: *n8n
+    ports: ["127.0.0.1:${N8N_PORT:-5678}:5678"]
+    environment:
+      <<: *n8n-env
+      REROUTE_API_URL: http://api:4000
+      REROUTE_SMTP_HOST: mailpit
+      REROUTE_MAILPIT_HOST: mailpit
+
+  # Untuk mencoba workflow dengan API dari `npm run dev`: `docker compose up -d n8n-dev`. Memakai jaringan komputer ini,
+  # karena API itu hanya mendengar di 127.0.0.1. Datanya sama dengan `n8n`, jadi jangan dinyalakan bersamaan.
+  n8n-dev:
+    <<: *n8n
+    profiles: [dev]
+    network_mode: host
+    environment:
+      <<: *n8n-env
+      N8N_LISTEN_ADDRESS: 127.0.0.1
+      REROUTE_API_URL: ${N8N_API_URL:-http://127.0.0.1:4000}
+      REROUTE_SMTP_HOST: 127.0.0.1
+      REROUTE_MAILPIT_HOST: 127.0.0.1
+
+volumes:
+  postgres:
+  n8n:
+  devour:

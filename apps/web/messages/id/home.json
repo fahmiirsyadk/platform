@@ -1,0 +1,136 @@
+{
+  "assurances": {
+    "title": "Online, atau uang kembali",
+    "lead": "Tidak tersambung? Unitnya kami ganti, atau uangmu kembali.",
+    "chatTitle": "Dijawab orang, 24 jam",
+    "chatText": "Chat kapan saja, juga saat kamu sudah di luar negeri.",
+    "esimTitle": "eSIM dalam 1 menit",
+    "esimText": "Bayar, pindai QR dari email, selesai.",
+    "modemTitle": "Modem diantar gratis",
+    "modemText": "Tiba 3 sampai 4 hari kerja. Mepet? Ambil di bandara, buka 24 jam."
+  },
+  "help": {
+    "title": "Tidak tersambung?",
+    "script": "uang kembali",
+    "lead": "Kami ganti unitnya atau kembalikan uangmu penuh. Konsultan kami menjawab 24 jam, juga saat kamu sudah di luar negeri.",
+    "ask": "Tanya konsultan",
+    "photo": "Konsultan perjalanan Reroute"
+  },
+  "hero": {
+    "title": "Sewa Pocket WiFi, eSIM, dan SIM Card luar negeri",
+    "carousel": "Produk Reroute",
+    "from": "Mulai {price}",
+    "fromDay": "Mulai {price} per hari",
+    "showSlide": "Tampilkan {name}",
+    "pause": "Jeda pergantian slide",
+    "play": "Putar pergantian slide"
+  },
+  "products": {
+    "title": "Yang mana",
+    "script": "buat kamu?",
+    "who": "Pergi berapa orang?",
+    "peopleLabel": "Jumlah orang yang pergi",
+    "howLong": "Berapa hari?",
+    "lengthLabel": "Lama perjalanan",
+    "phoneEsim": "Ponselmu bisa eSIM?",
+    "esimLabel": "Dukungan eSIM di ponsel",
+    "can": "Bisa",
+    "cannot": "Belum bisa",
+    "crowd": {
+      "solo": "Sendirian",
+      "pair": "Berdua",
+      "trio": "Bertiga",
+      "four": "Berempat",
+      "five": "Berlima"
+    },
+    "people": "{count} orang",
+    "best": "{crowd}, {days} hari di {place}: {product} paling hemat.",
+    "stamp": "Paling hemat",
+    "blocked": "Perlu ponsel yang mendukung eSIM",
+    "askPrice": "Harganya lewat konsultan",
+    "perPerson": "per orang",
+    "total": "Total {total} untuk {units}",
+    "facts": {
+      "wifiShared": "Kuotanya dibagi bersama",
+      "wifiDrop": "Dititip di Indomaret sepulangnya",
+      "esimData": "1 GB per hari untuk tiap orang",
+      "esimNothing": "Tidak ada yang dikembalikan",
+      "simData": "1 GB per hari untuk tiap orang",
+      "simDelivered": "Kartunya diantar ke rumah"
+    }
+  },
+  "directory": {
+    "title": "Cek harganya",
+    "script": "sebelum berangkat",
+    "seeAll": "Lihat semua {count} destinasi",
+    "filter": "Saring destinasi berdasarkan kawasan",
+    "popular": "Lagi ramai",
+    "others": "Tujuan lain",
+    "caption": "Harga mulai per produk",
+    "destination": "Tujuan",
+    "fromDay": "mulai, per hari",
+    "fromPlan": "mulai, per paket",
+    "ask": "Tanya",
+    "perDay": "per hari",
+    "perPlan": "per paket",
+    "ariaFrom": "{product} {name}, mulai {price}",
+    "ariaFromDay": "{product} {name}, mulai {price} per hari",
+    "ariaAsk": "{product} {name}, tanya harga",
+    "seePlans": "Lihat paketnya"
+  },
+  "fulfillment": {
+    "title": "Ambil di bandara,",
+    "script": "buka 24 jam",
+    "home": "Diantar gratis ke rumah",
+    "homeText": "Berangkat di hari kamu memesan, tiba 3 sampai 4 hari kerja kemudian.",
+    "office": "Atau ke kantor kami",
+    "maps": "Buka di Google Maps"
+  },
+  "journey": {
+    "title": "Dari bandara",
+    "script": "sampai pulang",
+    "known": "Jadwal modemmu, dihitung dari tanggal yang kamu pilih.",
+    "sample": "Contoh jadwal untuk perjalanan tujuh hari.",
+    "pickupName": "Ambil",
+    "pickupTitle": "Modem sampai di tanganmu",
+    "pickupText": "Ambil di booth bandara yang buka 24 jam, atau tunggu diantar ke rumah. Dua-duanya gratis, dan bisa batal selama modem belum kami kirim.",
+    "onName": "Nyalakan",
+    "onTitle": "Online sebelum koper keluar",
+    "onText": "Tekan tombolnya, lalu pindai QR di belakang modem. Semua ponsel tersambung tanpa mengetik kata sandi.",
+    "tripName": "Jalan-jalan",
+    "tripTitle": "Berlima, satu modem",
+    "tripText": "Peta, cerita, dan video call jalan bersamaan. Baterainya cukup seharian, dan konsultan kami tetap menjawab kalau ada apa-apa.",
+    "backName": "Kembalikan",
+    "backTitle": "Titip saja di Indomaret",
+    "backText": "Atau minta dijemput RPX, sama-sama gratis. Depositmu kembali sekitar {date}."
+  },
+  "modem": {
+    "compare": "Bandingkan modem",
+    "network": "Jaringan",
+    "network4g": "4G LTE stabil",
+    "network5g": "5G, hingga 1000 Mbps di jaringan yang mendukung",
+    "speed": "Kecepatan penuh",
+    "speed4g": "1 GB per hari, atau terus di Plus",
+    "speed5g": "20 GB per hari, lalu 5 Mbps",
+    "fit": "Cocok untuk",
+    "fit4g": "Keluarga dan teman",
+    "fit5g": "Rombongan besar dan kerja di jalan",
+    "upTo": "Sampai",
+    "online": "perangkat online bersamaan",
+    "example": "Misalnya",
+    "phone": "{count} ponsel",
+    "laptop": "{count} laptop",
+    "tablet": "{count} tablet"
+  },
+  "ultra5g": {
+    "title": "Ultra 5G,",
+    "script": "satu rombongan",
+    "lead": "Enam belas perangkat, satu modem 5G. Buat rombongan besar, kreator, dan yang tetap harus kerja.",
+    "rent": "Sewa Ultra 5G"
+  },
+  "popular": {
+    "rail": "Destinasi populer",
+    "title": "Jalan ke mana",
+    "script": "tahun ini?"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@rent/art",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": {
+    "./brand": "./src/brand/wordmark.tsx",
+    "./scene": "./src/scene/index.ts"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@rent/ui": "*",
+    "react": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anybody": "5.3.1"
+  }
+}
