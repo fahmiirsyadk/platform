@@ -15,6 +15,7 @@ Platform sewa Pocket WiFi, eSIM, dan SIM Card untuk perjalanan ke luar negeri. I
 | Pesan otomatis | n8n, Mailpit (email lokal) |
 | Pemantauan | [Devour](https://github.com/fahmiirsyadk/devour) |
 | Pengujian | Vitest, oxlint, dependency-cruiser |
+| Verifikasi rancangan | TLA+ |
 | Menjalankan | Docker Compose, npm workspaces |
 
 ## Fitur
@@ -36,6 +37,7 @@ apps/
   api/   API, pekerja terjadwal, dan migrasi database
 packages/
   domain/ catalog/ api-contract/ ui/ art/
+spec/    model TLA+ untuk pesanan, sewa, eSIM, dan pesan
 tools/   n8n, Devour, dan skrip pembantu
 ```
 
@@ -79,6 +81,26 @@ npm run dev
 | `npm run test` | semua tes (butuh PostgreSQL dari Docker) |
 
 Isian `.env` dijelaskan di [.env.example](.env.example), dan semuanya boleh kosong.
+
+## Verifikasi rancangan
+
+Alur yang menyangkut uang dan stok dimodelkan dengan [TLA+](https://lamport.azurewebsites.net/tla/tla.html), lalu TLC mencoba semua urutan kejadian yang mungkin di dalam modelnya, termasuk yang buruk: pemberitahuan pembayaran hilang atau dipalsukan, modem terlambat kembali, dan n8n mati di tengah pengiriman.
+
+| Model | Yang dijaga |
+| --- | --- |
+| `OrderPayment` | Satu modem tidak dipesan dua orang di tanggal yang sama, dan setiap uang yang masuk menjadi pesanan atau dikembalikan |
+| `RentalDeposit` | Satu modem hanya dipegang satu penyewa, deposit dikembalikan sekali, dan dendanya sesuai tanggal |
+| `EsimIssue` | Satu HP satu profil, semua QR terkirim atau uangnya kembali |
+| `Messages` | Tidak ada pesan yang hilang diam-diam, dan pengingat yang sudah basi tidak dikirim |
+
+```bash
+npm run spec
+npm run spec -- OrderPayment
+```
+
+Perintah kedua hanya memeriksa satu model. Keduanya perlu perintah `tlc`, misalnya dari paket `tlaplus` di Nix. Kalau tempatnya lain, isi variabel `TLC` dengan alamatnya.
+
+Dari 27 pemeriksaan, delapan adalah rancangan yang harus lolos. Sisanya sengaja dibuat salah, misalnya stok tanpa pengaman, dan harus tertangkap. Yang diperiksa adalah rancangannya; kodenya dijaga oleh tes.
 
 ## Yang masih simulasi
 
