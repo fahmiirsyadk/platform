@@ -70,11 +70,12 @@ export function RefundAccountForm({ order }: { readonly order: Order }) {
           hint={t("ownerHint")}
           autoComplete="off"
           placeholder={t("example.name")}
+          enterKeyHint="done"
           {...form.text("owner")}
         />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" tone="brand" size="lg" disabled={form.sending}>
+        <Button type="submit" tone="brand" size="lg" busy={form.sending && t("saving")}>
           {t("save")}
         </Button>
       </div>

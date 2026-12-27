@@ -95,8 +95,8 @@ function ReportSheet({ order, open, onOpenChange }: { readonly order: Order; rea
       title={t("report")}
       description={t("orderCode", { code: order.code })}
       footer={
-        <Button type="submit" form="laporan-masalah" tone="brand" size="lg" disabled={form.sending}>
-          {form.sending ? t("sending") : t("send")}
+        <Button type="submit" form="laporan-masalah" tone="brand" size="lg" busy={form.sending && t("sending")}>
+          {t("send")}
         </Button>
       }
     >

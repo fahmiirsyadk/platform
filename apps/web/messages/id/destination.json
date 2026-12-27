@@ -107,7 +107,8 @@
     "thenGo": "lalu berangkat",
     "questions": "Yang sering ditanyakan",
     "message": "Halo, saya mau ke {place}, {people} orang. {product} mana yang cocok?",
-    "messageOnDate": "Halo, saya mau ke {place} tanggal {date}, {people} orang. {product} mana yang cocok?"
+    "messageOnDate": "Halo, saya mau ke {place} tanggal {date}, {people} orang. {product} mana yang cocok?",
+    "opening": "Membuka"
   },
   "action": {
     "pay": "Lanjut bayar",

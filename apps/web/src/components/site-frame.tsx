@@ -13,7 +13,7 @@ export const SiteFrame = ({ children }: { readonly children: ReactNode }) => {
         {t("skip")}
       </a>
       <TopBar />
-      <SiteHeader logo={<Logo className="w-33 text-brand max-sm:w-28" />} />
+      <SiteHeader logo={<Logo className="w-33 py-3.5 text-brand max-sm:w-28" />} />
       <main id="isi">{children}</main>
       <SiteFooter />
     </>

@@ -5,8 +5,8 @@ import type { ProductKind } from "@rent/domain"
 import { Note, keyClass } from "@rent/ui"
 import { ArrowRightIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { KeyLink } from "@/components/key-link"
 import { useLocal } from "@/i18n/local"
-import { Link } from "@/i18n/navigation"
 import { useAtom } from "@/lib/atoms"
 import { useProductWords } from "@/lib/product"
 import { tripAtom } from "./state"
@@ -27,10 +27,10 @@ export function NoPlan({ slug, product }: { readonly slug: string; readonly prod
         title={t("viaTitle", { name: say(offer.via).name, place: say(destination).name })}
         text={t("viaText", { product: productName[product], count: coveredCount(offer.via.slug, product), price: priceText(offer.from, product) })}
       >
-        <Link href={`/ke/${offer.via.slug}`} className={keyClass("brand", "lg", "group")}>
+        <KeyLink href={`/ke/${offer.via.slug}`} tone="brand" size="lg" className="group">
           {t("viaPick", { name: say(offer.via).name })}
           <ArrowRightIcon aria-hidden="true" className="size-5 transition-[translate] duration-250 ease-stop group-hover:translate-x-1" strokeWidth={2} absoluteStrokeWidth />
-        </Link>
+        </KeyLink>
         <a href={ask} className={keyClass("white", "lg")}>
           {t("askConsultant")}
         </a>

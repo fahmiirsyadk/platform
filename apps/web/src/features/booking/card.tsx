@@ -2,19 +2,19 @@
 
 import { findDestination } from "@rent/catalog"
 import { type ProductKind, rentalDays } from "@rent/domain"
-import { Digits, Hint, Mascot, type MascotMood, Sheet, cn, keyClass, spring, textLinkClass } from "@rent/ui"
+import { Button, Digits, Hint, Mascot, type MascotMood, Sheet, cn, keyClass, spring, textLinkClass } from "@rent/ui"
 import { ArrowRightIcon, CalendarDaysIcon, ChevronDownIcon, GaugeIcon, MapPinIcon, UsersIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { AnimatePresence, LazyMotion } from "motion/react"
 import * as m from "motion/react-m"
 import { useLocal } from "@/i18n/local"
-import { useRouter } from "@/i18n/navigation"
 import { type ReactNode, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { PlaceIcon } from "@/components/place-icon"
 import { ProductObject } from "@/components/product-object"
 import { useAtom, useAtomValue } from "@/lib/atoms"
 import { loadMotion } from "@/lib/load-motion"
 import { useProductWords } from "@/lib/product"
+import { useGo } from "@/lib/use-go"
 import { PlanStep, WhenPanel, WherePanel, WhoPanel, usePanelsReady } from "./lazy-panels"
 import { DayObject, WhenPair } from "./when-field"
 import { ProductShelf, ProductTabs } from "./product-tabs"
@@ -83,7 +83,7 @@ export function BookingCard({ layout = "card", className }: BookingCardProps) {
   const t = useTranslations("booking.card")
   const { formatDate, rupiah, say } = useLocal()
   const { planLabel } = useProductWords()
-  const router = useRouter()
+  const { going, go: open } = useGo()
   const [trip, setTrip] = useAtom(tripAtom)
   const [step, setStep] = useAtom(stepAtom)
   const { price, plan, perPerson, missing } = useAtomValue(bookingAtom)
@@ -173,10 +173,10 @@ export function BookingCard({ layout = "card", className }: BookingCardProps) {
     if (searching) {
       if (missing === "where" || missing === "when") return setStep(missing)
       setStep("plan")
-      return router.push(`/ke/${trip.destination}`)
+      return open(`/ke/${trip.destination}`)
     }
     if (missing) return setStep(missing)
-    router.push(`/pesan${tripQuery(withPlan(trip))}`)
+    open(`/pesan${tripQuery(withPlan(trip))}`)
   }
 
   const dockBody = (
@@ -245,9 +245,9 @@ export function BookingCard({ layout = "card", className }: BookingCardProps) {
                       </div>
                       {name === "who" || name === "plan" ? (
                         <div className="step-foot md:hidden">
-                          <button type="button" onClick={go} className={keyClass("brand", "lg", "w-full")}>
+                          <Button tone="brand" size="lg" busy={going && t("opening")} onClick={go} className="w-full">
                             {name === "plan" && price ? t("order", { amount: rupiah(price.total) }) : t("next")}
-                          </button>
+                          </Button>
                         </div>
                       ) : null}
                     </Unfold>
@@ -284,7 +284,7 @@ export function BookingCard({ layout = "card", className }: BookingCardProps) {
         </div>
       ) : null}
       <div className="booking-go">
-        <button type="button" onClick={go} className={keyClass("brand", "lg", "group w-full")}>
+        <Button tone="brand" size="lg" busy={going && t("opening")} onClick={go} className="group w-full">
           {price && !searching ? (
             <span className="grid leading-tight">
               <span className="text-caption font-medium">{saving ? <s className="opacity-60">{rupiah(price.total + saving)}</s> : t("orderNow")}</span>
@@ -298,7 +298,7 @@ export function BookingCard({ layout = "card", className }: BookingCardProps) {
             t("check")
           )}
           <ArrowRightIcon aria-hidden="true" className="size-5 transition-[translate] duration-250 ease-stop group-hover:translate-x-1" strokeWidth={2} absoluteStrokeWidth />
-        </button>
+        </Button>
       </div>
       {price && perPerson && !searching ? (
         <div className="booking-sum tnum text-small text-ink-soft" aria-live="polite">

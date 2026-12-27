@@ -2,7 +2,7 @@
 
 import { banners, cheapestAnywhere, startingPrice } from "@rent/catalog"
 import type { Banner } from "@rent/domain"
-import { Headline, Inked, Ribbon, cn, keyClass } from "@rent/ui"
+import { Button, Headline, Inked, Ribbon, cn } from "@rent/ui"
 import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react"
 import { LazyMotion, useReducedMotion } from "motion/react"
 import * as m from "motion/react-m"
@@ -67,7 +67,7 @@ export function Hero({ initial, seeded, children }: HeroProps) {
   useAtomInitialValues(seeded ? [[tripAtom, initial]] : [])
   const { product } = useAtomValue(tripAtom)
   const step = useAtomValue(stepAtom)
-  const start = useStartTrip()
+  const { start, going } = useStartTrip()
   const reduced = useReducedMotion() ?? false
   const calm = useHydrated() && reduced
   const [{ index, turns }, setSlide] = useState({ index: 0, turns: 0 })
@@ -135,14 +135,16 @@ export function Hero({ initial, seeded, children }: HeroProps) {
                 <Ribbon tone={banner.tone} shape={banner.shape} run={current ? turns : 0} className="-z-1" />
                 <Headline script={copy.script}>{copy.title}</Headline>
                 <p className="mt-5 max-w-[34ch] font-medium">{copy.text}</p>
-                <button
-                  type="button"
+                <Button
+                  tone={banner.tone === "sun" ? "ink" : "sun"}
+                  size="lg"
+                  busy={going && current && t("opening")}
                   onClick={() => start({ product: banner.kind, ...(banner.destination ? { destination: banner.destination } : {}) })}
-                  className={keyClass(banner.tone === "sun" ? "ink" : "sun", "lg", "group mt-6")}
+                  className="group mt-6"
                 >
                   {copy.action}
                   <ArrowRightIcon aria-hidden="true" className="size-5 transition-[translate] duration-250 ease-stop group-hover:translate-x-1" strokeWidth={2} absoluteStrokeWidth />
-                </button>
+                </Button>
                 {price ? <p className="tnum mt-4 font-semibold">{banner.kind === "wifi" ? t("fromDay", { price: rupiah(price) }) : t("from", { price: rupiah(price) })}</p> : null}
                 <div className="mosaic-nav">
                   {banners.map(({ id, ...rest }, i) => (

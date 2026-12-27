@@ -4,7 +4,7 @@ import type { DataPlan } from "@rent/domain"
 import { Button, MascotMark, Sheet, cn } from "@rent/ui"
 import { CheckIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { type CSSProperties, useState } from "react"
 import { type Translate, useLocal } from "@/i18n/local"
 
 type Tier = NonNullable<DataPlan["tier"]>
@@ -91,7 +91,7 @@ export function TierCompare({ plans, current, onPick }: TierCompareProps) {
         }
       >
         <div className="compare-scroll">
-          <table className="compare-table">
+          <table className="compare-table" style={{ "--tiers": shown.length } as CSSProperties}>
             <thead>
               <tr>
                 <td />

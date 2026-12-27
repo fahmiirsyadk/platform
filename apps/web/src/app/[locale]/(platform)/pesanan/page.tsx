@@ -11,7 +11,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({ title: (await 
 export default function FindOrderPage() {
   const t = useTranslations("chrome.track")
   return (
-    <Inked tone="brand" shape="beranda" className="entry mb-20 md:mb-28">
+    <Inked tone="brand" shape="beranda" className="entry lg:mb-28">
       <div className="entry-side">
         <Headline as="h1" script={t("script")}>
           {t("lead")}

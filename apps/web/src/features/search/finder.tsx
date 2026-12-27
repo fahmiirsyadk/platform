@@ -1,7 +1,7 @@
 "use client"
 
 import { findDestination } from "@rent/catalog"
-import { type GuideMood, MascotGuide } from "@rent/ui"
+import { type GuideMood, MascotGuide, useRising } from "@rent/ui"
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from "@ui-sdk/react/dialog"
 import { XIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -104,9 +104,10 @@ function Board({ onDone }: { readonly onDone: () => void }) {
 export default function Finder() {
   const t = useTranslations("search.finder")
   const [state, setState] = useAtom(finderAtom)
+  const shown = useRising(state === "open")
   const close = () => setState("closed")
   return (
-    <Dialog open={state === "open"} onOpenChange={(next) => setState(next ? "open" : "closed")}>
+    <Dialog open={shown} onOpenChange={(next) => setState(next ? "open" : "closed")}>
       <DialogBackdrop className="seek-scrim" />
       <DialogContent className="seek" initialFocus={() => document.querySelector<HTMLElement>(matchMedia("(pointer: coarse)").matches ? ".seek" : ".seek .search-input")}>
         <DialogTitle className="sr-only">{t("whereTo")}</DialogTitle>

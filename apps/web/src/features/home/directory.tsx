@@ -2,9 +2,10 @@
 
 import { destinations, destinationsIn, findDestination, hasOffer, offerFor, popularDestinations, pricedSlugs, regions } from "@rent/catalog"
 import type { Destination } from "@rent/domain"
-import { Chips, Inked, keyClass, textLinkClass } from "@rent/ui"
+import { Chips, Inked, textLinkClass } from "@rent/ui"
 import { ArrowRightIcon } from "lucide-react"
 import Image from "next/image"
+import { KeyLink } from "@/components/key-link"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { useMemo, useState } from "react"
@@ -53,9 +54,9 @@ function Face({ destination }: { readonly destination: Destination }) {
         <div className="relative">
           <p className="display text-title">{name}</p>
           {city ? <p className="font-semibold">{city}</p> : null}
-          <Link href={`/ke/${slug}`} className={keyClass("sun", "lg", "mt-5")}>
+          <KeyLink href={`/ke/${slug}`} tone="sun" size="lg" className="mt-5">
             {t("seePlans")}
-          </Link>
+          </KeyLink>
         </div>
       </div>
     </Inked>
@@ -140,7 +141,7 @@ export function Directory() {
                       <th scope="row">
                         <Link href={`/ke/${slug}`} className="fare-place">
                           <PlaceIcon slug={slug} code={code} className="-my-2 w-14 shrink-0" />
-                          <span className="control min-w-0 truncate">{name}</span>
+                          <span className="control min-w-0 leading-tight text-balance">{name}</span>
                         </Link>
                       </th>
                       {productKinds.map((kind) => {

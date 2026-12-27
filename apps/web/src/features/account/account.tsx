@@ -26,7 +26,7 @@ export function AccountButton() {
   return (
     <>
       {account ? (
-        <button type="button" aria-haspopup="dialog" aria-label={t("accountAria", { name: accountLabel(account) })} onPointerEnter={() => void loadSheet()} onFocus={() => void loadSheet()} onClick={openAccount} className={keyClass("white", "sm", "relative max-nav:size-11 max-nav:px-0!")}>
+        <button type="button" aria-haspopup="dialog" aria-label={t("accountAria", { name: accountLabel(account) })} onPointerEnter={() => void loadSheet()} onFocus={() => void loadSheet()} onClick={openAccount} className={keyClass("white", "sm", "relative max-nav:size-11 max-nav:px-0! max-sm:size-10 max-sm:min-h-10 before:absolute before:-inset-0.5")}>
           <UserIcon aria-hidden="true" className="size-5 text-brand-ink" {...line} />
           <span className="max-w-28 truncate max-nav:hidden">{accountLabel(account)}</span>
           <span aria-hidden="true" className="absolute top-1.5 right-1.5 size-2 rounded-full bg-brand nav:hidden" />
@@ -40,7 +40,7 @@ export function AccountButton() {
             event.preventDefault()
             openAccount()
           }}
-          className={keyClass("brand", "sm", "max-nav:size-11 max-nav:px-0!")}
+          className={keyClass("brand", "sm", "relative max-nav:size-11 max-nav:px-0! max-sm:size-10 max-sm:min-h-10 before:absolute before:-inset-0.5")}
         >
           <UserIcon aria-hidden="true" className="size-5" {...line} />
           <span className="max-nav:hidden">{t("signIn")}</span>

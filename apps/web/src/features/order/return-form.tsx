@@ -31,8 +31,8 @@ export function ReturnForm({ order }: { readonly order: Order }) {
       })}
     >
       <h2 className="text-lead font-semibold md:col-span-2">{order.status === "active" ? t("early") : t("title")}</h2>
-      <TextField label={t("receipt")} placeholder="JM12345678" {...form.text("receipt")} />
-      <Button type="submit" tone="brand" disabled={form.sending} className="md:px-7">
+      <TextField label={t("receipt")} placeholder="JM12345678" enterKeyHint="send" {...form.text("receipt")} />
+      <Button type="submit" tone="brand" busy={form.sending && t("sending")} className="md:px-7">
         {t("send")}
       </Button>
       {form.message ? (

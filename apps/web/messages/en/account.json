@@ -28,7 +28,8 @@
   },
   "signOut": {
     "label": "Sign out",
-    "done": "You've signed out"
+    "done": "You've signed out",
+    "leaving": "Signing out"
   },
   "register": {
     "with": "Signed in with <strong>{contact}</strong>",

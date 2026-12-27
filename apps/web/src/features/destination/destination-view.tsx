@@ -2,10 +2,9 @@
 
 import { courierWorkingDays, findDestination, isBookable, questionsAbout } from "@rent/catalog"
 import { type Plan, deliveryOptions, rentalDays, rentalRules } from "@rent/domain"
-import { BuyBar, Digits, FactList, Hint, QuestionList, Segmented, StepTitle, Steps, cn, keyClass } from "@rent/ui"
+import { Button, BuyBar, Digits, FactList, Hint, QuestionList, Segmented, StepTitle, Steps, cn } from "@rent/ui"
 import { MailIcon, RotateCcwIcon, ShieldCheckIcon } from "lucide-react"
 import Image from "next/image"
-import { useRouter } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { SummaryFoot, SummaryHead } from "@/components/summary"
@@ -24,6 +23,7 @@ import { useAtom } from "@/lib/atoms"
 import { type Os, osOptions, useInstallSteps } from "@/lib/esim-steps"
 import { useProductWords } from "@/lib/product"
 import { useBuyBar } from "@/lib/use-buy-bar"
+import { useGo } from "@/lib/use-go"
 import { useToday } from "@/lib/use-today"
 import { AskCard } from "./ask-card"
 import { OtherWays } from "./other-ways"
@@ -59,7 +59,7 @@ function factsFor(t: Translate<"destination">, slug: string, plan: Plan | undefi
 }
 
 export function DestinationView({ slug }: { readonly slug: string }) {
-  const router = useRouter()
+  const { router, going, go } = useGo()
   const t = useTranslations("destination")
   const { say, formatDate, rupiah } = useLocal()
   const { productName, productUnit, productFor, planLabel, countUnits } = useProductWords()
@@ -162,7 +162,7 @@ export function DestinationView({ slug }: { readonly slug: string }) {
       document.getElementById("langkah-paket")?.scrollIntoView({ behavior: "smooth", block: "start" })
       return
     }
-    router.push(next)
+    go(next)
   }
 
   return (
@@ -239,9 +239,9 @@ export function DestinationView({ slug }: { readonly slug: string }) {
 
             <SummaryFoot total={price?.total ?? null} waiting={missing === "when" ? t("view.waitWhen") : t("view.waitPlan")} note={price && perPerson ? t("view.perPerson", { amount: rupiah(perPerson) }) : null} coupon={<CouponBox trip={withPlan(trip)} onChange={(coupons) => setTrip({ ...trip, coupons })} />}>
               <div className="grid gap-2">
-                <button ref={button} type="button" onClick={checkout} className={keyClass("sun", "lg", "w-full")}>
+                <Button ref={button} tone="sun" size="lg" busy={going && t("view.opening")} onClick={checkout} className="w-full">
                   {action}
-                </button>
+                </Button>
                 <AddToCart trip={withPlan(trip)} onMissing={checkout} />
               </div>
             </SummaryFoot>
@@ -316,9 +316,9 @@ export function DestinationView({ slug }: { readonly slug: string }) {
           price={price ? <Digits text={rupiah(price.total)} /> : plan.kind === "wifi" ? rupiah(plan.pricePerDay * units) : rupiah(plan.price * units)}
           note={buyNote}
         >
-          <button type="button" onClick={checkout} className={keyClass("brand", "md")}>
+          <Button tone="brand" busy={going && t("view.opening")} onClick={checkout}>
             {action}
-          </button>
+          </Button>
         </BuyBar>
       ) : null}
     </>

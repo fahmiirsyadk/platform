@@ -54,23 +54,23 @@ export function Register({ account, onDone, onSkip }: RegisterProps) {
           <DigitsField
             full
             label={t("whatsapp")}
-            name="whatsapp"
             type="tel"
             autoComplete="tel"
             lead={<><Flag code="ID" className="w-5" /> +62</>}
             placeholder={t("whatsappPlaceholder")}
+            enterKeyHint="done"
             hint={t("whatsappHint")}
             groups={phoneGroups}
             clean={localDigits}
             {...form.choice("whatsapp")}
           />
         ) : (
-          <TextField full label={t("email")} type="email" autoComplete="email" spellCheck={false} placeholder={t("emailPlaceholder")} hint={t("emailHint")} {...form.text("email")} />
+          <TextField full label={t("email")} type="email" autoComplete="email" spellCheck={false} placeholder={t("emailPlaceholder")} enterKeyHint="done" hint={t("emailHint")} {...form.text("email")} />
         )}
       </div>
       {form.message ? <Alert tone="error">{form.message}</Alert> : null}
-      <Button type="submit" tone="brand" size="lg" disabled={form.sending} className="w-full">
-        {form.sending ? t("saving") : isNew ? t("submit") : t("save")}
+      <Button type="submit" tone="brand" size="lg" busy={form.sending && t("saving")} className="w-full">
+        {isNew ? t("submit") : t("save")}
       </Button>
       <button type="button" onClick={onSkip} className={textLinkClass("min-h-11 justify-self-center text-small")}>
         {isNew ? t("later") : t("cancel")}

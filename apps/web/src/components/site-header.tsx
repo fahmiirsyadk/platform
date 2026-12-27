@@ -41,12 +41,12 @@ export function SiteHeader({ logo }: { readonly logo: ReactNode }) {
   }, [])
 
   return (
-    <header ref={headerRef} onPointerEnter={syncBottom} onFocusCapture={syncBottom} style={{ viewTransitionName: "kepala" }} className="sticky top-10 z-30 bg-white max-md:in-data-booking:-z-1">
-      <div className="shell flex min-h-18 items-center justify-between gap-6 max-nav:gap-2 max-sm:gap-1.5">
+    <header ref={headerRef} onPointerEnter={syncBottom} onFocusCapture={syncBottom} style={{ viewTransitionName: "kepala" }} className="sticky top-10 z-30 bg-white max-sm:top-9 max-md:in-data-booking:-z-1">
+      <div className="shell flex min-h-18 max-sm:min-h-15 items-center justify-between gap-6 max-nav:gap-2 max-sm:gap-1.5">
         {logo}
         <MegaMenu />
         <div className="flex items-center gap-2 max-nav:ml-auto max-sm:gap-1.5">
-          <button type="button" aria-haspopup="dialog" onPointerEnter={() => void loadFinder()} onFocus={() => void loadFinder()} onClick={() => setFinder("open")} aria-label={t("search")} className={keyClass("white", "sm", "size-11 px-0! max-[359px]:hidden")}>
+          <button type="button" aria-haspopup="dialog" onPointerEnter={() => void loadFinder()} onFocus={() => void loadFinder()} onClick={() => setFinder("open")} aria-label={t("search")} className={keyClass("white", "sm", "relative size-11 px-0! max-sm:size-10 max-sm:min-h-10 before:absolute before:-inset-0.5 max-[359px]:hidden")}>
             <SearchIcon aria-hidden="true" className="size-5" strokeWidth={2} absoluteStrokeWidth />
           </button>
           <CartButton />

@@ -2,11 +2,12 @@
 
 import { findDestination } from "@rent/catalog"
 import type { Account, OrderSummary } from "@rent/domain"
-import { Badge, Button, Mascot, Skeleton, keyClass, textLinkClass, toast } from "@rent/ui"
+import { Badge, Button, Mascot, Skeleton, textLinkClass, toast } from "@rent/ui"
 import { Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { ArrowRightIcon, LogOutIcon, MailIcon, MessageCircleIcon, UserIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { KeyLink } from "@/components/key-link"
 import { Link } from "@/i18n/navigation"
 import { useState } from "react"
 import { PlaceIcon } from "@/components/place-icon"
@@ -78,9 +79,9 @@ function AccountOrders({ onLeave }: { readonly onLeave: () => void }) {
         <Mascot mood="sleep" size={64} className="text-brand-ink" />
         <p className="control text-body">{t("empty")}</p>
         <p className="text-small text-ink-soft">{t("emptyText")}</p>
-        <Link href="/destinasi" onClick={onLeave} className={keyClass("sun", "sm", "mt-3")}>
+        <KeyLink href="/destinasi" onClick={onLeave} tone="sun" size="sm" className="mt-3">
           {t("find")}
-        </Link>
+        </KeyLink>
       </div>
     )
   }
@@ -149,7 +150,7 @@ export function SignOut({ onDone }: { readonly onDone?: () => void }) {
   return (
     <Button
       tone="white"
-      disabled={leaving}
+      busy={leaving && t("leaving")}
       className="w-full"
       onClick={async () => {
         setLeaving(true)

@@ -6,6 +6,7 @@ import { Textarea } from "@ui-sdk/react/textarea"
 import { CircleAlertIcon } from "lucide-react"
 import type { ComponentProps, ReactNode } from "react"
 import { cn } from "./cn.ts"
+import { nextOnEnter } from "./next-field.ts"
 import { spaced, useDigits } from "./use-digits.ts"
 
 export interface FieldBase {
@@ -22,9 +23,26 @@ export interface TextFieldProps extends FieldBase, Omit<ComponentProps<typeof In
   readonly action?: ReactNode
 }
 
-export const Wrong = () => <CircleAlertIcon aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
+const WrongText = ({ children }: { readonly children: ReactNode }) => (
+  <>
+    <CircleAlertIcon aria-hidden="true" strokeWidth={2} absoluteStrokeWidth />
+    <span className="min-w-0">{children}</span>
+  </>
+)
 
-export function TextField({ label, hint, note, error, icon, lead, action, full = false, ...input }: TextFieldProps) {
+export const Wrong = ({ id, children }: { readonly id?: string; readonly children: ReactNode }) => (
+  <span id={id} className="field-wrong">
+    <WrongText>{children}</WrongText>
+  </span>
+)
+
+const WrongField = ({ children }: { readonly children: ReactNode }) => (
+  <FieldError match className="field-wrong">
+    <WrongText>{children}</WrongText>
+  </FieldError>
+)
+
+export function TextField({ label, hint, note, error, icon, lead, action, full = false, enterKeyHint = "next", onKeyDown = nextOnEnter, ...input }: TextFieldProps) {
   const cell = (
     <>
       {icon ? (
@@ -36,17 +54,12 @@ export function TextField({ label, hint, note, error, icon, lead, action, full =
         <FieldLabel className="field-label">{label}</FieldLabel>
         <span className="field-line">
           {lead ? <span className="field-lead">{lead}</span> : null}
-          <Input className="field-input" {...input} />
+          <Input className="field-input" enterKeyHint={enterKeyHint} onKeyDown={onKeyDown} {...input} />
         </span>
         {hint && !error ? <FieldDescription className="field-note">{hint}</FieldDescription> : null}
-        {error ? (
-          <FieldError match className="field-note field-wrong">
-            <Wrong />
-            {error}
-          </FieldError>
-        ) : null}
       </span>
       {action ? <span className="field-action">{action}</span> : null}
+      {error ? <WrongField>{error}</WrongField> : null}
     </>
   )
   const box = { "data-error": error ? "" : undefined, className: cn("field", full && "fields-full") }
@@ -70,13 +83,8 @@ export function LongField({ label, error, full = false, ...input }: LongFieldPro
       <span className="field-main">
         <FieldLabel className="field-label">{label}</FieldLabel>
         <Textarea className="field-input field-long" {...input} />
-        {error ? (
-          <FieldError match className="field-note field-wrong">
-            <Wrong />
-            {error}
-          </FieldError>
-        ) : null}
       </span>
+      {error ? <WrongField>{error}</WrongField> : null}
     </Root>
   )
 }

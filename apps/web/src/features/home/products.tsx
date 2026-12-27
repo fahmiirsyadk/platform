@@ -2,7 +2,7 @@
 
 import { bestFor, findDestination, isBookable, productCards, tripCosts } from "@rent/catalog"
 import { type ProductKind, maxPeople } from "@rent/domain"
-import { Chips, Digits, Inked, Mascot, PeoplePicker, cn, keyClass } from "@rent/ui"
+import { Button, Chips, Digits, Inked, Mascot, PeoplePicker, cn } from "@rent/ui"
 import { ArrowRightIcon } from "lucide-react"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
@@ -26,7 +26,8 @@ export function Products() {
   const { rupiah, say } = useLocal()
   const { productName, productAction, countUnits } = useProductWords()
   const [trip, setTrip] = useAtom(tripAtom)
-  const start = useStartTrip()
+  const { start, going } = useStartTrip()
+  const [picked, setPicked] = useState<ProductKind | null>(null)
   const [days, setDays] = useState(7)
   const [phone, setPhone] = useState<Phone>("bisa")
   const slug = trip.destination && productKinds.every((kind) => isBookable(trip.destination ?? "", kind)) ? trip.destination : "japan"
@@ -114,16 +115,20 @@ export function Products() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
+                <Button
+                  tone={top ? "sun" : "white"}
+                  size="lg"
                   disabled={blocked}
-                  {...(blocked ? { "data-disabled": "" } : {})}
-                  onClick={() => start({ product: kind }, trip.destination ? undefined : "where")}
-                  className={keyClass(top ? "sun" : "white", "lg", "group mt-7 justify-self-start")}
+                  busy={going && picked === kind && t("opening")}
+                  onClick={() => {
+                    setPicked(kind)
+                    start({ product: kind }, trip.destination ? undefined : "where")
+                  }}
+                  className="group mt-7 justify-self-start"
                 >
                   {productAction[kind]}
                   <ArrowRightIcon aria-hidden="true" className="size-5" strokeWidth={2} absoluteStrokeWidth />
-                </button>
+                </Button>
               </div>
               {photo ? (
                 <div aria-hidden="true" className={cn("chooser-photo", photo.cutout && "chooser-photo-cutout")}>

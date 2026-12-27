@@ -115,7 +115,8 @@
     "refund": "Uang yang kembali {amount}. Pembatalan ini tidak bisa diurungkan.",
     "refundDeposit": "Uang yang kembali {amount}, termasuk deposit. Pembatalan ini tidak bisa diurungkan.",
     "keep": "Tidak jadi",
-    "confirm": "Ya, batalkan"
+    "confirm": "Ya, batalkan",
+    "sending": "Membatalkan"
   },
   "waiting": {
     "opening": "Membuka pesanan",

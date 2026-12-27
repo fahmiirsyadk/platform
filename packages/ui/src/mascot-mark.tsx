@@ -1,7 +1,7 @@
 import { cn } from "./cn.ts"
 import { mascotShell } from "./mascot.tsx"
 
-export type MascotTask = "compare" | "check"
+export type MascotTask = "compare" | "check" | "wait"
 
 export interface MascotMarkProps {
   readonly task: MascotTask
@@ -9,7 +9,17 @@ export interface MascotMarkProps {
 }
 
 export const MascotMark = ({ task, className }: MascotMarkProps) =>
-  task === "compare" ? (
+  task === "wait" ? (
+    <svg viewBox="0 0 40 44" fill="none" aria-hidden="true" data-task={task} className={cn("mascot-mark", className)}>
+      <g transform="translate(-13.5 -10)">
+        <g className="mark-walk">
+          <path d={mascotShell} className="mark-shell" />
+          <circle cx="29" cy="29.5" r="2.9" className="mark-eye" />
+          <circle cx="40" cy="29.5" r="2.9" className="mark-eye" />
+        </g>
+      </g>
+    </svg>
+  ) : task === "compare" ? (
     <svg viewBox="0 0 66 44" fill="none" aria-hidden="true" data-task={task} className={cn("mascot-mark", className)}>
       <g transform="translate(-10.7 3.44) scale(0.78)">
         <g className="mark-small">

@@ -89,6 +89,10 @@
 
   .message .headline {
     font-size: clamp(2.1rem, 12.5cqi, 3.5rem);
+
+    @media (width < 48rem) {
+      font-size: clamp(1.875rem, 10cqi, 2.5rem);
+    }
   }
 
   .message .headline-script {
@@ -2146,7 +2150,9 @@
     gap: 8px;
 
     @container (width < 34rem) {
-      width: 100%;
+      &:has(> :nth-child(2)) {
+        width: 100%;
+      }
 
       & > * {
         flex: 1 1 auto;
@@ -4035,5 +4041,211 @@
   from {
     opacity: 0;
     transform: translateX(var(--from, 28px));
+  }
+}
+
+@layer components {
+  @media (width < 40rem) {
+    .message {
+      padding: 20px 18px 100px;
+    }
+
+    .entry-side {
+      padding: 28px 18px 40px;
+    }
+
+    .entry-board {
+      margin-top: 60px;
+    }
+
+    .entry-card {
+      padding: 16px;
+
+      & .field {
+        min-height: 64px;
+        padding: 9px 14px;
+      }
+    }
+
+    .plan {
+      gap: 3px 10px;
+      padding: 12px 14px 14px;
+    }
+
+    .plan-size {
+      font-size: 1.875rem;
+    }
+
+    .plan-use {
+      gap: 2px;
+      margin-block: 4px 6px;
+    }
+
+    .plan-price {
+      min-height: 40px;
+    }
+
+    .plan-pick {
+      min-width: 6.5rem;
+      min-height: 40px;
+    }
+
+    .plan-head {
+      margin-bottom: 14px;
+    }
+
+    .area-card,
+    .ultra-door,
+    .only-plan {
+      padding: 14px;
+    }
+
+    .summary-head {
+      min-height: 120px;
+      padding: 16px 18px;
+    }
+
+    .summary-foot {
+      gap: 14px;
+      padding: 0 18px 18px;
+    }
+
+    .summary-total {
+      padding-top: 14px;
+    }
+
+    .checkout-detail {
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .before-buy {
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .trip-when {
+      min-height: 58px;
+    }
+
+    .shelf-solo {
+      padding: 12px 0 4px;
+    }
+
+    .billboard-cell {
+      padding: 28px 18px;
+    }
+
+    .billboard-low > .billboard-cell.billboard-photo {
+      min-height: 124px;
+
+      & .w-36 {
+        width: 104px;
+      }
+    }
+
+    .capacity-number {
+      font-size: 5.5rem;
+    }
+
+    .quiz {
+      margin-top: 24px;
+    }
+
+    .quiz-ask {
+      padding: 18px 18px 20px;
+    }
+
+    .chooser-text {
+      padding: 24px 18px;
+    }
+
+    .chooser-price {
+      font-size: 1.75rem;
+    }
+
+    .route-head {
+      min-height: 58px;
+    }
+
+    .route-text {
+      padding-bottom: 24px;
+    }
+
+    .route-photo {
+      min-height: 220px !important;
+    }
+
+    .fare-face-in {
+      padding: 18px 18px 20px;
+    }
+
+    .fare-place {
+      min-height: 52px;
+    }
+
+    .fare-glyph {
+      height: 44px;
+    }
+
+    .way {
+      padding: 18px;
+    }
+
+    .way-glyph {
+      height: 68px;
+    }
+
+    .pickup-ways {
+      padding: 20px 18px;
+    }
+
+    .choose-way {
+      padding: 12px;
+    }
+
+    .choose-glyph {
+      height: 52px;
+    }
+
+    .menu-card {
+      min-height: 138px;
+    }
+
+    .compare-table {
+      display: block;
+      min-width: 0;
+
+      & > * {
+        display: block;
+      }
+
+      & tr {
+        display: grid;
+        grid-template-columns: repeat(var(--tiers), minmax(0, 1fr));
+        border-bottom: 1px solid var(--color-line);
+      }
+
+      & th,
+      & td {
+        padding: 2px 8px 10px;
+        border-bottom: 0;
+      }
+
+      & thead td {
+        display: none;
+      }
+
+      & thead th {
+        padding-top: 10px;
+      }
+
+      & tbody th {
+        grid-column: 1 / -1;
+        width: auto;
+        padding: 10px 8px 0;
+        font-size: var(--text-caption);
+      }
+    }
   }
 }

@@ -1,6 +1,8 @@
 import { Schema } from "effect"
+import { enterField } from "@rent/ui"
 import { useLocale } from "next-intl"
 import { type FormEvent, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { problemInEnglish } from "@/i18n/problems"
 
 export type Problems<T> = { readonly [K in keyof T]?: string | undefined }
@@ -46,6 +48,8 @@ interface State<T> {
   readonly sending: boolean
 }
 
+const center = (field: HTMLElement | null | undefined) => (field?.closest(".field, .address-card") ?? field)?.scrollIntoView({ block: "center" })
+
 export function useForm<T extends object>({ initial, known }: { readonly initial: T; readonly known?: Partial<T> }) {
   const ref = useRef<HTMLElement>(null)
   const [state, setState] = useState<State<T>>({ typed: {}, problems: {}, message: null, tag: null, sending: false })
@@ -54,8 +58,17 @@ export function useForm<T extends object>({ initial, known }: { readonly initial
   const set = (change: Partial<T>) => setState((now) => ({ ...now, typed: { ...now.typed, ...change }, problems: { ...now.problems, ...Object.fromEntries(Object.keys(change).map((key) => [key, undefined])) }, message: null, tag: null }))
 
   const fail = (problems: Problems<T>, message: string | null, tag: string | null = null) => {
-    setState((now) => ({ ...now, problems, message, tag, sending: false }))
-    requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus())
+    flushSync(() => setState((now) => ({ ...now, problems, message, tag, sending: false })))
+    const wrong = ref.current?.querySelector<HTMLElement>("[aria-invalid=true]")
+    wrong?.focus({ preventScroll: true })
+    center(wrong)
+  }
+
+  const goTo = (key: keyof T & string) => {
+    const field = ref.current?.querySelector<HTMLElement>(`[name="${key}"]`)
+    if (!field) return
+    center(field)
+    enterField(field)
   }
 
   const submit = async ({ check, send }: FormSteps<T>) => {
@@ -78,6 +91,7 @@ export function useForm<T extends object>({ initial, known }: { readonly initial
     sending: state.sending,
     set,
     submit,
+    goTo,
     onSubmit: (steps: FormSteps<T>) => (event: FormEvent) => {
       event.preventDefault()
       void submit(steps)
@@ -89,6 +103,7 @@ export function useForm<T extends object>({ initial, known }: { readonly initial
       onChange: (event: { readonly currentTarget: { readonly value: string } }) => set({ [key]: event.currentTarget.value } as unknown as Partial<T>),
     }),
     choice: <K extends keyof T & string>(key: K) => ({
+      name: key,
       value: values[key],
       error: state.problems[key],
       onValueChange: (next: T[K]) => set({ [key]: next } as unknown as Partial<T>),

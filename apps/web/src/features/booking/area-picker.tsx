@@ -37,7 +37,7 @@ function AreaFinder({ slug, areas, onPick }: { readonly slug: string; readonly a
   const fitting = [...covering].sort((a, b) => a.price - b.price).slice(0, 3)
   return (
     <div className="grid gap-5">
-      <TextField label={t("search")} icon={<SearchIcon {...line} />} inputMode="search" autoComplete="off" placeholder={t("placeholder")} value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
+      <TextField label={t("search")} icon={<SearchIcon {...line} />} inputMode="search" enterKeyHint="search" autoComplete="off" placeholder={t("placeholder")} value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
       {chosen.length > 0 ? (
         <ul aria-label={t("chosenList")} className="flex flex-wrap gap-2">
           {chosen.map((s) => {

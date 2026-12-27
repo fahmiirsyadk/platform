@@ -27,7 +27,7 @@ import { PlaceIcon } from "./place-icon"
 import { ProductGlyph } from "./product-object"
 import { VoucherTicket } from "./voucher-ticket"
 
-type Start = ReturnType<typeof useStartTrip>
+type Start = ReturnType<typeof useStartTrip>["start"]
 
 interface MenuPhoto extends Photo {
   readonly faces?: string | undefined
@@ -242,7 +242,7 @@ const triggerClass = (active: boolean) => cn("control flex min-h-11 cursor-point
 export function MegaMenu() {
   const t = useTranslations("chrome.mega")
   const { say } = useLocal()
-  const start = useStartTrip()
+  const { start } = useStartTrip()
   const pathname = usePathname()
   const [open, setOpen] = useState<string | null>(null)
   const campaign = inMenu()

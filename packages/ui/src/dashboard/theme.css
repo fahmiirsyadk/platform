@@ -52,7 +52,7 @@
   --text-xs--line-height: 1.4;
   --text-sm: var(--text-caption);
   --text-sm--line-height: 1.4;
-  --text-base: var(--text-body);
+  --text-base: max(1rem, var(--text-body));
   --text-base--line-height: 1.4;
 
   --radius-sm: 6px;

@@ -4,6 +4,7 @@ import { findDestination } from "@rent/catalog"
 import { Mascot, Sheet, keyClass, textLinkClass } from "@rent/ui"
 import { Trash2Icon } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { KeyLink } from "@/components/key-link"
 import { PlaceIcon } from "@/components/place-icon"
 import { type Trip, bookingOf, tripAtom, tripQuery } from "@/features/booking/state"
 import { useLocal } from "@/i18n/local"
@@ -55,9 +56,9 @@ function CartItem({ trip, past, onRemove, onLeave }: { readonly trip: Trip; read
             {t("change")}
           </Link>
           {past ? null : (
-            <Link href={`/pesan${tripQuery(trip)}`} onClick={onLeave} className={keyClass("brand", "sm")}>
+            <KeyLink href={`/pesan${tripQuery(trip)}`} onClick={onLeave} tone="brand" size="sm">
               {t("pay")}
-            </Link>
+            </KeyLink>
           )}
         </div>
       </div>

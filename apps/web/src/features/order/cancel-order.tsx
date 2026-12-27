@@ -65,14 +65,14 @@ export function CancelOrder({ order }: { readonly order: Order }) {
         title={t("title")}
         description={order.quote.deposit > 0 ? t("refundDeposit", { amount: rupiah(order.quote.total) }) : t("refund", { amount: rupiah(order.quote.total) })}
         footer={
-          <div className="flex flex-wrap gap-3">
+          <>
             <Button tone="brand" size="lg" onClick={() => dispatch({ type: "close" })} disabled={sending}>
               {t("keep")}
             </Button>
-            <Button tone="white" size="lg" onClick={confirm} disabled={sending}>
+            <Button tone="white" size="lg" onClick={confirm} busy={sending && t("sending")}>
               {t("confirm")}
             </Button>
-          </div>
+          </>
         }
       >
         {state.phase === "open" && state.message ? (

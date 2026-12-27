@@ -23,7 +23,8 @@
     "fromDay": "Mulai {price} per hari",
     "showSlide": "Tampilkan {name}",
     "pause": "Jeda pergantian slide",
-    "play": "Putar pergantian slide"
+    "play": "Putar pergantian slide",
+    "opening": "Membuka"
   },
   "products": {
     "title": "Yang mana",
@@ -57,7 +58,8 @@
       "esimNothing": "Tidak ada yang dikembalikan",
       "simData": "1 GB per hari untuk tiap orang",
       "simDelivered": "Kartunya diantar ke rumah"
-    }
+    },
+    "opening": "Membuka"
   },
   "directory": {
     "title": "Cek harganya",

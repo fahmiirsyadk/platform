@@ -65,13 +65,13 @@ export function TopBar() {
 
   return (
     <>
-      <div className="sticky top-0 z-30 h-10 bg-ink tone-ink max-md:in-data-booking:-z-1">
+      <div className="sticky top-0 z-30 h-10 max-sm:h-9 bg-ink tone-ink max-md:in-data-booking:-z-1">
         <div className="shell flex h-full items-center justify-between gap-3 text-caption">
           <a
             href={links.whatsapp}
             target="_blank"
             rel="noreferrer"
-            className="control inline-flex min-w-0 items-center gap-2 text-white transition-[color] duration-150 hover:text-sun"
+            className="control inline-flex h-full min-w-0 items-center gap-2 text-white transition-[color] duration-150 hover:text-sun"
           >
             <MessageCircleIcon aria-hidden="true" className="size-4 shrink-0 text-brand" strokeWidth={2} absoluteStrokeWidth />
             <span className="truncate max-sm:hidden">{t("ask")}</span>
@@ -92,7 +92,7 @@ export function TopBar() {
                 type="button"
                 onClick={() => void handleQuickCopy()}
                 aria-label={t("copyCode", { code: active.code, percent: active.percent })}
-                className="control inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-sun px-3 text-caption font-semibold text-ink transition-[opacity,scale] duration-150 hover:opacity-95 active:scale-[0.98]"
+                className="control relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-sun before:absolute before:-inset-y-1.5 before:inset-x-0 px-3 text-caption font-semibold text-ink transition-[opacity,scale] duration-150 hover:opacity-95 active:scale-[0.96]"
               >
                 <span className="tnum inline-grid items-center justify-items-center whitespace-nowrap">
                   {coupons.map((coupon, i) => {
@@ -128,7 +128,7 @@ export function TopBar() {
 
       {showAnnouncement ? (
         <aside aria-label={t("announcement")} className="relative z-20 bg-sun text-ink">
-          <div className="shell flex min-h-11 items-center justify-between gap-3 py-1.5 text-caption">
+          <div className="shell flex min-h-11 max-sm:min-h-10 items-center justify-between gap-3 py-1.5 text-caption">
             <div className="flex min-w-0 items-center gap-x-3.5 gap-y-3 max-md:h-7 max-md:flex-1 max-md:flex-wrap max-md:content-start max-md:overflow-clip max-md:*:leading-6">
               {shown ? (
                 <>
@@ -162,7 +162,7 @@ export function TopBar() {
                 onPointerEnter={() => void loadVouchers()}
                 onFocus={() => void loadVouchers()}
                 onClick={() => setVoucherOpen(true)}
-                className="control inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-ink px-3 text-caption font-semibold text-white transition-[opacity] duration-150 hover:opacity-90"
+                className="control relative inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-ink px-3 text-caption font-semibold text-white transition-[opacity,scale] duration-150 before:absolute before:-inset-y-2 before:inset-x-0 hover:opacity-90 active:scale-[0.96]"
               >
                 <span className="max-sm:hidden">{t("seeVouchers")}</span>
                 <span className="sm:hidden">{t("vouchers")}</span>
@@ -172,7 +172,7 @@ export function TopBar() {
                 type="button"
                 onClick={() => setShowAnnouncement(false)}
                 aria-label={t("close")}
-                className="grid size-7 cursor-pointer place-items-center rounded-full text-ink/75 transition-[background-color,color] hover:bg-ink/10 hover:text-ink"
+                className="-my-2 -mr-3 grid size-11 cursor-pointer place-items-center rounded-full text-ink/75 transition-[color,scale] duration-150 hover:text-ink active:scale-[0.96]"
               >
                 <XIcon aria-hidden="true" className="size-4" strokeWidth={2} absoluteStrokeWidth />
               </button>

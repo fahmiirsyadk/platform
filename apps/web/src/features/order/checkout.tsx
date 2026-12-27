@@ -2,11 +2,12 @@
 
 import { booths, courierWorkingDays, findDestination, office } from "@rent/catalog"
 import { type Address, Customer, type Delivery, type PaymentMethod, RefundAccount, addDays, deliveryOptions, pickupDates, pickupTimes, quoteFor, rentalRules } from "@rent/domain"
-import { Alert, Button, BuyBar, CheckField, type Choice, ChoicePanels, Chips, DigitsField, Headline, StepTitle, SelectField, TextField, keyClass, textLinkClass } from "@rent/ui"
+import { Alert, Button, BuyBar, CheckField, type Choice, ChoicePanels, Chips, DigitsField, Headline, HourPicker, StepTitle, SelectField, TextField, textLinkClass } from "@rent/ui"
 import { Exit, Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Building2Icon, CreditCardIcon, LandmarkIcon, PlaneTakeoffIcon, QrCodeIcon, StoreIcon, TruckIcon, WalletIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
+import { KeyLink } from "@/components/key-link"
 import { Link, useRouter } from "@/i18n/navigation"
 import { type Translate, useLocal } from "@/i18n/local"
 import { useRef } from "react"
@@ -67,6 +68,9 @@ const payGroups = (t: Translate<"checkout">): ReadonlyArray<Group> => [
 
 type Way = "booth" | "courier" | "office"
 
+const fillWord = { address: "address", name: "person", email: "person", whatsapp: "person", ready: "phone", bank: "account", bankName: "account", number: "account", owner: "account" } as const
+const fillOrder = Object.keys(fillWord) as ReadonlyArray<keyof typeof fillWord>
+
 const failure = {
   PriceChanged: "priceChanged",
   StockUnavailable: "stockUnavailable",
@@ -126,9 +130,9 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
       <div className="shell grid justify-items-start gap-5 py-28">
         <h1 className="display text-title">{t("notReady")}</h1>
         <p className="text-lead">{t("notReadyText")}</p>
-        <Link href={`/${tripQuery(trip)}`} className={keyClass("brand", "lg")}>
+        <KeyLink href={`/${tripQuery(trip)}`} tone="brand" size="lg">
           {t("complete")}
-        </Link>
+        </KeyLink>
       </div>
     )
   }
@@ -175,6 +179,9 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
     }
   }
 
+  const missing = check({ ...values, payment })
+  const empty = fillOrder.find((key) => missing[key])
+
   const submit = form.onSubmit({
     check: (now) => check({ ...now, payment }),
     send: async (now) => {
@@ -195,8 +202,8 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
 
   return (
     <form ref={form.ref} onSubmit={submit} noValidate>
-      <div className="shell grid grid-cols-[minmax(0,1fr)] items-start gap-10 pt-10 pb-24 lg:grid-cols-[minmax(0,1fr)_24.5rem] lg:gap-14 lg:pt-14">
-        <div id="isian" className="grid grid-cols-[minmax(0,1fr)] gap-14">
+      <div className="shell grid grid-cols-[minmax(0,1fr)] items-start gap-10 pt-10 pb-24 max-sm:pt-7 max-sm:pb-16 lg:grid-cols-[minmax(0,1fr)_24.5rem] lg:gap-14 lg:pt-14">
+        <div id="isian" className="grid grid-cols-[minmax(0,1fr)] gap-14 max-sm:gap-10">
           <Headline as="h1" script={t("headlineScript")}>
             {t("headline")}
           </Headline>
@@ -217,14 +224,12 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
               ) : null}
               {date ? (
                 <Detail label={t("pickupFrom")}>
-                  <Chips label={t("pickupDate")} value={date} onValueChange={(next) => set({ day: next })} options={dates.map((d) => ({ value: d, label: formatDate(d, "day") }))} />
+                  <Chips joined={dates.length < 4} className="max-w-lg" label={t("pickupDate")} value={date} onValueChange={(next) => set({ day: next })} options={dates.map((d) => ({ value: d, label: formatDate(d, "day") }))} />
                 </Detail>
               ) : null}
               {date ? (
-                <Detail label={t("time")}>
-                  <div className="max-w-64">
-                    <SelectField label={t("timeQuestion")} placeholder={t("pickTime")} options={hours} value={time} onValueChange={(next) => set({ hour: next })} />
-                  </div>
+                <Detail label={time ? t("timeAt", { time }) : t("time")}>
+                  <HourPicker label={t("timeQuestion")} hours={hours} value={time} onValueChange={(next) => set({ hour: next })} />
                 </Detail>
               ) : null}
               </div>
@@ -248,11 +253,11 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
               <TextField label={t("email")} type="email" autoComplete="email" spellCheck={false} placeholder="nama@email.com" hint={trip.product === "esim" ? t("emailHintEsim") : t("emailHint")} {...form.text("email")} />
               <DigitsField
                 label={t("whatsapp")}
-                name="whatsapp"
                 type="tel"
                 autoComplete="tel"
                 lead={<><Flag code="ID" className="w-5" /> +62</>}
                 placeholder="812 3456 7890"
+                enterKeyHint="done"
                 hint={t("whatsappHint")}
                 groups={phoneGroups}
                 clean={localDigits}
@@ -261,6 +266,7 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
             </div>
             {trip.product === "esim" ? (
               <CheckField
+                name="ready"
                 checked={values.ready}
                 onCheckedChange={(next) => set({ ready: next })}
                 error={problems.ready}
@@ -312,6 +318,7 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
                     hint={t("ownerHint", { days: rentalRules.depositRefundWorkingDays })}
                     autoComplete="off"
                     placeholder={t("example.name")}
+                    enterKeyHint="done"
                     {...form.text("owner")}
                     action={
                       values.name.trim() !== "" && values.owner === "" ? (
@@ -341,8 +348,8 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
             quote={price}
             coupon={<CouponBox trip={trip} onChange={(coupons) => set({ coupons })} />}
             action={
-              <Button ref={button} type="submit" tone="sun" size="lg" disabled={form.sending} className="w-full">
-                {form.sending ? t("preparing") : t("payNow")}
+              <Button ref={button} type="submit" tone="sun" size="lg" busy={form.sending && t("preparing")} className="w-full">
+                {t("payNow")}
               </Button>
             }
           />
@@ -355,9 +362,15 @@ export function Checkout({ trip: planned }: { readonly trip: Trip }) {
         </div>
       </div>
       <BuyBar shown={shown} title={productFor(trip.product, say(destination).name)} price={rupiah(price.total)} note={price.deposit > 0 ? t("withDeposit") : undefined}>
-        <Button type="submit" tone="brand" disabled={form.sending}>
-          {form.sending ? t("preparingShort") : t("payShort")}
-        </Button>
+        {empty ? (
+          <Button tone="brand" onClick={() => form.goTo(empty)}>
+            {t(`fill.${fillWord[empty]}`)}
+          </Button>
+        ) : (
+          <Button type="submit" tone="brand" busy={form.sending && t("preparingShort")}>
+            {t("payShort")}
+          </Button>
+        )}
       </BuyBar>
     </form>
   )

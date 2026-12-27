@@ -17,6 +17,7 @@
     "close": "Close",
     "next": "Next",
     "order": "Order {amount}",
+    "opening": "Opening",
     "orderNow": "Order now",
     "check": "Check prices",
     "range": "{start} – {end}, {days, plural, one {# day} other {# days}}",

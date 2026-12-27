@@ -1,10 +1,10 @@
 "use client"
 
 import { Address, type AddressKind } from "@rent/domain"
-import { Button, Chips, DigitsField, SelectField, Sheet, TextField, textLinkClass } from "@rent/ui"
-import { CircleAlertIcon, Building2Icon, HouseIcon, MapPinnedIcon } from "lucide-react"
+import { Button, Chips, DigitsField, SelectField, Sheet, StackField, TextField, Wrong, textLinkClass, useSmallTouch } from "@rent/ui"
+import { Building2Icon, HouseIcon, MapPinnedIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { type KeyboardEvent, useState } from "react"
+import { type KeyboardEvent, useId, useRef, useState } from "react"
 import { Flag } from "@/components/flag"
 import { provinces } from "@/content/provinces"
 import { useProblems, useForm } from "@/lib/form"
@@ -20,6 +20,10 @@ const kinds = [
   { value: "kantor", label: "kind.office", Icon: icons.kantor },
   { value: "lainnya", label: "kind.other", Icon: icons.lainnya },
 ] as const
+
+type Level = "province" | "city" | "district" | "village"
+
+const after = { province: "city", city: "district", district: "village", village: null } as const
 
 type Draft = Record<Exclude<keyof Address, "kind">, string> & { readonly kind: AddressKind }
 
@@ -47,6 +51,9 @@ function AddressSheet({ open, onOpenChange, initial, onSave }: AddressSheetProps
   const form = useForm<Draft>({ initial })
   const { values: draft, set } = form
   const { regions, failed } = useRegions(draft.province)
+  const stacked = useSmallTouch() && !failed
+  const [asking, setAsking] = useState<Level | null>(null)
+  const street = useRef<HTMLInputElement>(null)
   const districts = regions?.find(([name]) => name === draft.city)?.[1]
   const villages = districts?.find(([name]) => name === draft.district)?.[1]
 
@@ -63,17 +70,27 @@ function AddressSheet({ open, onOpenChange, initial, onSave }: AddressSheetProps
     event.preventDefault()
     save()
   }
-  const level = (key: "province" | "city" | "district" | "village", options: ReadonlyArray<readonly [string, ...unknown[]]> | undefined, above: string) => {
+  const pick = (key: Level, next: string) => {
+    if (next === draft[key]) return
+    const below = { province: { city: "", district: "", village: "", postal: "" }, city: { district: "", village: "", postal: "" }, district: { village: "", postal: "" }, village: { postal: villages?.find(([name]) => name === next)?.[1] ?? "" } }[key]
+    set({ [key]: next, ...below })
+  }
+  const names = (options: ReadonlyArray<readonly [string, ...unknown[]]> | undefined) => options?.map(([name]) => name)
+  const level = (key: Level, options: ReadonlyArray<readonly [string, ...unknown[]]> | undefined, above: string) => {
     return {
       value: draft[key],
       error: options ? form.problems[key] : undefined,
-      options: options?.map(([name]) => name) ?? [],
+      options: names(options) ?? [],
       disabled: !options,
       placeholder: options ? t("pickOrType") : above,
+      open: Boolean(options) && asking === key,
+      onOpenChange: (open: boolean) => setAsking((now) => (open ? key : now === key ? null : now)),
       onValueChange: (next: string) => {
         if (next === draft[key]) return
-        const below = { province: { city: "", district: "", village: "", postal: "" }, city: { district: "", village: "", postal: "" }, district: { village: "", postal: "" }, village: { postal: villages?.find(([name]) => name === next)?.[1] ?? "" } }[key]
-        set({ [key]: next, ...below })
+        pick(key, next)
+        if (next === "") return
+        setAsking(after[key])
+        if (key === "village") requestAnimationFrame(() => street.current?.focus())
       },
     }
   }
@@ -104,8 +121,24 @@ function AddressSheet({ open, onOpenChange, initial, onSave }: AddressSheetProps
           <div className="fields">
             <TextField label={t("recipient")} autoComplete="shipping name" placeholder={t("example.name")} {...form.text("name")} />
             <DigitsField label={t("phone")} lead={<><Flag code="ID" className="w-5" /> +62</>} type="tel" autoComplete="shipping tel" placeholder="812 3456 7890" groups={phoneGroups} clean={localDigits} {...form.choice("phone")} />
-            <SelectField label={t("province")} {...level("province", provinces.map((name) => [name]), "")} />
-            {failed ? (
+            {stacked ? (
+              <StackField
+                label={t("region")}
+                placeholder={t("regionHint")}
+                error={form.problems.province ?? form.problems.city ?? form.problems.district ?? form.problems.village}
+                after={street}
+                onPick={(key, next) => pick(key as Level, next)}
+                levels={[
+                  { key: "province", label: t("province"), value: draft.province, options: provinces },
+                  { key: "city", label: t("city"), value: draft.city, options: names(regions ?? undefined) },
+                  { key: "district", label: t("district"), value: draft.district, options: names(districts) },
+                  { key: "village", label: t("village"), value: draft.village, options: names(villages) },
+                ]}
+              />
+            ) : (
+              <SelectField label={t("province")} {...level("province", provinces.map((name) => [name]), "")} />
+            )}
+            {stacked ? null : failed ? (
               <>
                 <TextField label={t("city")} autoComplete="shipping address-level2" placeholder={t("example.city")} {...form.text("city")} />
                 <TextField label={t("district")} autoComplete="shipping address-level3" placeholder={t("example.district")} {...form.text("district")} />
@@ -118,9 +151,9 @@ function AddressSheet({ open, onOpenChange, initial, onSave }: AddressSheetProps
                 <SelectField label={t("village")} {...level("village", villages, t("pickDistrict"))} />
               </>
             )}
-            <TextField full label={t("street")} autoComplete="shipping street-address" placeholder={t("example.street")} {...form.text("street")} />
+            <TextField ref={street} full label={t("street")} autoComplete="shipping street-address" placeholder={t("example.street")} {...form.text("street")} />
             <DigitsField label={t("postal")} autoComplete="shipping postal-code" placeholder="12950" groups={[5]} clean={(digits) => digits.slice(0, 5)} {...form.choice("postal")} />
-            <TextField label={t("note")} placeholder={t("example.note")} {...form.text("note")} />
+            <TextField label={t("note")} placeholder={t("example.note")} enterKeyHint="done" {...form.text("note")} />
           </div>
         </div>
       </Sheet>
@@ -132,6 +165,7 @@ export function AddressPicker({ value, onValueChange, error, person }: AddressPi
   const [sheet, setSheet] = useState({ open: false, round: 0 })
   const edit = () => setSheet(({ round }) => ({ open: true, round: round + 1 }))
   const Icon = icons[value?.kind ?? "rumah"]
+  const wrong = useId()
 
   return (
     <div>
@@ -158,18 +192,13 @@ export function AddressPicker({ value, onValueChange, error, person }: AddressPi
         ) : (
           <>
             <p className="control min-w-0 flex-1 basis-40">{t("askWhere")}</p>
-            <Button tone="brand" size="sm" className="max-sm:w-full" onClick={edit} aria-invalid={error ? true : undefined}>
+            <Button tone={error ? "white" : "brand"} size="sm" className="max-sm:w-full" name="address" onClick={edit} aria-invalid={error ? true : undefined} aria-describedby={error ? wrong : undefined}>
               {t("fill")}
             </Button>
           </>
         )}
+        {error ? <Wrong id={wrong}>{error}</Wrong> : null}
       </div>
-      {error ? (
-        <p role="alert" className="field-note field-wrong mt-2">
-          <CircleAlertIcon {...line} aria-hidden="true" />
-          {error}
-        </p>
-      ) : null}
 
       <AddressSheet
         key={sheet.round}

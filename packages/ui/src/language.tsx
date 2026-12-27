@@ -5,6 +5,11 @@ import type { UiLanguageCode } from "./money.tsx"
 
 const id = {
   close: "Tutup",
+  wait: "Tunggu sebentar",
+  slide: "Geser",
+  stepBack: "Kembali",
+  findIn: (label: string) => `Cari ${label.toLowerCase()}`,
+  dayParts: { dawn: "Dini hari", morning: "Pagi", noon: "Siang", evening: "Malam" },
   previousMonth: "Bulan sebelumnya",
   nextMonth: "Bulan berikutnya",
   back: "Geser ke kiri",
@@ -34,6 +39,11 @@ const id = {
 
 const en: typeof id = {
   close: "Close",
+  wait: "One moment",
+  slide: "Slide",
+  stepBack: "Back",
+  findIn: (label) => `Search ${label.toLowerCase()}`,
+  dayParts: { dawn: "Night", morning: "Morning", noon: "Afternoon", evening: "Evening" },
   previousMonth: "Previous month",
   nextMonth: "Next month",
   back: "Scroll left",

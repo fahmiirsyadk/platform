@@ -17,6 +17,7 @@
     "close": "Tutup",
     "next": "Lanjut",
     "order": "Pesan {amount}",
+    "opening": "Membuka",
     "orderNow": "Pesan sekarang",
     "check": "Cek harga",
     "range": "{start} – {end}, {days} hari",

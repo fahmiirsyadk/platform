@@ -7,7 +7,7 @@ import { Button, Empty, keyClass } from "@rent/ui"
 import { Cause, Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { useTranslations } from "next-intl"
-import { Link } from "@/i18n/navigation"
+import { KeyLink } from "@/components/key-link"
 import { useLocal } from "@/i18n/local"
 import { useEffect } from "react"
 import { forOrder, orderAtom, sandboxAdvanceAtom } from "@/lib/api"
@@ -54,8 +54,8 @@ export function OrderView({ code }: { readonly code: string }) {
             title={t("failTitle")}
             action={
               <div className="flex flex-wrap gap-3">
-                <Button tone="brand" size="lg" onClick={refresh}>
-                  {result.waiting ? t("retrying") : t("retry")}
+                <Button tone="brand" size="lg" onClick={refresh} busy={result.waiting && t("retrying")}>
+                  {t("retry")}
                 </Button>
                 <a href={links.whatsapp} className={keyClass("white", "lg")}>
                   {t("consultant")}
@@ -69,9 +69,9 @@ export function OrderView({ code }: { readonly code: string }) {
           <Empty
             title={t("missingTitle")}
             action={
-              <Link href="/pesanan" className={keyClass("brand", "lg")}>
+              <KeyLink href="/pesanan" tone="brand" size="lg">
                 {t("anotherCode")}
-              </Link>
+              </KeyLink>
             }
           >
             {t("missingText", { code })}

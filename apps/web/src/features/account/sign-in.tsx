@@ -68,14 +68,15 @@ function ContactStep({ onMood, onSent }: StepProps & { readonly onSent: (ticket:
         spellCheck={false}
         autoFocus
         placeholder={t("contactPlaceholder")}
+        enterKeyHint="send"
         onChange={(event) => {
           field.onChange(event)
           onMood?.(event.currentTarget.value === "" ? "idle" : "typing", event.currentTarget.value.length)
         }}
       />
       {form.message ? <Alert tone="error">{form.message}</Alert> : null}
-      <Button type="submit" tone="brand" size="lg" disabled={form.sending} className="w-full">
-        {form.sending ? t("sending") : t("send")}
+      <Button type="submit" tone="brand" size="lg" busy={form.sending && t("sending")} className="w-full">
+        {t("send")}
       </Button>
       <dl className="grid gap-4 border-t border-line pt-5">
         {(["first", "ordered"] as const).map((key) => (
@@ -125,10 +126,10 @@ function CodeStep({ ticket, onMood, onTicket, onBack, onSignedIn }: StepProps & 
       </p>
       <DigitsField
         label={t("codeLabel", { count: accountRules.codeLength })}
-        name="code"
         autoComplete="one-time-code"
         autoFocus
         placeholder={t("codePlaceholder")}
+        enterKeyHint="go"
         groups={[3, 3]}
         clean={(digits) => digits.slice(0, accountRules.codeLength)}
         {...form.choice("code")}
@@ -141,8 +142,8 @@ function CodeStep({ ticket, onMood, onTicket, onBack, onSignedIn }: StepProps & 
         }
       />
       {form.message ? <Alert tone="error">{form.message}</Alert> : null}
-      <Button type="submit" tone="brand" size="lg" disabled={form.sending} className="w-full">
-        {form.sending ? t("checking") : t("signIn")}
+      <Button type="submit" tone="brand" size="lg" busy={form.sending && t("checking")} className="w-full">
+        {t("signIn")}
       </Button>
       <p className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 text-small">
         {t("notArrived")}

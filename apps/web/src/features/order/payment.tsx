@@ -5,7 +5,7 @@ import { Alert, Button, Inked, StepMark, keyClass } from "@rent/ui"
 import { Exit } from "effect"
 import { QRCodeSVG } from "qrcode.react"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
+import { useState, useTransition } from "react"
 import { PayLogo } from "@/components/pay-logo"
 import { useLocal, type Translate } from "@/i18n/local"
 import { confirmPaymentAtom, forOrder, sandboxPayAtom } from "@/lib/api"
@@ -57,6 +57,8 @@ export function Payment({ order }: { readonly order: Order }) {
   const confirm = useSetAtom(confirmPaymentAtom, { mode: "promiseExit" })
   const pay = useSetAtom(sandboxPayAtom, { mode: "promiseExit" })
   const [checked, setChecked] = useState(false)
+  const [checking, check] = useTransition()
+  const [paying, settle] = useTransition()
   const name = paymentName(order.paymentMethod)
   const guide = guideFor(order.paymentMethod, name, t)
   const sandbox = useSandbox()
@@ -125,15 +127,18 @@ export function Payment({ order }: { readonly order: Order }) {
               <Button
                 tone={order.payLink && !kind ? "white" : "brand"}
                 size="lg"
-                onClick={async () => {
-                  const exit = await confirm(forOrder(order.code))
-                  setChecked(!(unopened && Exit.isSuccess(exit)))
-                }}
+                busy={checking && t("checkingNow")}
+                onClick={() =>
+                  check(async () => {
+                    const exit = await confirm(forOrder(order.code))
+                    setChecked(!(unopened && Exit.isSuccess(exit)))
+                  })
+                }
               >
                 {unopened ? t("retry") : t("paid")}
               </Button>
               {sandbox && !live ? (
-                <Button tone="white" size="lg" onClick={() => pay(forOrder(order.code))}>
+                <Button tone="white" size="lg" busy={paying && t("simulating")} onClick={() => settle(async () => void (await pay(forOrder(order.code))))}>
                   {t("simulate")}
                 </Button>
               ) : null}

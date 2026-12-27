@@ -23,7 +23,8 @@
     "fromDay": "From {price} a day",
     "showSlide": "Show {name}",
     "pause": "Pause slideshow",
-    "play": "Play slideshow"
+    "play": "Play slideshow",
+    "opening": "Opening"
   },
   "products": {
     "title": "Which one",
@@ -57,7 +58,8 @@
       "esimNothing": "Nothing to send back",
       "simData": "1 GB a day for each person",
       "simDelivered": "The card is delivered to your home"
-    }
+    },
+    "opening": "Opening"
   },
   "directory": {
     "title": "Check the prices",

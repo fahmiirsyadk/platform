@@ -1,7 +1,7 @@
 "use client"
 
 import { Wordmark } from "@rent/art/brand"
-import { BrushWave, ActionRow, Alert, Badge, Button, BuyBar, Calendar, CheckField, ChoicePanels, Chips, Coupons, DigitsField, type DateRangeValue, Digits, FactList, Headline, Hint, Inked, LongField, Mascot, MascotGuide, MascotMark, type MascotMood, Note, OptionRows, PeoplePicker, QrPass, QuestionList, Ribbon, RouteLine, SearchLine, Segmented, SelectField, Sheet, Skeleton, Stamp, StepTitle, Stepper, Steps, TextField, Toggle, keyClass, rupiah, textLinkClass, toast } from "@rent/ui"
+import { BrushWave, ActionRow, Alert, Badge, Button, BuyBar, Calendar, CheckField, ChoicePanels, Chips, Coupons, DigitsField, type DateRangeValue, Digits, FactList, Headline, Hint, HourPicker, Inked, LongField, Mascot, MascotGuide, MascotMark, type MascotMood, Note, OptionRows, PeoplePicker, QrPass, QuestionList, Ribbon, RouteLine, SearchLine, Segmented, SelectField, Sheet, Skeleton, StackField, Stamp, StepTitle, Stepper, Steps, TextField, Toggle, keyClass, rupiah, textLinkClass, toast } from "@rent/ui"
 import { Flag } from "@/components/flag"
 import { PlaceIcon } from "@/components/place-icon"
 import { ProductObject } from "@/components/product-object"
@@ -48,6 +48,8 @@ export function SystemGallery() {
   const [on, setOn] = useState(true)
   const [sheet, setSheet] = useState(false)
   const [coupons, setCoupons] = useState<ReadonlyArray<string>>(["HALOREROUTE"])
+  const [area, setArea] = useState({ province: "", city: "" })
+  const [hour, setHour] = useState("")
   const [province, setProvince] = useState("Bali")
   const [number, setNumber] = useState("81234567890")
   const total = 75_000 * 7 * Math.ceil(people / 5)
@@ -168,6 +170,18 @@ export function SystemGallery() {
           <Button tone="ghost">Masukkan keranjang</Button>
         </div>
       </Block>
+      <Block name="Menunggu" use="Setelah ditekan, tombolnya tetap berwarna: goresannya berjalan, maskotnya melangkah, dan tulisannya menyebut apa yang sedang terjadi.">
+        <div className="flex flex-wrap items-center gap-4">
+          <Button tone="brand" size="lg" busy="Mengirim kode" className="w-full max-w-80" />
+          <Button tone="brand" busy="Membuka" />
+          <Button tone="white" busy />
+          <Button tone="ink" busy="Menyimpan" />
+        </div>
+        <div className="tone-brand mt-4 flex w-fit flex-wrap gap-3 rounded-dock bg-brand p-5">
+          <Button tone="sun" size="lg" busy="Menyiapkan pembayaran" className="w-80" />
+          <Button tone="ghost" busy="Membuka" />
+        </div>
+      </Block>
       <Block name="Status dan umpan balik" use="Badge untuk status, toast untuk kabar singkat, sheet untuk tugas pendek, skeleton selagi memuat.">
         <div className="flex flex-wrap items-center gap-4">
           <Badge>Dikirim</Badge>
@@ -235,6 +249,24 @@ export function SystemGallery() {
       <Block name="Pilihan pendek" use="Lama paket, kuota, kawasan. Putih bertepi biru muda; yang terpilih biru penuh.">
         <Chips label="Paket" value={plan} onValueChange={setPlan} options={[{ value: "3", label: "3 hari" }, { value: "5", label: "5 hari" }, { value: "7", label: "7 hari" }, { value: "x", label: "Habis", disabled: true }]} />
         <Chips joined label="Lama perjalanan" value={plan} onValueChange={setPlan} options={["3", "5", "7", "10", "14"].map((n) => ({ value: n, label: n }))} className="mt-4 max-w-sm" />
+      </Block>
+      <Block name="Pilihan jam" use="Satu penggeser: gagangnya selebar jempol dan memuat jamnya. Kata di bawahnya jalan pintas ke bagian hari itu.">
+        <div className="grid gap-6">
+          <HourPicker label="Jam ambil" hours={Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`)} value={hour} onValueChange={setHour} />
+        </div>
+      </Block>
+      <Block name="Pilihan bertumpuk" use="Pilihan bertingkat dalam satu isian, di HP. Tiap tingkat naik di atas yang sebelumnya seperti setumpuk kartu; panah atau geser ke bawah untuk mundur.">
+        <div className="fields">
+          <StackField
+            label="Daerah"
+            placeholder="Provinsi dan kota"
+            onPick={(key, value) => setArea((now) => (key === "province" ? { province: value, city: "" } : { ...now, city: value }))}
+            levels={[
+              { key: "province", label: "Provinsi", value: area.province, options: ["Bali", "Banten", "DKI Jakarta"] },
+              { key: "city", label: "Kota", value: area.city, options: area.province === "Bali" ? ["Denpasar", "Badung"] : area.province === "Banten" ? ["Serang", "Tangerang"] : ["Jakarta Pusat", "Jakarta Selatan"] },
+            ]}
+          />
+        </div>
       </Block>
       <Block name="Panel pilihan" use="Dua sampai empat pilihan besar, misalnya cara terima dan cara bayar. Rinciannya menyusul di bawah lewat Chips.">
         <ChoicePanels label="Metode" columns={3} value={row} onValueChange={setRow} options={[{ value: "qris", title: "QRIS", text: "Semua bank", icon: "Q" }, { value: "va", title: "Virtual account", text: "4 bank", icon: "V" }, { value: "x", title: "Tidak tersedia", text: "Belum bisa dipilih", icon: "X", disabled: true }]} />

@@ -115,7 +115,8 @@
     "refund": "You'll get back {amount}. This can't be undone.",
     "refundDeposit": "You'll get back {amount}, including the deposit. This can't be undone.",
     "keep": "Never mind",
-    "confirm": "Yes, cancel"
+    "confirm": "Yes, cancel",
+    "sending": "Cancelling"
   },
   "waiting": {
     "opening": "Opening order",

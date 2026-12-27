@@ -6,15 +6,16 @@ import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { type Guide, GuideBoard } from "@/components/guide-board"
 import { useCurrentAccount } from "@/features/account/current"
-import { Link, useRouter } from "@/i18n/navigation"
+import { Link } from "@/i18n/navigation"
 import { useForm } from "@/lib/form"
+import { useGo } from "@/lib/use-go"
 
 const { prefix, length } = orderCodeRules
 
 export function FindForm() {
   const t = useTranslations("checkout.find")
   const invite = useTranslations("account.invite")
-  const router = useRouter()
+  const { going, go } = useGo()
   const account = useCurrentAccount()
   const form = useForm({ initial: { kode: "" } })
   const [mood, setMood] = useState<Guide["mood"]>("idle")
@@ -31,7 +32,7 @@ export function FindForm() {
             setMood(wrong ? "lost" : "picked")
             return { kode: wrong }
           },
-          send: ({ kode }) => router.push(`/pesanan/${prefix}${kode}`),
+          send: ({ kode }) => go(`/pesanan/${prefix}${kode}`),
         })}
       >
         <TextField
@@ -43,6 +44,7 @@ export function FindForm() {
           spellCheck={false}
           autoFocus
           placeholder="7K2M9QX4TB"
+          enterKeyHint="go"
           value={value}
           error={error}
           note={t("hint", { length })}
@@ -52,7 +54,7 @@ export function FindForm() {
             setMood(kode === "" ? "idle" : "typing")
           }}
         />
-        <Button type="submit" tone="brand" size="lg" className="w-full">
+        <Button type="submit" tone="brand" size="lg" busy={going && t("tracking")} className="w-full">
           {t("track")}
         </Button>
       </form>

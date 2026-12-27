@@ -1,7 +1,7 @@
 "use client"
 
 import { cheapestAnywhere, askConsultant, coupons, destinations, findDestination, links, popularSlugs, regions, startingPrice } from "@rent/catalog"
-import { Mascot, Ribbon, cn, keyClass } from "@rent/ui"
+import { Mascot, Ribbon, cn, keyClass, useRising } from "@rent/ui"
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from "@ui-sdk/react/drawer"
 import { ArrowRightIcon, ChevronLeftIcon, CircleHelpIcon, Globe2Icon, type LucideIcon, PackageSearchIcon, RotateCcwIcon, SearchIcon, UserIcon, XIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
@@ -68,6 +68,7 @@ export default function MobileMenu({ open, onOpenChange }: { readonly open: bool
   const tMega = useTranslations("chrome.mega")
   const { formatDate, rupiah, say } = useLocal()
   const { priceText, productName } = useProductWords()
+  const shown = useRising(open)
   const titles: Readonly<Record<string, string>> = { destinasi: t("destinations"), umrah: t("umrah") }
   const [panel, setPanel] = useState("root")
   const [wasOpen, setWasOpen] = useState(open)
@@ -75,7 +76,7 @@ export default function MobileMenu({ open, onOpenChange }: { readonly open: bool
     setWasOpen(open)
     if (open) setPanel("root")
   }
-  const start = useStartTrip()
+  const { start } = useStartTrip()
   const account = useCurrentAccount()
   const openAccount = useOpenAccount()
   const openVoucher = useSetAtom(voucherOpenAtom)
@@ -91,9 +92,9 @@ export default function MobileMenu({ open, onOpenChange }: { readonly open: bool
   const pick = (change: Partial<Trip>) => then(() => start(change))
 
   return (
-    <Drawer open={open} onOpenChange={(next) => onOpenChange(next)}>
+    <Drawer open={shown} onOpenChange={(next) => onOpenChange(next)}>
       <DrawerBackdrop className="seek-scrim z-50" />
-      <DrawerContent className="menu tone-plain inset-x-0 z-50 flex h-[calc(100dvh-16px)] w-full! max-w-full flex-col overflow-hidden rounded-t-dock bg-white">
+      <DrawerContent className="menu tone-plain fixed inset-x-0 bottom-0 z-50 flex h-[calc(100dvh-16px)] w-full! max-w-full flex-col overflow-hidden rounded-t-dock bg-white">
         <div className="mx-auto flex w-full max-w-xl shrink-0 items-center gap-3 px-4 pt-4 pb-3">
           {panel === "root" ? (
             <DrawerTitle className="flex flex-1 items-center">

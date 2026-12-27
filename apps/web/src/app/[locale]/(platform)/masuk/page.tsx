@@ -11,7 +11,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({ title: (await 
 export default async function Page({ searchParams }: PageProps<"/[locale]/masuk">) {
   const { lanjut } = await searchParams
   return (
-    <Inked tone="brand" shape="beranda" className="entry mb-20 md:mb-28">
+    <Inked tone="brand" shape="beranda" className="entry lg:mb-28">
       <div className="entry-photo">
         <Image src={photos.masuk} alt="" fill sizes="(width < 1024px) 100vw, 50vw" quality={90} loading="eager" fetchPriority="high" className="object-cover object-[50%_24%]" />
       </div>

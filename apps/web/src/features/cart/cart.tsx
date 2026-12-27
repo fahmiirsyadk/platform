@@ -38,7 +38,7 @@ export function CartButton() {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" aria-label={cart.length > 0 ? t("titleCount", { count: cart.length }) : t("title")} onClick={() => setOpen(true)} className={keyClass("white", "sm", "relative size-11 px-0!")}>
+      <button type="button" aria-haspopup="dialog" aria-label={cart.length > 0 ? t("titleCount", { count: cart.length }) : t("title")} onClick={() => setOpen(true)} className={keyClass("white", "sm", "relative size-11 px-0! max-sm:size-10 max-sm:min-h-10 before:absolute before:-inset-0.5")}>
         <ShoppingBagIcon aria-hidden="true" className="size-5" {...line} />
         {cart.length > 0 ? (
           <span key={cart.length} aria-hidden="true" className="cart-count control tnum">

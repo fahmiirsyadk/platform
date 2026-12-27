@@ -40,10 +40,10 @@ export function SiteFooter() {
   ]
   return (
     <Inked as="footer" tone="brand" className="overflow-clip">
-      <div className="shell grid gap-x-10 gap-y-12 pt-20 sm:grid-cols-3 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr]">
-        <div className="sm:col-span-3 lg:col-span-1">
-          <Logo className="w-44" />
-          <address className="mt-6 text-small not-italic">
+      <div className="shell grid grid-cols-2 gap-x-6 gap-y-8 pt-12 sm:grid-cols-3 sm:gap-x-10 sm:gap-y-12 sm:pt-20 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+          <Logo className="w-44 max-sm:w-36" />
+          <address className="mt-6 text-small not-italic max-sm:mt-4">
             {shop.name}
             <br />
             {shop.address}
@@ -52,9 +52,9 @@ export function SiteFooter() {
           </address>
         </div>
         {groups.map(({ title, items }) => (
-          <nav key={title} aria-label={title}>
+          <nav key={title} aria-label={title} className="group max-sm:last:col-span-2">
             <h2 className="text-small font-semibold">{title}</h2>
-            <ul className="mt-2">
+            <ul className="mt-2 max-sm:group-last:grid max-sm:group-last:grid-cols-2 max-sm:group-last:gap-x-6">
               {items.map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className={link}>
@@ -66,7 +66,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="shell mt-16">
+      <div className="shell mt-16 max-sm:mt-10">
         <Wordmark label="" className="block h-auto w-full text-sun" />
         <p className="mt-6 pb-8 text-caption text-ink-soft">{t("disclaimer")}</p>
       </div>

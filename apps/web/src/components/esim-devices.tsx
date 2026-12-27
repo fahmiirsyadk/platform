@@ -32,7 +32,7 @@ export function EsimDevices({ children, compact = false }: { readonly children: 
       )}
       <Sheet open={open} onOpenChange={setOpen} title={t("title")} description={t("description")} wide>
         <div className="grid gap-5">
-          <TextField label={t("search")} icon={<SearchIcon strokeWidth={2} absoluteStrokeWidth />} inputMode="search" autoComplete="off" placeholder={t("example")} value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
+          <TextField label={t("search")} icon={<SearchIcon strokeWidth={2} absoluteStrokeWidth />} inputMode="search" enterKeyHint="search" autoComplete="off" placeholder={t("example")} value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
           <Chips label={t("kind")} value={kind} onValueChange={setKind} options={options} />
           <div aria-live="polite" className="device-list">
             {groups.map(({ brand, models }) => (

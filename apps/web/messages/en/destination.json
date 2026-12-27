@@ -107,7 +107,8 @@
     "thenGo": "then off you go",
     "questions": "Questions people often ask",
     "message": "Hi, I'm planning a trip to {place} for {people, plural, one {# person} other {# people}}. Which {product} would you suggest?",
-    "messageOnDate": "Hi, I'm planning a trip to {place} on {date} for {people, plural, one {# person} other {# people}}. Which {product} would you suggest?"
+    "messageOnDate": "Hi, I'm planning a trip to {place} on {date} for {people, plural, one {# person} other {# people}}. Which {product} would you suggest?",
+    "opening": "Opening"
   },
   "action": {
     "pay": "Continue to payment",

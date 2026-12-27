@@ -2,10 +2,11 @@
 
 import { Wordmark } from "@rent/art/brand"
 import { type CreditNote, type Invoice, todayInJakarta } from "@rent/domain"
-import { Button, Empty, Skeleton, keyClass, textLinkClass } from "@rent/ui"
+import { Button, Empty, Skeleton, textLinkClass } from "@rent/ui"
 import { Option } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { useTranslations } from "next-intl"
+import { KeyLink } from "@/components/key-link"
 import { Link } from "@/i18n/navigation"
 import { useLocal } from "@/i18n/local"
 import { errorOf, invoiceAtom } from "@/lib/api"
@@ -28,9 +29,9 @@ export function InvoiceView({ code }: { readonly code: string }) {
           <Empty
             title={missing ? t("missingTitle") : t("failTitle")}
             action={
-              <Link href={`/pesanan/${code}`} className={keyClass("brand", "lg")}>
+              <KeyLink href={`/pesanan/${code}`} tone="brand" size="lg">
                 {t("back")}
-              </Link>
+              </KeyLink>
             }
           >
             {missing ? t("missingText", { code }) : t("failText")}

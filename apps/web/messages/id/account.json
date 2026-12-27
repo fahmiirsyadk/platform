@@ -28,7 +28,8 @@
   },
   "signOut": {
     "label": "Keluar",
-    "done": "Kamu sudah keluar"
+    "done": "Kamu sudah keluar",
+    "leaving": "Keluar dari akun"
   },
   "register": {
     "with": "Masuk dengan <strong>{contact}</strong>",

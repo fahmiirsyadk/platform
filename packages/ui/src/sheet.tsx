@@ -5,6 +5,7 @@ import { XIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { cn } from "./cn.ts"
 import { useUiWords } from "./language.tsx"
+import { useRising } from "./use-rising.ts"
 
 export interface SheetProps {
   readonly open: boolean
@@ -19,8 +20,9 @@ export interface SheetProps {
 
 export function Sheet({ open, onOpenChange, title, description, wide = false, footer, focus, children }: SheetProps) {
   const words = useUiWords()
+  const shown = useRising(open)
   return (
-    <Dialog open={open} onOpenChange={(next) => onOpenChange(next)}>
+    <Dialog open={shown} onOpenChange={(next) => onOpenChange(next)} presentation="auto">
       <DialogBackdrop className="sheet-backdrop" />
       <DialogContent className={cn("sheet tone-plain", wide && "sheet-wide")} {...(focus ? { initialFocus: focus } : {})}>
         <div className="sheet-head">
