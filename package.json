@@ -22,6 +22,7 @@
     "test:changed": "vitest run --changed",
     "check": "concurrently -g -n lint,types,bounds,test \"npm run lint\" \"npm run typecheck\" \"npm run boundaries\" \"npm run test\"",
     "demo": "node tools/demo.mjs",
+    "spec": "node tools/tlc.mjs",
     "art": "node tools/render-art.mjs",
     "reui": "node tools/reui.mjs",
     "product-sprites": "node tools/product-sprites.mjs",
